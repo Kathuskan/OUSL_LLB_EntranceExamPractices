@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka Law College Entrance Examination — 2014 Model Paper (IQ &amp; GK)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #fffef9;
+      --desk-bg: #eef1f5;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --border-dark: #1f2937;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--desk-bg);
+      color: var(--ink);
+    }
+    .paper-font {
+      font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    }
+    .sinhala-font {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+    }
+    .tamil-font {
+      font-family: 'Noto Sans Tamil', sans-serif;
+    }
+    .exam-sheet {
+      background-color: var(--paper-bg);
+      border: 1.5px solid #1f2937;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    .exam-inner-frame {
+      border: 1.5px solid #1f2937;
+      border-radius: 10px;
+    }
+    .dotted-input {
+      border: none;
+      border-bottom: 2px dotted #1f2937;
+      background: transparent;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      color: #1d4ed8;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .dotted-input:focus {
+      border-bottom-color: #2563eb;
+      background-color: rgba(37, 99, 235, 0.06);
+    }
+    .mcq-option {
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .mcq-option:hover:not(.disabled-opt) {
+      background-color: #f0f6ff;
+      border-color: #93c5fd;
+    }
+    .mcq-option.selected-opt {
+      background-color: #dbeafe;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #2563eb;
+    }
+    .mcq-option.correct-opt {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+      box-shadow: 0 0 0 1px #16a34a !important;
+    }
+    .mcq-option.wrong-opt {
+      background-color: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 1px #dc2626 !important;
+    }
+    .answer-paren-box {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .answer-paren-val {
+      display: inline-block;
+      min-width: 2.6rem;
+      text-align: center;
+      border-bottom: 2px dotted #1f2937;
+      color: #1d4ed8;
+      padding: 0 4px;
+    }
+    .pattern-choice-card {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      transition: all 0.15s ease;
+    }
+    .pattern-choice-card:hover {
+      border-color: #3b82f6;
+      background: #f8fafc;
+    }
+    .pattern-choice-card.selected-opt {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 2px #2563eb;
+    }
+    .pattern-choice-card.correct-opt {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      box-shadow: 0 0 0 2px #16a34a !important;
+    }
+    .pattern-choice-card.wrong-opt {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 2px #dc2626 !important;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .exam-sheet { box-shadow: none !important; border: 1px solid #000 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Exam Control Bar -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-700 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title & Part Switcher -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="hidden sm:flex items-center justify-center w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-sm shrink-0">
+          SL
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs text-slate-400 leading-tight truncate">Sri Lanka Law College Entrance — 2014 Model Paper</div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <button id="btnPart1" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-slate-950">
+              Part I: General Knowledge
+            </button>
+            <button id="btnPart2" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-slate-800 text-slate-200 hover:bg-slate-700">
+              Part II: Intelligence
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer, Mode & Actions -->
+      <div class="flex items-center flex-wrap gap-1.5 sm:gap-2">
+        <!-- Mode Toggle -->
+        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700 text-xs">
+          <button id="btnModeExam" type="button" class="px-2.5 py-1 rounded-md font-medium transition bg-blue-600 text-white">Exam</button>
+          <button id="btnModePractice" type="button" class="px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white">Practice</button>
+        </div>
+
+        <!-- Timer Pill -->
+        <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-mono">
+          <span id="timerDisplay" class="font-bold text-amber-300 tracking-wider">60:00</span>
+          <button id="btnTimerToggle" type="button" title="Start / Pause Timer" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans font-medium text-white">
+            Start
+          </button>
+          <button id="btnTimerReset" type="button" title="Reset Timer" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-[11px] font-sans text-slate-300">
+            ↺
+          </button>
+        </div>
+
+        <!-- Navigator Drawer Toggle -->
+        <button id="btnNavToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium flex items-center gap-1.5">
+          <span>Questions</span>
+          <span id="progressBadge" class="px-1.5 py-0.5 rounded bg-slate-700 text-amber-300 font-semibold">0/50</span>
+        </button>
+
+        <!-- Submit / Grade Button -->
+        <button id="btnSubmitPaper" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition">
+          Submit &amp; Grade
+        </button>
+      </div>
+    </div>
+
+    <!-- Secondary View Bar (Page Tabs & Utility Controls) -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="pageTabsContainer" class="flex items-center gap-1 overflow-x-auto py-0.5"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer select-none">
+            <input id="chkShowAllPages" type="checkbox" class="rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-0" checked />
+            <span>Show all pages</span>
+          </label>
+          <button id="btnPrintPaper" type="button" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-slate-200 transition">Print</button>
+          <button id="btnResetPart" type="button" class="px-2 py-1 rounded bg-rose-900/60 hover:bg-rose-800 text-rose-200 transition">Clear Answers</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4 py-4 sm:py-6 flex gap-5 relative">
+
+    <!-- Paper Column -->
+    <main id="paperContainer" class="flex-1 min-w-0 space-y-6"></main>
+
+    <!-- Desktop / Slide-over Question Navigator -->
+    <aside id="navDrawer" class="no-print hidden lg:block w-72 shrink-0">
+      <div class="sticky top-28 bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900" id="navTitle">Part I Navigator</h2>
+            <p class="text-xs text-slate-500" id="navSubtitle">50 Questions • 1 Hour</p>
+          </div>
+          <button id="btnCloseNavMobile" type="button" class="lg:hidden p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100">✕</button>
+        </div>
+
+        <!-- Score Summary Card (visible when submitted or in practice) -->
+        <div id="navScoreCard" class="hidden rounded-lg bg-slate-900 text-white p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>Current Score</span>
+            <span id="navScorePercent" class="font-bold text-amber-300">0%</span>
+          </div>
+          <div class="text-2xl font-bold tracking-tight" id="navScoreFraction">0 / 50</div>
+          <div class="text-[11px] text-slate-400" id="navScoreNote"></div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-1 text-[11px]">
+          <button data-filter="all" class="nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-900 text-white">All</button>
+          <button data-filter="unanswered" class="nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Unanswered</button>
+          <button data-filter="flagged" class="nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Flagged</button>
+          <button data-filter="wrong" class="nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-100 text-slate-700 hover:bg-slate-200">Incorrect</button>
+        </div>
+
+        <!-- 50 Question Grid -->
+        <div id="navGrid" class="grid grid-cols-5 gap-1.5"></div>
+
+        <!-- Legend -->
+        <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span>Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600"></span>Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span>Flagged</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600"></span>Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600"></span>Incorrect</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal for Confirmations / Results -->
+  <div id="appModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-base">Modal Title</h3>
+        <button id="modalCloseBtn" type="button" class="text-slate-400 hover:text-white text-lg leading-none">✕</button>
+      </div>
+      <div id="modalBody" class="p-5 text-sm text-slate-700 space-y-3"></div>
+      <div id="modalFooter" class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700"></div>
+
+<script>
+// ============================================================================
+// EXACT PAPER DATA — SRI LANKA LAW COLLEGE ENTRANCE EXAMINATION (2014 MODEL)
+// ============================================================================
+
+const PART1_PAGES = [
+  { pageNo: 1, label: "Cover", qRange: "Instructions" },
+  { pageNo: 2, label: "Page 2", qRange: "1 - 14", start: 1, end: 14 },
+  { pageNo: 3, label: "Page 3", qRange: "15 - 27", start: 15, end: 27 },
+  { pageNo: 4, label: "Page 4", qRange: "28 - 39", start: 28, end: 39 },
+  { pageNo: 5, label: "Page 5", qRange: "40 - 50", start: 40, end: 50 }
+];
+
+const PART2_PAGES = [
+  { pageNo: 1, label: "Cover", qRange: "Instructions" },
+  { pageNo: 2, label: "Page 2", qRange: "1 - 11", start: 1, end: 11 },
+  { pageNo: 3, label: "Page 3", qRange: "12 - 20", start: 12, end: 20 },
+  { pageNo: 4, label: "Page 4", qRange: "21 - 25", start: 21, end: 25 },
+  { pageNo: 5, label: "Page 5", qRange: "26 - 31", start: 26, end: 31 },
+  { pageNo: 6, label: "Page 6", qRange: "32 - 35", start: 32, end: 35 },
+  { pageNo: 7, label: "Page 7", qRange: "36 - 45", start: 36, end: 45 },
+  { pageNo: 8, label: "Page 8", qRange: "46 - 50", start: 46, end: 50 }
+];
+
+const PART1_QUESTIONS = [
+  {
+    id: 1, page: 2, type: "mcq",
+    instructionBefore: "For each of the questions from No. 1 to 30, select the <strong>correct</strong> or the <strong>most appropriate</strong> answer and write the <strong>number</strong> relevant to it <strong>on the dotted line</strong> provided against the question.",
+    text: "A Justice of the Peace is appointed by",
+    options: ["the President.", "the Minister of Justice.", "the Judicial Commission.", "the Attorney General."],
+    answer: 2,
+    explanation: "Under the Judicature Act of Sri Lanka, Justices of the Peace are appointed by the Minister of Justice."
+  },
+  {
+    id: 2, page: 2, type: "mcq",
+    text: "In which year was the Central Bank of Sri Lanka established?",
+    options: ["1948", "1949", "1950", "1951"],
+    answer: 3,
+    explanation: "The Central Bank of Sri Lanka (then Central Bank of Ceylon) was established on August 28, 1950 under the Monetary Law Act No. 58 of 1949."
+  },
+  {
+    id: 3, page: 2, type: "mcq",
+    text: "What is the emergency number to which you can report on matters regarding bribery and corruption?",
+    options: ["1919", "1929", "1954", "1956"],
+    answer: 3,
+    explanation: "1954 is the 24/7 hotline of the Commission to Investigate Allegations of Bribery or Corruption (CIABOC) in Sri Lanka."
+  },
+  {
+    id: 4, page: 2, type: "mcq",
+    text: "Who was the last Governor and the first Governor General of Sri Lanka?",
+    options: ["Sir Henry Monck-Mason Moore", "Sir Oliver Goonetilleke", "Lord Soulbury", "Mr. William Gopallawa"],
+    answer: 1,
+    explanation: "Sir Henry Monck-Mason Moore served as the last British Governor of Ceylon (1944–1948) and became the first Governor-General of Ceylon on February 4, 1948."
+  },
+  {
+    id: 5, page: 2, type: "mcq",
+    text: "Which was made the 25th administrative district in Sri Lanka, according to the 7th amendment of the Constitution of the Democratic Socialist Republic of Sri Lanka?",
+    options: ["Mullaitivu", "Kilinochchi", "Ampara", "Mannar"],
+    answer: 2,
+    explanation: "The 7th Amendment to the 1978 Constitution (1983) established Kilinochchi as the 25th administrative district of Sri Lanka."
+  },
+  {
+    id: 6, page: 2, type: "mcq",
+    text: "Which province in Sri Lanka has the largest number of inland reservoirs?",
+    options: ["Northern", "North Central", "North Western", "Eastern"],
+    answer: 2,
+    explanation: "The North Central Province (Anuradhapura and Polonnaruwa) is widely recognized in Sri Lankan geography and GK exams for having the largest concentration of major ancient inland reservoirs (Wewas), though North Western Province also has a very high count of smaller village tanks."
+  },
+  {
+    id: 7, page: 2, type: "mcq",
+    text: "Which sphere of sports is L.B. Rosa the award winning Sri Lankan sportsman known for?",
+    options: ["Badminton", "Football", "Athletics", "Boxing"],
+    answer: 3,
+    explanation: "Lucien B. Rosa is a celebrated Sri Lankan long-distance runner who won double gold (5,000m and 10,000m) at the 1970 Asian Games."
+  },
+  {
+    id: 8, page: 2, type: "mcq",
+    text: "What is the Government Department that does not belong to any Ministry in Sri Lanka?",
+    options: ["Customs Department", "Auditor General Department", "Police Department", "Immigration and Emigration Department"],
+    answer: 2,
+    explanation: "The Auditor General's Department (National Audit Office) is an independent constitutional body that does not come under any Cabinet Ministry."
+  },
+  {
+    id: 9, page: 2, type: "mcq",
+    text: "What is the lowest age limit set for employing children in domestic labour?",
+    options: ["12 years", "13 years", "14 years", "15 years"],
+    answer: 3,
+    explanation: "At the time of this 2014 paper, the minimum age for employment under Sri Lankan law was 14 years (later raised to 16 years in 2021)."
+  },
+  {
+    id: 10, page: 2, type: "mcq",
+    text: "Which of the following is a <strong>false</strong> statement regarding the current population in Sri Lanka, according to the reports of the 2012 Census and Statistics Department?",
+    options: [
+      "Total population is 20 277 597.",
+      "Female life expectancy is 79.59 years.",
+      "Male life expectancy is 72.43 years.",
+      "The density of the population is 450 per square kilometre."
+    ],
+    answer: 4,
+    explanation: "According to the 2012 Census, Sri Lanka's population density was approximately 323 persons per square kilometre, not 450."
+  },
+  {
+    id: 11, page: 2, type: "mcq",
+    text: "Which is the <strong>incompatible</strong> pair?",
+    options: [
+      "Devar Suryasena - Music",
+      "Father Peter Pillai - Education",
+      "M.C. Siddi Lebbe - Commerce",
+      "D.B. Dhanapala - Journalism"
+    ],
+    answer: 3,
+    explanation: "M.C. Siddi Lebbe (1838–1898) was a renowned lawyer, educationist, writer, and Muslim revivalist leader—not primarily associated with Commerce."
+  },
+  {
+    id: 12, page: 2, type: "mcq",
+    text: "The Registration of births and deaths in Sri Lanka was introduced by the",
+    options: ["Arabs.", "Portuguese.", "Dutch.", "British."],
+    answer: 3,
+    explanation: "The Dutch first introduced systematic registration of births, marriages, and deaths in Sri Lanka via the Dutch 'School Thomboes' (parish registers)."
+  },
+  {
+    id: 13, page: 2, type: "mcq",
+    text: "Which is the South American Country where a native of the country has been appointed as the President?",
+    options: ["Bolivia", "Uruguay", "Columbia", "Equador"],
+    answer: 1,
+    explanation: "Evo Morales became the first indigenous (native Aymara) President of Bolivia in 2006."
+  },
+  {
+    id: 14, page: 2, type: "mcq",
+    text: "What is the grain that can be kept for a long period of time without being spoilt?",
+    options: ["Gingili", "Kurakkan", "Meneri", "Barley"],
+    answer: 2,
+    explanation: "Kurakkan (finger millet) is renowned in Sri Lanka for its resistance to storage pests and its ability to be stored for many years without spoiling."
+  },
+  {
+    id: 15, page: 3, type: "mcq",
+    text: "Sri Lanka has attained a high position with regard to human development because of",
+    options: [
+      "many natural resources.",
+      "the availability of infrastructure.",
+      "the high level of state welfarism.",
+      "the high literacy rate."
+    ],
+    answer: 4,
+    explanation: "Sri Lanka's high Human Development Index (HDI) ranking is directly boosted by its exceptionally high literacy rate (alongside long life expectancy driven by free education and healthcare)."
+  },
+  {
+    id: 16, page: 3, type: "mcq",
+    text: "Which one of the following countries has the longest coastal belt?",
+    options: ["Chile", "Russia", "India", "Brazil"],
+    answer: 2,
+    explanation: "Among the four choices, Russia has by far the longest coastline (~37,653 km), followed by Brazil (~7,491 km), India (~7,000 km), and Chile (~6,435 km)."
+  },
+  {
+    id: 17, page: 3, type: "mcq",
+    text: "What is the currency unit used in China?",
+    options: ["Peso", "Yen", "Yuan", "Baht"],
+    answer: 3,
+    explanation: "The currency unit of China is the Yuan (Renminbi / CNY)."
+  },
+  {
+    id: 18, page: 3, type: "mcq",
+    text: "Who was appointed recently as the State Secretary of the United States of America?",
+    options: ["Hillary Clinton", "John Mekayne", "John Kerry", "Condaliza Rice"],
+    answer: 3,
+    explanation: "John Kerry was appointed as the 68th U.S. Secretary of State in February 2013, succeeding Hillary Clinton."
+  },
+  {
+    id: 19, page: 3, type: "mcq",
+    text: "What is the number of bones in an adult human body?",
+    options: ["201", "206", "208", "215"],
+    answer: 2,
+    explanation: "An adult human skeleton consists of 206 bones."
+  },
+  {
+    id: 20, page: 3, type: "mcq",
+    text: "What is the nationality of Pope Benedict XVI who resigned from office recently?",
+    options: ["Italian", "Polish", "French", "German"],
+    answer: 4,
+    explanation: "Pope Benedict XVI (Joseph Ratzinger), who resigned in February 2013, was German."
+  },
+  {
+    id: 21, page: 3, type: "mcq",
+    text: "According to the Convention of Child Rights, “a child” is one who is under",
+    options: ["15 years.", "16 years.", "17 years.", "18 years."],
+    answer: 4,
+    explanation: "Article 1 of the UN Convention on the Rights of the Child (UNCRC) defines a child as every human being below the age of 18 years."
+  },
+  {
+    id: 22, page: 3, type: "mcq",
+    text: "Which of the following Indian city is well known for information technology?",
+    options: ["Chennai", "Bangalore", "Mumbai", "Trichy"],
+    answer: 2,
+    explanation: "Bangalore (Bengaluru) is famously known as the 'Silicon Valley of India' for its major IT industry."
+  },
+  {
+    id: 23, page: 3, type: "mcq",
+    text: "The statement, ‘Philosophers have interpreted the world. But the real task is to change the world’ was made by",
+    options: ["Karl Marx", "Rousseau", "Ma O Zedong", "Mahatma Gandhi"],
+    answer: 1,
+    explanation: "This is Karl Marx's famous 11th Thesis on Feuerbach (1845)."
+  },
+  {
+    id: 24, page: 3, type: "mcq",
+    text: "In which country is the Tahir Square where many political clashes have taken place, situated?",
+    options: ["China", "Greece", "Egypt", "Myanmar"],
+    answer: 3,
+    explanation: "Tahrir Square is located in downtown Cairo, Egypt, and was the focal point of the 2011 Egyptian Revolution."
+  },
+  {
+    id: 25, page: 3, type: "mcq",
+    text: "What is the biggest problem that the world has to face as a result of the Scientific and Technological Development?",
+    options: ["Depletion of resources", "Manufacture of weapons", "Global warming", "Conspicuous consumption"],
+    answer: 3,
+    explanation: "Global warming (climate change caused by greenhouse gas emissions from industrialization and technology) is regarded as the foremost global challenge."
+  },
+  {
+    id: 26, page: 3, type: "mcq",
+    text: "Which is the Asian country that is famous for human and physical resource management?",
+    options: ["China", "Singapore", "Malaysia", "Japan"],
+    answer: 4,
+    explanation: "Japan is renowned worldwide for excelling in human and physical resource management despite limited natural resources (with Singapore also noted for human resource efficiency)."
+  },
+  {
+    id: 27, page: 3, type: "mcq",
+    text: "2012 DA 14 is",
+    options: [
+      "a latest anti weapon-missile produced by America.",
+      "a computer virus discovered recently.",
+      "an astroid that travelled close to the earth recently.",
+      "a space shuttle landed on Mars."
+    ],
+    answer: 3,
+    explanation: "2012 DA14 (later named 367943 Duende) is a near-Earth asteroid that passed within 27,700 km of Earth on February 15, 2013."
+  },
+  {
+    id: 28, page: 4, type: "mcq",
+    text: "Which is the range of mountains that separates Asia from the European Continent?",
+    options: ["the Everest", "the Urals", "the Alps", "the Pyranees"],
+    answer: 2,
+    explanation: "The Ural Mountains run north to south through western Russia and form the traditional physiographic boundary between Europe and Asia."
+  },
+  {
+    id: 29, page: 4, type: "mcq",
+    text: "In which of the dramas of William Shakespeare is the character of Brutus found?",
+    options: ["Merchant of Venice", "Julius Caesar", "Romeo and Juliet", "Hamlet"],
+    answer: 2,
+    explanation: "Marcus Brutus is one of the central tragic characters in William Shakespeare's 'Julius Caesar'."
+  },
+  {
+    id: 30, page: 4, type: "mcq",
+    text: "Which is the primary chemical found in limestone?",
+    options: ["Clacium Oxide", "Calcium Sulphate", "Calcium Carbonate", "Calcium Phosphate"],
+    answer: 3,
+    explanation: "Limestone is a sedimentary rock composed largely of Calcium Carbonate (CaCO₃)."
+  },
+  // Short Answer Questions 31-50
+  {
+    id: 31, page: 4, type: "short",
+    instructionBefore: "For each of the questions from No. <strong>31 to 50</strong>, write the <strong>answer on the dotted line</strong> provided.",
+    text: "What is the term used to convey the present language policy of Sri Lanka?",
+    modelAnswer: "Trilingual Policy (Tri-lingual Sri Lanka)",
+    keywords: ["trilingual", "tri-lingual", "three language", "official language"],
+    explanation: "Sri Lanka adopted the Trilingual Policy ('Tri-lingual Sri Lanka') promoting fluency in Sinhala, Tamil, and English."
+  },
+  {
+    id: 32, page: 4, type: "short",
+    text: "State the code route number of the first Highway in Sri Lanka.",
+    modelAnswer: "E01 (E-01)",
+    keywords: ["e01", "e-01", "e 01", "e1"],
+    explanation: "The Southern Expressway (Sri Lanka's first E-class highway) has the route code E01."
+  },
+  {
+    id: 33, page: 4, type: "short",
+    text: "What is the name of the Power Plant that was recently constructed to provide electricity to the Jaffna Peninsula?",
+    modelAnswer: "Uthuru Janani Power Station (Chunnakam Power Plant)",
+    keywords: ["uthuru janani", "chunnakam", "uturu janani"],
+    explanation: "The 24 MW Uthuru Janani thermal power station in Chunnakam was commissioned in January 2013 to supply electricity to the Jaffna Peninsula."
+  },
+  {
+    id: 34, page: 4, type: "short",
+    text: "Who is the Sri Lankan Judge who has served as the Vice President of the International Court of Justice?",
+    modelAnswer: "Judge Christopher Gregory Weeramantry (C. G. Weeramantry)",
+    keywords: ["weeramantry", "veeramantry"],
+    explanation: "Justice C. G. Weeramantry served as a Judge (1991–2000) and Vice-President (1997–2000) of the International Court of Justice (ICJ)."
+  },
+  {
+    id: 35, page: 4, type: "short",
+    text: "What is the highest honorary title awarded for national service in Sri Lanka?",
+    modelAnswer: "Sri Lankabhimanya",
+    keywords: ["sri lankabhimanya", "lankabhimanya"],
+    explanation: "Sri Lankabhimanya ('The Pride of Sri Lanka') is the highest national honour awarded by the President of Sri Lanka."
+  },
+  {
+    id: 36, page: 4, type: "short",
+    text: "What is the Asian Country which has been isolated by most International Organizations of the World?",
+    modelAnswer: "North Korea (Democratic People's Republic of Korea)",
+    keywords: ["north korea", "dprk"],
+    explanation: "North Korea is the most diplomatically and economically isolated nation in Asia due to international sanctions and its nuclear program."
+  },
+  {
+    id: 37, page: 4, type: "short",
+    text: "How is an order given by a higher court to a lower court instructing it to render its general duties known?",
+    modelAnswer: "Writ of Mandamus (Mandamus)",
+    keywords: ["mandamus"],
+    explanation: "A Writ of Mandamus is a judicial remedy issued by a superior court commanding a lower court or public authority to perform a public or statutory duty."
+  },
+  {
+    id: 38, page: 4, type: "short",
+    text: "What is the Indian religious festival held once in 12 years to which the highest number of pilgrims of the world is drawn?",
+    modelAnswer: "Kumbh Mela (Maha Kumbh Mela)",
+    keywords: ["kumbh mela", "kumbha mela", "kumbh"],
+    explanation: "The Kumbh Mela is a major Hindu pilgrimage and festival celebrated in a 12-year cycle, drawing the largest peaceful gathering of pilgrims in the world."
+  },
+  {
+    id: 39, page: 4, type: "short",
+    text: "Which UN Agency is considered as the clearing house for Education in the World?",
+    modelAnswer: "UNESCO (United Nations Educational, Scientific and Cultural Organization)",
+    keywords: ["unesco"],
+    explanation: "UNESCO leads global education coordination and serves as the UN's international clearing house for education."
+  },
+  {
+    id: 40, page: 5, type: "short",
+    text: "Which country is planning to hold a referendum to sever itself from Great Britain?",
+    modelAnswer: "Scotland",
+    keywords: ["scotland"],
+    explanation: "Scotland planned and held its independence referendum on September 18, 2014."
+  },
+  {
+    id: 41, page: 5, type: "short",
+    text: "What is the sport, Serena Williams is famous for?",
+    modelAnswer: "Tennis",
+    keywords: ["tennis"],
+    explanation: "Serena Williams is one of the greatest professional tennis players of all time."
+  },
+  {
+    id: 42, page: 5, type: "short",
+    text: "What is the name of the Pakistan girl who was shot by a Taleban militant in 2012, for raising her voice for women’s right to education?",
+    modelAnswer: "Malala Yousafzai",
+    keywords: ["malala", "yousafzai"],
+    explanation: "Malala Yousafzai survived an assassination attempt by the Taliban in October 2012 and went on to win the 2014 Nobel Peace Prize."
+  },
+  {
+    id: 43, page: 5, type: "short",
+    text: "Why have laws on mixing iodine to salt been enforced?",
+    modelAnswer: "To prevent Goitre / Iodine Deficiency Disorders (IDD)",
+    keywords: ["goitre", "goiter", "iodine deficiency", "thyroid", "galagandaya"],
+    explanation: "Universal salt iodization was mandated by law in Sri Lanka to eradicate goitre and other iodine deficiency disorders."
+  },
+  {
+    id: 44, page: 5, type: "short",
+    text: "Write the full name of the international organization, indicated by the acronym ‘ASEAN’.",
+    modelAnswer: "Association of Southeast Asian Nations",
+    keywords: ["association of southeast asian nations", "association of south east asian nations"],
+    explanation: "ASEAN stands for the Association of Southeast Asian Nations."
+  },
+  {
+    id: 45, page: 5, type: "short",
+    text: "Who is the inventor of the computer language known as ‘Java’?",
+    modelAnswer: "James Gosling",
+    keywords: ["james gosling", "gosling"],
+    explanation: "James Gosling led the team at Sun Microsystems that invented the Java programming language in 1995."
+  },
+  {
+    id: 46, page: 5, type: "short",
+    text: "What is the name given to the technology which enables you to join the computer network without cords/lines?",
+    modelAnswer: "Wi-Fi (Wireless Fidelity / Wireless Technology)",
+    keywords: ["wi-fi", "wifi", "wireless"],
+    explanation: "Wi-Fi (Wireless Fidelity) allows devices to connect to a local area network and the Internet wirelessly."
+  },
+  {
+    id: 47, page: 5, type: "short",
+    text: "What is the reason for the film ‘Vishvarupam’ by Kamal Hassan, to be suspended temporarily in Tamilnadu as well as in Sri Lanka?",
+    modelAnswer: "Protests/objections that it hurt the religious sentiments of Muslims / portrayed Muslims negatively",
+    keywords: ["muslim", "islam", "religious", "sentiment", "protest", "terrorist", "objection"],
+    explanation: "In early 2013, 'Vishwaroopam' was temporarily suspended following protests from Muslim groups alleging that certain scenes negatively portrayed the community and hurt religious sentiments."
+  },
+  {
+    id: 48, page: 5, type: "short",
+    text: "Who is the distinguished Indian Sitar maestro who died recently?",
+    modelAnswer: "Pandit Ravi Shankar",
+    keywords: ["ravi shankar", "ravishankar"],
+    explanation: "Indian sitar virtuoso and composer Pandit Ravi Shankar passed away on December 11, 2012."
+  },
+  {
+    id: 49, page: 5, type: "short",
+    text: "Which Court of Justice issues a writ of Habeas Corpus?",
+    modelAnswer: "Court of Appeal (and Provincial High Court)",
+    keywords: ["court of appeal", "appeal court", "high court"],
+    explanation: "In Sri Lanka, the Court of Appeal (under Article 141 of the Constitution) and the High Court of the Provinces have jurisdiction to issue writs of Habeas Corpus."
+  },
+  {
+    id: 50, page: 5, type: "short",
+    text: "Who was the British planter who worked together with the leftist parties of Sri Lanka to uplift the living conditions of the estate labourers during the period when Sri Lanka was a Colony?",
+    modelAnswer: "Mark Anthony Bracegirdle",
+    keywords: ["bracegirdle"],
+    explanation: "Mark Anthony Bracegirdle was a British-Australian planter who joined the Lanka Sama Samaja Party (LSSP) in the 1930s to champion estate workers' rights, sparking the famous Bracegirdle Incident (1937)."
+  }
+];
+
+// ============================================================================
+// PART II — INTELLIGENCE (50 QUESTIONS)
+// ============================================================================
+
+const PART2_QUESTIONS = [
+  // Q1-5 Odd pair out
+  {
+    id: 1, page: 2, type: "mcq",
+    instructionBefore: "Under each of the questions from No. <strong>1 to 5</strong>, four pairs of words each are given. Of them, three pairs of words show a certain relationship among the words contained in them. Select the pair of words that does <strong>not</strong> show such relationship and write the <strong>number</strong> of the choice relevant to it <strong>on the dotted line</strong> provided against the question.",
+    text: "",
+    options: ["farm - harvest", "hospital - treatment", "school - education", "bank - loans"],
+    answer: 1,
+    explanation: "Hospital, school, and bank provide institutional services (treatment, education, loans), whereas a farm yields a physical agricultural crop (harvest)."
+  },
+  {
+    id: 2, page: 2, type: "mcq",
+    text: "",
+    options: ["elder brother - younger brother", "mother - son", "grand father - grand son", "aunt - niece"],
+    answer: 1,
+    explanation: "Pairs (2), (3), and (4) are across different generations, whereas elder brother and younger brother belong to the same generation."
+  },
+  {
+    id: 3, page: 2, type: "mcq",
+    text: "",
+    options: ["fish - fins", "parrot - feathers", "motor vehicle - tyres", "boat - water"],
+    answer: 4,
+    explanation: "Fins, feathers, and tyres are physical parts of the animal/vehicle used for movement, whereas water is the external medium on which a boat moves."
+  },
+  {
+    id: 4, page: 2, type: "mcq",
+    text: "",
+    options: ["elephant - deer", "iguana - crocodile", "ship - boat", "mattress - pillow"],
+    answer: 4,
+    explanation: "Pairs (1), (2), and (3) each list two items of the same class (mammals, reptiles, watercraft), whereas mattress and pillow are distinct complementary bedding items."
+  },
+  {
+    id: 5, page: 2, type: "mcq",
+    text: "",
+    options: ["patient - hospital", "pupil - school", "offender - prison", "destitute person - refugee camp"],
+    answer: 4,
+    explanation: "A patient belongs in a hospital, a pupil in a school, and an offender in a prison; a refugee camp is specifically for refugees, not destitute persons in general."
+  },
+  // Q6-10 Similar relationship word
+  {
+    id: 6, page: 2, type: "mcq",
+    instructionBefore: "Under each of the questions from No. <strong>6 to 10</strong>, the three words given at first show a similar relationship according to a certain characteristic. Select another word that shows the same relationship out of the choices of answers and write the <strong>number</strong> of the choice relevant to it <strong>on the dotted line</strong> provided against the question.",
+    text: "aunt, father, mother",
+    options: ["elder brother", "uncle", "younger brother", "grand father"],
+    answer: 2,
+    explanation: "Aunt, father, and mother all belong to the parents' generation; 'uncle' belongs to that same generation."
+  },
+  {
+    id: 7, page: 2, type: "mcq",
+    text: "mountain, plateau, river",
+    options: ["current", "tank(wewa)", "sea", "precipice"],
+    answer: 3,
+    explanation: "Mountain, plateau, and river are major natural geographical features; 'sea' matches this category (whereas a tank/wewa is man-made and current is a flow)."
+  },
+  {
+    id: 8, page: 2, type: "mcq",
+    text: "handkerchief, sarong, frock",
+    options: ["belt", "flag", "hat", "blouse"],
+    answer: 4,
+    explanation: "Handkerchief, sarong, and frock are wearable fabric/textile items; 'blouse' is a cloth garment in the same group."
+  },
+  {
+    id: 9, page: 2, type: "mcq",
+    text: "potato, sweet potato, carrot",
+    options: ["leeks", "raddish", "peanuts", "ginger"],
+    answer: 2,
+    explanation: "Potato, sweet potato, carrot, and radish are all underground root/tuber vegetables."
+  },
+  {
+    id: 10, page: 2, type: "mcq",
+    text: "lungs, heart, kidneys",
+    options: ["liver", "brain", "nose", "mouth"],
+    answer: 1,
+    explanation: "Lungs, heart, kidneys, and liver are all vital internal organs situated in the torso (thoracic/abdominal cavity)."
+  },
+  // Q11-15 Syllogisms
+  {
+    id: 11, page: 2, type: "syllogism",
+    instructionBefore: `Under each question from No. <strong>11 to 15</strong>, two statements I and II, and two conclusions <em>A</em> and <em>B</em> that are expected to be reached on the basis of those statements are given. Though, those statements or conclusions may seem to be false, they should be considered as true here.<br><br>Accordingly, based on the two statements given, out of those two conclusions<ul class="mt-2 ml-5 space-y-1 list-none"><li>✳ if only the conclusion <em>A</em> can be reached definitely, write number <strong>1</strong>,</li><li>✳ if only the conclusion <em>B</em> can be reached definitely, write number <strong>2</strong>,</li><li>✳ if both conclusions <em>A</em> and <em>B</em> can be reached definitely, write number <strong>3</strong>,</li><li>✳ if both conclusions <em>A</em> and <em>B</em> cannot be reached definitely, write number <strong>4</strong>,</li></ul><div class="mt-1"><strong>on the dotted line</strong> provided against the question.</div>`,
+    statements: ["All story books are newspapers.", "Some newspapers are magazines."],
+    conclusions: ["Some magazines are newspapers.", "Some story books are magazines."],
+    answer: 1,
+    explanation: "From II ('Some newspapers are magazines'), it definitely follows that 'Some magazines are newspapers' (A). However, story books and magazines do not necessarily overlap (B does not follow). Answer: 1."
+  },
+  {
+    id: 12, page: 3, type: "syllogism",
+    statements: ["All clerks are managers.", "All managers are teachers."],
+    conclusions: ["All managers are clerks.", "All clerks are teachers."],
+    answer: 2,
+    explanation: "Since All clerks ⊂ All managers ⊂ All teachers, 'All clerks are teachers' (B) is definitely true, while the converse 'All managers are clerks' (A) does not follow. Answer: 2."
+  },
+  {
+    id: 13, page: 3, type: "syllogism",
+    statements: ["All cricketers are volleyball players.", "All elle players are cricketers."],
+    conclusions: ["There are no cricketers who do not play elle.", "There are no cricketers who do not play volleyball."],
+    answer: 2,
+    explanation: "Conclusion B ('no cricketers who do not play volleyball') is logically identical to Statement I ('All cricketers are volleyball players'). Conclusion A claims all cricketers play elle, which is the invalid converse of II. Answer: 2."
+  },
+  {
+    id: 14, page: 3, type: "syllogism",
+    statements: ["Some pens are pencils.", "All pencils are books."],
+    conclusions: ["Some pens are pencils as well as books.", "Some pens are books."],
+    answer: 3,
+    explanation: "The pens that are pencils (Statement I) must also be books (Statement II). Therefore both A ('Some pens are pencils as well as books') and B ('Some pens are books') definitely follow. Answer: 3."
+  },
+  {
+    id: 15, page: 3, type: "syllogism",
+    statements: ["Some butterflies are birds.", "The butterflies that are not birds are geckos (house lizards)."],
+    conclusions: ["There are butterflies that are neither birds nor geckos.", "The birds that are not butterflies are not geckos."],
+    answer: 4,
+    explanation: "Statement II states every non-bird butterfly is a gecko, directly contradicting A. Nothing is given about whether non-butterfly birds can be geckos, so B cannot be reached. Answer: 4."
+  },
+  // Q16-20 Word Coding
+  {
+    id: 16, page: 3, type: "mcq",
+    instructionBefore: "In each question from No. <strong>16 to 20</strong>, a certain word each is coded according to a certain method and given at first. Select the answer that shows the second word given with that word too when it is coded in the same manner and write the <strong>number</strong> of the choice relevant to it <strong>on the dotted line</strong> against the question.",
+    text: "If the word <strong>CHAIR</strong> is coded and stated as <strong>RIAHC</strong>, as how is the word <strong>WHOLE</strong> stated when coded?",
+    options: ["EHOLW", "HWOLE", "ELOHW", "OLEWH"],
+    answer: 3,
+    explanation: "CHAIR reversed is RIAHC. Reversing WHOLE gives ELOHW."
+  },
+  {
+    id: 17, page: 3, type: "mcq",
+    text: "If the word <strong>LEVEL</strong> is coded and stated as <strong>OHYHO</strong>, as how is the word <strong>DID</strong> stated when coded?",
+    options: ["RPR", "GLG", "HLH", "MAM"],
+    answer: 2,
+    explanation: "Each letter shifts forward by +3 in the alphabet (L→O, E→H, V→Y). Applying +3 to DID gives D→G, I→L, D→G = GLG."
+  },
+  {
+    id: 18, page: 3, type: "mcq",
+    text: "If the word <strong>ELEPHANT</strong> is coded and stated as <strong>DMDQGBMU</strong>, as how is the word <strong>MOUSE</strong> stated when coded?",
+    options: ["LPTTD", "LPTVD", "KPTTD", "LPTVF"],
+    answer: 1,
+    explanation: "Letters alternate −1, +1, −1, +1... (E−1=D, L+1=M, E−1=D, P+1=Q...). For MOUSE: M−1=L, O+1=P, U−1=T, S+1=T, E−1=D → LPTTD."
+  },
+  {
+    id: 19, page: 3, type: "mcq",
+    text: "If the word <strong>BEAR</strong> is coded and stated as <strong>CGDV</strong>, as how is the word <strong>HAT</strong> stated when coded?",
+    options: ["JCV", "ICW", "IBU", "KEX"],
+    answer: 2,
+    explanation: "Shifts increase by +1, +2, +3, +4 (B+1=C, E+2=G, A+3=D, R+4=V). For HAT: H+1=I, A+2=C, T+3=W → ICW."
+  },
+  {
+    id: 20, page: 3, type: "mcq",
+    text: "If the word <strong>WHERE</strong> is coded and stated as <strong>SDANA</strong>, as how is the word <strong>NUT</strong> stated when coded?",
+    options: ["JQP", "KRQ", "JRQ", "KRP"],
+    answer: 1,
+    explanation: "Each letter shifts backward by −4 (W→S, H→D, E→A, R→N, E→A). For NUT: N−4=J, U−4=Q, T−4=P → JQP."
+  },
+  // Q21-25 Timetable Logic Puzzle
+  {
+    id: 21, page: 4, type: "mcq",
+    instructionBefore: `Questions from No. <strong>21 to 25</strong> are based on the following information about planning of a time table for a course on Law Education.<div class="mt-2 pl-4 space-y-1.5 text-[14px]"><p>❖ When preparing a time table of an institution where a course on Law Education is conducted, it has been planned to teach six subjects in six periods of one hour each from 8.00 a.m. to 4.00 p.m. on Mondays as follows. In addition to that, a period is allotted for the discussion of students’ problems too.</p><ul class="pl-5 space-y-1 list-none"><li>✳ The six subjects that have been planned to be taught are Constitutional Law, Family Law, Land Law, Agreements Law, Administrative Law and Commercial Law.</li><li>✳ Agreements Law should be taught between 11.00 a.m. and 12.00 noon.</li><li>✳ Constitutional Law and Family Law, and Land Law and Family Law should be taught in two adjacent periods.</li><li>✳ Agreements Law and Commercial Law are taught by the same lecturer and he does not stay in the institution for more than three hours.</li><li>✳ Commercial Law has been planned to be taught after Constitutional Law.</li><li>✳ The last period has not been selected for the discussion of students’ problems.</li><li>✳ Time from 12.00 noon to 1.00 p.m. is allotted for lunch.</li></ul></div><p class="mt-3">According to this information, select the correct answer for each of the following questions and write the <strong>number</strong> of the choice relevant to it <strong>on the dotted line</strong> provided against the question.</p>`,
+    text: "For what is the period between 1.00 - 2.00 p.m. allotted?",
+    options: ["Administrative Law", "Commercial Law", "Land Law", "Discussion of students’ problems"],
+    answer: 2,
+    explanation: "Agreements Law is 11:00–12:00 and Lunch is 12:00–1:00. Because the same lecturer teaches Commercial Law and stays ≤ 3 hours (and Commercial Law is after Constitutional Law), Commercial Law must be at 1:00–2:00 p.m."
+  },
+  {
+    id: 22, page: 4, type: "mcq",
+    text: "For which subject is the period from 8.00 - 9.00 a.m. allotted?",
+    options: ["Constitutional Law or Family Law", "Constitutional Law or Land Law", "Family Law or Land Law", "Agreements Law or Commernce Law"],
+    answer: 2,
+    explanation: "The 3-hour block {Constitutional, Family, Land} with Family Law in the middle must occupy 8:00–11:00 a.m. Thus 8:00–9:00 a.m. is either Constitutional Law or Land Law."
+  },
+  {
+    id: 23, page: 4, type: "mcq",
+    text: "For which subject is the period from 9.00 - 10.00 a.m. allotted?",
+    options: ["Constitutional Law", "Family Law", "Land Law", "Administrative Law"],
+    answer: 2,
+    explanation: "Since Family Law is adjacent to both Constitutional Law and Land Law in the 8:00–11:00 a.m. block, Family Law must occupy the middle slot: 9:00–10:00 a.m."
+  },
+  {
+    id: 24, page: 4, type: "mcq",
+    text: "For what is the period from 2.00 - 3.00 p.m. allotted?",
+    options: ["Discussion of Students’ problems", "Commercial Law", "Administrative Law", "Constitutional Law"],
+    answer: 1,
+    explanation: "The two remaining afternoon slots are 2:00–3:00 and 3:00–4:00 for Administrative Law and Discussion. Since Discussion cannot be the last period (3:00–4:00), Discussion is at 2:00–3:00 p.m."
+  },
+  {
+    id: 25, page: 4, type: "mcq",
+    text: "To teach which subject is the period from 10.00 - 11.00 a.m. allotted?",
+    options: ["Constitutional Law or Administrative Law", "Constitutional Law or Land Law", "Family law or Land Law", "Constitutional Law or Commercial Law"],
+    answer: 2,
+    explanation: "In the 8:00–11:00 a.m. block with Family Law at 9:00–10:00, the 10:00–11:00 a.m. slot is either Constitutional Law or Land Law."
+  },
+  // Q26-30 Venn Diagram
+  {
+    id: 26, page: 5, type: "numeric",
+    instructionBefore: "Questions from No. <strong>26 to 30</strong> are based on the following diagram that represents a group of members of a certain society and the information related to it.",
+    diagramId: "venn_26_30",
+    text: "How many members thuogh married are there who are <strong>not</strong> having over 10 years membership?",
+    modelAnswer: "69",
+    acceptedAnswers: ["69"],
+    explanation: "Married members (large square) = 22 + 12 + 10 + 25 + 15. Excluding those with >10 years membership (inside the triangle: 15) gives 22 + 12 + 10 + 25 = 69."
+  },
+  {
+    id: 27, page: 5, type: "numeric",
+    text: "Among this group how many married females are there who are <strong>not</strong> engaged in government employment?",
+    modelAnswer: "40",
+    acceptedAnswers: ["40"],
+    explanation: "Married females (Square ∩ Rectangle) = 10 + 25 + 15. Excluding those in government employment (inside the circle: 10) gives 25 + 15 = 40."
+  },
+  {
+    id: 28, page: 5, type: "numeric",
+    text: "How many <strong>unmarried</strong> female members are there who are <strong>not</strong> engaged in government employment?",
+    modelAnswer: "47",
+    acceptedAnswers: ["47"],
+    explanation: "Female members (Rectangle) outside the Square (unmarried) and outside the Circle (not gov. employed) are 30 + 17 = 47."
+  },
+  {
+    id: 29, page: 5, type: "numeric",
+    text: "What is the difference between the number of members who are engaged in government employment and that of married females?",
+    modelAnswer: "14",
+    acceptedAnswers: ["14"],
+    explanation: "Government employment (Circle) = 4 + 22 + 10 = 36. Married females (Square ∩ Rectangle) = 10 + 25 + 15 = 50. Difference = 50 − 36 = 14."
+  },
+  {
+    id: 30, page: 5, type: "numeric",
+    text: "How many members do <strong>not</strong> belong to the married category?",
+    modelAnswer: "59",
+    acceptedAnswers: ["59"],
+    explanation: "Members outside the large square = 4 + 30 + 17 + 8 = 59."
+  },
+  // Q31-35 Visual Pattern Sequences
+  {
+    id: 31, page: 5, type: "visual_mcq",
+    instructionBefore: "In each question from No. <strong>31 to 35</strong>, four diagrams each arranged in a certain pattern are given with a mark “?”. To suit that pattern, select the diagram that should be at the place marked with “?” and write the <strong>number</strong> of the choice relevant to it <strong>on the dotted line</strong> provided against the question.",
+    diagramId: "seq_31",
+    answer: 2,
+    explanation: "Each step shifts the existing symbols 2 positions clockwise around the border (keeping 1 of each earlier shape) and introduces 2 copies of a new symbol. Next clockwise from top-left: △, *, ○, □, ×, × → Choice (2)."
+  },
+  {
+    id: 32, page: 6, type: "visual_mcq",
+    diagramId: "seq_32",
+    answer: 1,
+    explanation: "The clockwise curved arrow rotates 90° clockwise each step (top → right → bottom → left → top), while the small symbol alternates between bottom-right and top-left corners, placing a new combined symbol (⊕) at bottom-right → Choice (1)."
+  },
+  {
+    id: 33, page: 6, type: "visual_mcq",
+    diagramId: "seq_33",
+    answer: 4,
+    explanation: "The shaded area remains constant at 2 grid squares while progressing from 1 triangle along the bottom/corner to 2 triangles on the right edge, continuing to 4 corner triangles of 0.5 sq each (total area 2) → Choice (4)."
+  },
+  {
+    id: 34, page: 6, type: "visual_mcq",
+    diagramId: "seq_34",
+    answer: 4,
+    explanation: "The circle is partitioned into 1, 2, 3, and 4 regions successively. The 5th diagram must have 5 regions → Choice (4)."
+  },
+  {
+    id: 35, page: 6, type: "visual_mcq",
+    diagramId: "seq_35",
+    answer: 2,
+    explanation: "The arcs alternate between facing inward (enclosing the dot) and outward, while adding one inner arc every 2 steps (2 arcs → 2 flipped → 3 arcs → 3 flipped → 4 inward arcs) → Choice (2)."
+  },
+  // Q36-40 Word Problems
+  {
+    id: 36, page: 7, type: "numeric",
+    instructionBefore: "For each question from No. <strong>36 to 40</strong>, select the correct answer and write that <strong>answer on the dotted line</strong> provided against the question.",
+    text: "A particular man walks 100 m to the east and then turns to the left and walks 50 m. Again he turns to the right, walks 100 m and turns to the right again and walks 50 m. How far is he now from the place where he started his journey in metres?",
+    modelAnswer: "200",
+    acceptedAnswers: ["200", "200m", "200 m", "200 metres", "200 meters"],
+    explanation: "Eastward movement = 100 m + 100 m = 200 m. Northward 50 m and southward 50 m cancel out. Total distance from start = 200 m."
+  },
+  {
+    id: 37, page: 7, type: "numeric",
+    text: "When Chaminda was born, his father was 30 years older than Chaminda’s brother and his uncle was 20 years older than Chaminda’s sister. Chaminda’s uncle is 4 years younger than Chaminda’s father. Chaminda’s brother is 5 years older than Chaminda. When Chaminda was born how old was his sister, in years?",
+    modelAnswer: "11",
+    acceptedAnswers: ["11", "11 years", "11 yrs"],
+    explanation: "When Chaminda = 0: Brother = 5 → Father = 5 + 30 = 35 → Uncle = 35 − 4 = 31 → Sister = 31 − 20 = 11 years."
+  },
+  {
+    id: 38, page: 7, type: "numeric",
+    text: "On a paper the letters A,B,C,D and E have been written in a line in order. A particular child counts the numerals upto 267 so as A=1, B=2, C=3, D=4, E=5 etc from left to right and again as D=6, C=7, B=8, A=9 etc from right to left and again as B=10, C=11 etc from left to right. Which letter does he count as 267?",
+    modelAnswer: "C",
+    acceptedAnswers: ["c"],
+    explanation: "The counting pattern repeats every 8 numbers: (1:A, 2:B, 3:C, 4:D, 5:E, 6:D, 7:C, 8:B). Dividing 267 by 8 gives 33 with remainder 3 → letter C."
+  },
+  {
+    id: 39, page: 7, type: "numeric",
+    text: "Mr. Silva settled a loan taken from Mr. Perera in Rs. 10 notes and Rs. 50 notes. Mr. Perera counted the money and told that it was Rs. 200 less. The reason for that was, he had erroneously counted Rs. 10 notes as Rs. 50 notes and Rs. 50 notes as Rs 10 notes. If the total number of notes used for repaying the loan is 35, what is the loan to be paid by Mr. Silva?",
+    modelAnswer: "Rs. 1150",
+    acceptedAnswers: ["1150", "rs. 1150", "rs 1150", "rs.1150", "1,150", "rs. 1,150"],
+    explanation: "Let x = Rs. 10 notes and y = Rs. 50 notes. x + y = 35 and (10x + 50y) − (50x + 10y) = 200 ⇒ 40(y − x) = 200 ⇒ y − x = 5. Thus y = 20, x = 15. Loan = 15×10 + 20×50 = Rs. 1150."
+  },
+  {
+    id: 40, page: 7, type: "numeric",
+    text: "A cat tries to reach the top of a post that is 40 feet high, along it. Until it reaches the top, it maintains the same speed. It climbs up 10 feet each of the post in every 2 minutes. Each time it climbs 10 feet, it slips down 4 feet. How many minutes does it take to reach the top of the post?",
+    modelAnswer: "12",
+    acceptedAnswers: ["12", "12 minutes", "12 mins", "12 min"],
+    explanation: "Net gain per 2-minute cycle is 10 − 4 = 6 ft. After 5 cycles (10 minutes), the cat reaches 30 ft. In the next 2 minutes, it climbs 10 ft to reach 40 ft (the top) without slipping. Total = 12 minutes."
+  },
+  // Q41-45 Number Grids
+  {
+    id: 41, page: 7, type: "grid_numeric",
+    instructionBefore: "For each question from No. <strong>41 to 45</strong>, a grid of numerals each arranged in a certain pattern is given. According to the pattern find the numeral that should be posted at the place marked with “?” and write that <strong>numeral on the dotted line</strong> provided against the question.",
+    grid: [[8, 27, 3], [5, 36, 6], [7, 24, 3], [9, "?", 6]],
+    modelAnswer: "60",
+    acceptedAnswers: ["60"],
+    explanation: "Rule: Middle = (Left + 1) × Right. Check: (8+1)×3 = 27; (5+1)×6 = 36; (7+1)×3 = 24. Therefore (9+1)×6 = 60."
+  },
+  {
+    id: 42, page: 7, type: "grid_numeric",
+    grid: [[8, 40, 13], [7, 14, 9], [10, 40, 14], [5, "?", 12]],
+    modelAnswer: "35",
+    acceptedAnswers: ["35"],
+    explanation: "Rule: Middle = Left × (Right − Left). Check: 8×(13−8) = 40; 7×(9−7) = 14; 10×(14−10) = 40. Therefore 5×(12−5) = 35."
+  },
+  {
+    id: 43, page: 7, type: "grid_numeric",
+    grid: [[4, 52, 6], [3, 58, 7], [6, 40, 2], [8, "?", 3]],
+    modelAnswer: "73",
+    acceptedAnswers: ["73"],
+    explanation: "Rule: Middle = Left² + Right². Check: 4²+6² = 52; 3²+7² = 58; 6²+2² = 40. Therefore 8²+3² = 64 + 9 = 73."
+  },
+  {
+    id: 44, page: 7, type: "grid_numeric",
+    grid: [[4, 23, 5], [8, 45, 7], [2, 24, 5], [6, "?", 9]],
+    modelAnswer: "78",
+    acceptedAnswers: ["78"],
+    explanation: "Rule: Middle = Right² − (Left ÷ 2). Check: 5²−2 = 23; 7²−4 = 45; 5²−1 = 24. Therefore 9²−3 = 81 − 3 = 78."
+  },
+  {
+    id: 45, page: 7, type: "grid_numeric",
+    grid: [[12, 35, 13], [7, 28, 11], [9, 33, 14], [11, "?", 15]],
+    modelAnswer: "36",
+    acceptedAnswers: ["36"],
+    explanation: "Rule: Middle = Left + Right + 10. Check: 12+13+10 = 35; 7+11+10 = 28; 9+14+10 = 33. Therefore 11+15+10 = 36."
+  },
+  // Q46-50 Number Diagrams
+  {
+    id: 46, page: 8, type: "diagram_numeric",
+    instructionBefore: "Under each question from No. <strong>46 to 50</strong>, four diagrams where numbers have been posted according to a certain common pattern are given. According to that pattern, find the numeral appropriate to be posted at the place marked with “?” and write that <strong>numeral on the dotted line</strong> provided against the question.",
+    diagramId: "num_46",
+    modelAnswer: "72",
+    acceptedAnswers: ["72"],
+    explanation: "Rule: Top = (Bottom-Left)² − (Bottom-Right)². Check: 8²−7² = 15; 6²−3² = 27; 10²−8² = 36. Therefore 9²−3² = 81 − 9 = 72."
+  },
+  {
+    id: 47, page: 8, type: "diagram_numeric",
+    diagramId: "num_47",
+    modelAnswer: "3",
+    acceptedAnswers: ["3"],
+    explanation: "Rule: Bottom-Left = TL² − TR and Bottom-Right = TR² − TL. Check: 6²−8 = 28; 7²−10 = 39; 6²−5 = 31. Therefore 3²−6 = 9 − 6 = 3."
+  },
+  {
+    id: 48, page: 8, type: "diagram_numeric",
+    diagramId: "num_48",
+    modelAnswer: "10",
+    acceptedAnswers: ["10"],
+    explanation: "Rule: Center = (Top × Left) − (Bottom × Right). Check: (5×4)−(2×3) = 14; (8×7)−(5×4) = 36; (7×7)−(3×4) = 37. Therefore (5×3)−(5×1) = 10."
+  },
+  {
+    id: 49, page: 8, type: "diagram_numeric",
+    diagramId: "num_49",
+    modelAnswer: "31",
+    acceptedAnswers: ["31"],
+    explanation: "Rule: Middle = Top-Left + Top-Right, and Bottom = Middle + Top-Left. Check: 25+10 = 35; 33+20 = 53; 28+18 = 46. Therefore 18+13 = 31."
+  },
+  {
+    id: 50, page: 8, type: "diagram_numeric",
+    diagramId: "num_50",
+    modelAnswer: "55",
+    acceptedAnswers: ["55"],
+    explanation: "Rule: 3rd box = (TL × TR) + 2nd box, and Bottom box = 3rd box − (TL + TR). Check: 33−11 = 22; 30−11 = 19; 32−12 = 20. Therefore 71−(8+8) = 55."
+  }
+];
+
+// ============================================================================
+// INLINE SVG DIAGRAM GENERATORS (EXACT REPRODUCTIONS OF PDF DIAGRAMS)
+// ============================================================================
+
+function svgVenn26To30() {
+  return `
+  <div class="my-4 flex flex-col items-center">
+    <svg viewBox="0 0 420 265" class="w-full max-w-md h-auto bg-white rounded border border-slate-200 p-2" role="img" aria-label="Venn diagram for questions 26 to 30">
+      <!-- Large Rectangle (Females) -->
+      <rect x="42" y="92" width="218" height="106" fill="none" stroke="#111827" stroke-width="1.8" />
+      <!-- Large Square (Married) -->
+      <rect x="190" y="54" width="108" height="122" fill="none" stroke="#111827" stroke-width="1.8" />
+      <!-- Circle (Government Employment) -->
+      <circle cx="170" cy="78" r="57" fill="none" stroke="#111827" stroke-width="1.8" />
+      <!-- Large Triangle (>10 years membership) -->
+      <polygon points="222,126 160,248 284,248" fill="none" stroke="#111827" stroke-width="1.8" />
+      <!-- Numbers -->
+      <g font-family="Libre Baskerville, Georgia, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">
+        <text x="158" y="54">4</text>
+        <text x="208" y="76">22</text>
+        <text x="278" y="84">12</text>
+        <text x="208" y="109">10</text>
+        <text x="234" y="122">25</text>
+        <text x="98" y="152">30</text>
+        <text x="222" y="164">15</text>
+        <text x="222" y="191">17</text>
+        <text x="222" y="226">8</text>
+      </g>
+    </svg>
+    <ul class="mt-3 text-sm paper-font space-y-1 text-slate-900 self-start pl-4">
+      <li>✳ Here, the large rectangle represents the female members of the society.</li>
+      <li>✳ The circle represents the members who are engaged in government employment.</li>
+      <li>✳ The large triangle represents the members with more than 10 years membership.</li>
+      <li>✳ The large square represents the married members.</li>
+    </ul>
+    <p class="mt-3 text-sm paper-font self-start">According to this information, find the correct answer for each of the following questions and write that <strong>answer on the dotted line</strong> provided against the question.</p>
+  </div>`;
+}
+
+// Helper glyphs for Q31 & Q32
+function glyph(type, x, y) {
+  switch (type) {
+    case 'tri_up': return `<polygon points="${x},${y-7} ${x-7},${y+6} ${x+7},${y+6}" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'tri_up_dot': return `<polygon points="${x},${y-7} ${x-7},${y+6} ${x+7},${y+6}" fill="none" stroke="#111827" stroke-width="1.5"/><circle cx="${x}" cy="${y+2}" r="1.5" fill="#111827"/>`;
+    case 'tri_right': return `<polygon points="${x+7},${y} ${x-6},${y-7} ${x-6},${y+7}" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'tri_down': return `<polygon points="${x},${y+7} ${x-7},${y-6} ${x+7},${y-6}" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'tri_left': return `<polygon points="${x-7},${y} ${x+6},${y-7} ${x+6},${y+7}" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'star': return `<g stroke="#111827" stroke-width="1.7" stroke-linecap="round"><line x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}"/><line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}"/><line x1="${x-4.5}" y1="${y-4.5}" x2="${x+4.5}" y2="${y+4.5}"/><line x1="${x-4.5}" y1="${y+4.5}" x2="${x+4.5}" y2="${y-4.5}"/></g>`;
+    case 'circle': return `<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'circle_fill': return `<circle cx="${x}" cy="${y}" r="6.5" fill="#111827"/>`;
+    case 'circle_dot': return `<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="#111827" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="1.7" fill="#111827"/>`;
+    case 'circle_plus': return `<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="#111827" stroke-width="1.5"/><line x1="${x-6.5}" y1="${y}" x2="${x+6.5}" y2="${y}" stroke="#111827" stroke-width="1.2"/><line x1="${x}" y1="${y-6.5}" x2="${x}" y2="${y+6.5}" stroke="#111827" stroke-width="1.2"/>`;
+    case 'circle_x': return `<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="#111827" stroke-width="1.5"/><line x1="${x-4.5}" y1="${y-4.5}" x2="${x+4.5}" y2="${y+4.5}" stroke="#111827" stroke-width="1.2"/><line x1="${x-4.5}" y1="${y+4.5}" x2="${x+4.5}" y2="${y-4.5}" stroke="#111827" stroke-width="1.2"/>`;
+    case 'square': return `<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    case 'plus': return `<g stroke="#111827" stroke-width="1.6"><line x1="${x-6}" y1="${y}" x2="${x+6}" y2="${y}"/><line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}"/></g>`;
+    case 'cross': return `<g stroke="#111827" stroke-width="1.6"><line x1="${x-5}" y1="${y-5}" x2="${x+5}" y2="${y+5}"/><line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}"/></g>`;
+    default: return '';
+  }
+}
+
+function boxWrap(inner) {
+  return `<svg viewBox="0 0 84 84" class="w-20 h-20 sm:w-24 sm:h-24 bg-white border border-slate-800 shrink-0">${inner}</svg>`;
+}
+
+function qMarkBox() {
+  return boxWrap(`<text x="42" y="51" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="30" font-weight="700" fill="#111827">?</text>`);
+}
+
+function curvedArrow(dir) {
+  // top_cw, right_cw, bottom_cw, left_cw, top_cup
+  if (dir === 'top_cw') return `<path d="M 18 22 Q 42 10 62 20" fill="none" stroke="#111827" stroke-width="1.5"/><polyline points="57,15 62,20 56,22" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+  if (dir === 'right_cw') return `<path d="M 64 20 Q 74 42 64 64" fill="none" stroke="#111827" stroke-width="1.5"/><polyline points="68,58 64,64 61,58" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+  if (dir === 'bottom_cw') return `<path d="M 64 66 Q 42 76 20 66" fill="none" stroke="#111827" stroke-width="1.5"/><polyline points="26,69 20,66 25,62" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+  if (dir === 'left_cw') return `<path d="M 20 64 Q 10 42 20 20" fill="none" stroke="#111827" stroke-width="1.5"/><polyline points="16,26 20,20 23,26" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+  if (dir === 'top_cup') return `<path d="M 20 16 Q 42 28 62 16" fill="none" stroke="#111827" stroke-width="1.5"/><polyline points="56,15 62,16 59,22" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+  return '';
+}
+
+function grid4x4(polys) {
+  let lines = '';
+  for (let i = 1; i <= 3; i++) {
+    const p = i * 21;
+    lines += `<line x1="${p}" y1="0" x2="${p}" y2="84" stroke="#111827" stroke-width="0.9"/>`;
+    lines += `<line x1="0" y1="${p}" x2="84" y2="${p}" stroke="#111827" stroke-width="0.9"/>`;
+  }
+  const shapes = polys.map(pts => `<polygon points="${pts}" fill="#111827"/>`).join('');
+  return boxWrap(lines + shapes);
+}
+
+function getVisualSeqData(diagramId) {
+  // Coordinates inside 84x84 box: TL(18,18), TC(42,18), TR(66,18), MR(66,42), BR(66,66), BC(42,66), BL(18,66), ML(18,42)
+  if (diagramId === 'seq_31') {
+    const seq = [
+      boxWrap(glyph('tri_up', 18, 18) + glyph('tri_up', 42, 18)),
+      boxWrap(glyph('tri_right', 66, 18) + glyph('star', 66, 42) + glyph('star', 66, 66)),
+      boxWrap(glyph('tri_down', 66, 66) + glyph('star', 42, 66) + glyph('circle', 18, 66) + glyph('circle', 18, 42)),
+      boxWrap(glyph('tri_left', 18, 66) + glyph('star', 18, 42) + glyph('circle', 18, 18) + glyph('square', 42, 18) + glyph('square', 66, 18)),
+      qMarkBox()
+    ];
+    const choices = [
+      boxWrap(glyph('circle', 18, 18) + glyph('star', 42, 18) + glyph('tri_up', 66, 18) + glyph('square', 66, 42) + glyph('circle_fill', 66, 66) + glyph('circle_fill', 42, 66)),
+      boxWrap(glyph('tri_up_dot', 18, 18) + glyph('star', 42, 18) + glyph('circle', 66, 18) + glyph('square', 66, 42) + glyph('cross', 66, 66) + glyph('cross', 42, 66)),
+      boxWrap(glyph('circle', 18, 18) + glyph('star', 42, 18) + glyph('tri_up', 66, 18) + glyph('square', 18, 42) + glyph('circle_x', 18, 66) + glyph('circle_x', 42, 66)),
+      boxWrap(glyph('tri_down', 18, 18) + glyph('star', 42, 18) + glyph('circle', 66, 18) + glyph('square', 66, 42) + glyph('cross', 66, 66) + glyph('cross', 42, 66))
+    ];
+    return { seq, choices };
+  }
+  if (diagramId === 'seq_32') {
+    const seq = [
+      boxWrap(curvedArrow('top_cw') + glyph('circle', 68, 68)),
+      boxWrap(curvedArrow('right_cw') + glyph('star', 16, 16)),
+      boxWrap(curvedArrow('bottom_cw') + glyph('square', 68, 68)),
+      boxWrap(curvedArrow('left_cw') + glyph('plus', 16, 16)),
+      qMarkBox()
+    ];
+    const choices = [
+      boxWrap(curvedArrow('top_cw') + glyph('circle_plus', 68, 68)),
+      boxWrap(curvedArrow('top_cw') + glyph('plus', 68, 68)),
+      boxWrap(curvedArrow('top_cup') + glyph('circle_plus', 16, 68)),
+      boxWrap(curvedArrow('top_cup') + glyph('circle_dot', 68, 68))
+    ];
+    return { seq, choices };
+  }
+  if (diagramId === 'seq_33') {
+    const seq = [
+      grid4x4(["0,84 84,84 84,63"]),
+      grid4x4(["0,84 84,84 42,63"]),
+      grid4x4(["0,0 42,0 0,42"]),
+      grid4x4(["63,0 84,0 84,42", "84,42 84,84 63,84"]),
+      qMarkBox()
+    ];
+    const choices = [
+      grid4x4(["0,21 0,84 42,84"]),
+      grid4x4(["0,84 84,84 63,63"]),
+      grid4x4(["42,21 63,42 42,63 21,42"]),
+      grid4x4(["0,0 21,0 0,21", "63,0 84,0 84,21", "0,63 0,84 21,84", "84,63 84,84 63,84"])
+    ];
+    return { seq, choices };
+  }
+  if (diagramId === 'seq_34') {
+    const c = (inner) => boxWrap(inner);
+    const seq = [
+      c(`<circle cx="42" cy="42" r="30" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      c(`<path d="M 12 39 A 30 30 0 0 1 72 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 12 45 A 30 30 0 0 0 72 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      c(`<path d="M 12 39 A 30 30 0 0 1 72 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 12 45 A 30 30 0 0 0 39 72 L 39 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 45 45 L 45 72 A 30 30 0 0 0 72 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      c(`<path d="M 12 39 A 30 30 0 0 1 39 12 L 39 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 45 12 A 30 30 0 0 1 72 39 L 45 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 12 45 A 30 30 0 0 0 39 72 L 39 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 45 45 L 45 72 A 30 30 0 0 0 72 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      qMarkBox()
+    ];
+    const choices = [
+      c(`<path d="M 12 39 A 30 30 0 0 1 72 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 12 45 A 30 30 0 0 0 26 67 L 39 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 30 69 A 30 30 0 0 0 54 69 L 42 47 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 58 67 A 30 30 0 0 0 72 45 L 45 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      c(`<circle cx="42" cy="42" r="30" fill="none" stroke="#111827" stroke-width="1.5"/><line x1="12" y1="42" x2="72" y2="42" stroke="#111827" stroke-width="1.4"/><line x1="27" y1="16" x2="57" y2="68" stroke="#111827" stroke-width="1.4"/><line x1="57" y1="16" x2="27" y2="68" stroke="#111827" stroke-width="1.4"/>`),
+      c(`<circle cx="42" cy="42" r="30" fill="none" stroke="#111827" stroke-width="1.5"/>`),
+      c(`<path d="M 12 39 A 30 30 0 0 1 21 21 L 39 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 24 18 A 30 30 0 0 1 39 12 L 39 36 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 45 12 A 30 30 0 0 1 72 39 L 45 39 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 12 45 A 30 30 0 0 0 39 72 L 39 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/><path d="M 45 45 L 45 72 A 30 30 0 0 0 72 45 Z" fill="none" stroke="#111827" stroke-width="1.5"/>`)
+    ];
+    return { seq, choices };
+  }
+  if (diagramId === 'seq_35') {
+    const dot = `<circle cx="42" cy="42" r="3.2" fill="#111827"/>`;
+    const topIn = `<path d="M 14 36 A 28 28 0 0 1 70 36" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    const botIn = `<path d="M 14 48 A 28 28 0 0 0 70 48" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    const topOut = `<path d="M 14 14 A 28 24 0 0 0 70 14" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    const botOut = `<path d="M 14 70 A 28 24 0 0 1 70 70" fill="none" stroke="#111827" stroke-width="1.5"/>`;
+    const botIn2 = `<path d="M 24 48 A 18 18 0 0 0 60 48" fill="none" stroke="#111827" stroke-width="1.4"/>`;
+    const topIn2 = `<path d="M 24 36 A 18 18 0 0 1 60 36" fill="none" stroke="#111827" stroke-width="1.4"/>`;
+    const botOut2 = `<path d="M 24 72 A 18 15 0 0 1 60 72" fill="none" stroke="#111827" stroke-width="1.4"/>`;
+
+    const seq = [
+      boxWrap(dot + topIn + botIn),
+      boxWrap(dot + topOut + botOut),
+      boxWrap(dot + topIn + botIn + botIn2),
+      boxWrap(dot + topOut + botOut + botOut2),
+      qMarkBox()
+    ];
+    const choices = [
+      boxWrap(dot + topOut + botOut),
+      boxWrap(dot + topIn + topIn2 + botIn + botIn2),
+      boxWrap(dot + topIn + topIn2 + botIn),
+      boxWrap(dot + topIn + `<path d="M 22 38 A 20 18 0 0 1 62 38" fill="none" stroke="#111827" stroke-width="1.4"/>` + botIn)
+    ];
+    return { seq, choices };
+  }
+  return { seq: [], choices: [] };
+}
+
+function renderNumberDiagram(diagramId) {
+  if (diagramId === 'num_46') {
+    const items = [[15, 8, 7], [27, 6, 3], [36, 10, 8], ["?", 9, 3]];
+    return `<div class="flex flex-wrap items-center gap-4 my-2">` + items.map(([t, l, r]) => `
+      <svg viewBox="0 0 90 90" class="w-20 h-20 sm:w-24 sm:h-24">
+        <circle cx="45" cy="45" r="40" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+        <line x1="45" y1="45" x2="10" y2="26" stroke="#111827" stroke-width="1.5"/>
+        <line x1="45" y1="45" x2="80" y2="26" stroke="#111827" stroke-width="1.5"/>
+        <line x1="45" y1="45" x2="45" y2="85" stroke="#111827" stroke-width="1.5"/>
+        <g font-family="Libre Baskerville, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="45" y="28">${t}</text>
+          <text x="27" y="60">${l}</text>
+          <text x="63" y="60">${r}</text>
+        </g>
+      </svg>`).join('') + `</div>`;
+  }
+  if (diagramId === 'num_47') {
+    const items = [[8, 6, 58, 28], [10, 7, 93, 39], [5, 6, 19, 31], [6, 3, 33, "?"]];
+    return `<div class="flex flex-wrap items-center gap-5 my-2">` + items.map(([a, b, c, d]) => `
+      <svg viewBox="0 0 84 72" class="w-20 h-16 sm:w-24 sm:h-20">
+        <rect x="4" y="4" width="76" height="64" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+        <line x1="42" y1="4" x2="42" y2="68" stroke="#111827" stroke-width="1.5"/>
+        <line x1="4" y1="36" x2="80" y2="36" stroke="#111827" stroke-width="1.5"/>
+        <g font-family="Libre Baskerville, serif" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="23" y="25">${a}</text><text x="61" y="25">${b}</text>
+          <text x="23" y="57">${c}</text><text x="61" y="57">${d}</text>
+        </g>
+      </svg>`).join('') + `</div>`;
+  }
+  if (diagramId === 'num_48') {
+    const items = [[5, 4, 14, 3, 2], [8, 7, 36, 4, 5], [7, 7, 37, 4, 3], [5, 3, "?", 1, 5]];
+    return `<div class="flex flex-wrap items-center gap-4 my-2">` + items.map(([t, l, c, r, b]) => `
+      <svg viewBox="0 0 102 102" class="w-24 h-24">
+        <rect x="36" y="6" width="30" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="6" y="36" width="30" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="36" y="36" width="30" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="66" y="36" width="30" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="36" y="66" width="30" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <g font-family="Libre Baskerville, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="51" y="26">${t}</text>
+          <text x="21" y="56">${l}</text><text x="51" y="56">${c}</text><text x="81" y="56">${r}</text>
+          <text x="51" y="86">${b}</text>
+        </g>
+      </svg>`).join('') + `</div>`;
+  }
+  if (diagramId === 'num_49') {
+    const items = [[10, 15, 25, 35], [20, 13, 33, 53], [18, 10, 28, 46], [13, 5, 18, "?"]];
+    return `<div class="flex flex-wrap items-center gap-6 my-2">` + items.map(([tl, tr, m, b]) => `
+      <svg viewBox="0 0 88 96" class="w-20 h-24">
+        <rect x="4" y="4" width="40" height="28" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="44" y="4" width="40" height="28" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="24" y="32" width="40" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="24" y="62" width="40" height="30" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <g font-family="Libre Baskerville, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="24" y="23">${tl}</text><text x="64" y="23">${tr}</text>
+          <text x="44" y="52">${m}</text>
+          <text x="44" y="82">${b}</text>
+        </g>
+      </svg>`).join('') + `</div>`;
+  }
+  if (diagramId === 'num_50') {
+    const items = [[6, 5, 3, 33, 22], [7, 4, 2, 30, 19], [3, 9, 5, 32, 20], [8, 8, 7, 71, "?"]];
+    return `<div class="flex flex-wrap items-center gap-8 my-2">` + items.map(([tl, tr, r2, r3, r4]) => `
+      <svg viewBox="0 0 72 118" class="w-16 h-28">
+        <rect x="6" y="4" width="30" height="26" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="36" y="4" width="30" height="26" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="21" y="30" width="30" height="28" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="21" y="58" width="30" height="28" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <rect x="21" y="86" width="30" height="28" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <g font-family="Libre Baskerville, serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">
+          <text x="21" y="22">${tl}</text><text x="51" y="22">${tr}</text>
+          <text x="36" y="49">${r2}</text>
+          <text x="36" y="77">${r3}</text>
+          <text x="36" y="105">${r4}</text>
+        </g>
+      </svg>`).join('') + `</div>`;
+  }
+  return '';
+}
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+
+const STORAGE_KEY = 'sl_law_entrance_2014_state_v1';
+
+const defaultState = () => ({
+  activePart: 1, // 1 or 2
+  mode: 'exam', // 'exam' or 'practice'
+  showAllPages: true,
+  activePage: { 1: 1, 2: 1 },
+  indexNo: { 1: '', 2: '' },
+  answers: { 1: {}, 2: {} },
+  selfMarks: { 1: {}, 2: {} }, // manual override for GK short answers (true/false)
+  flagged: { 1: {}, 2: {} },
+  revealed: { 1: {}, 2: {} }, // for practice mode
+  submitted: { 1: false, 2: false },
+  timers: { 1: 3600, 2: 3600 },
+  timerRunning: false,
+  navFilter: 'all'
+});
+
+let state = loadState();
+let timerInterval = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed, timerRunning: false };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, timerRunning: false }));
+  } catch {
+    // Ignore storage quota or sandbox errors
+  }
+}
+
+function getQuestions(part = state.activePart) {
+  return part === 1 ? PART1_QUESTIONS : PART2_QUESTIONS;
+}
+
+function getPages(part = state.activePart) {
+  return part === 1 ? PART1_PAGES : PART2_PAGES;
+}
+
+// ============================================================================
+// GRADING & NUMBER-TO-WORDS UTILITIES
+// ============================================================================
+
+function normalizeText(str) {
+  return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function evaluateQuestion(part, q) {
+  const userAns = state.answers[part][q.id];
+  const hasAnswer = userAns !== undefined && String(userAns).trim() !== '';
+  if (!hasAnswer) return { answered: false, correct: false, needsReview: false };
+
+  if (q.type === 'mcq' || q.type === 'syllogism' || q.type === 'visual_mcq') {
+    return { answered: true, correct: Number(userAns) === Number(q.answer), needsReview: false };
+  }
+
+  if (q.type === 'numeric' || q.type === 'grid_numeric' || q.type === 'diagram_numeric') {
+    const norm = normalizeText(userAns);
+    const match = (q.acceptedAnswers || []).some(a => normalizeText(a) === norm);
+    return { answered: true, correct: match, needsReview: false };
+  }
+
+  if (q.type === 'short') {
+    // Check manual override first
+    if (state.selfMarks[part][q.id] === true) return { answered: true, correct: true, needsReview: false };
+    if (state.selfMarks[part][q.id] === false) return { answered: true, correct: false, needsReview: false };
+    // Auto keyword match
+    const norm = normalizeText(userAns);
+    const matched = (q.keywords || []).some(kw => norm.includes(normalizeText(kw)));
+    return { answered: true, correct: matched, needsReview: true };
+  }
+
+  return { answered: true, correct: false, needsReview: false };
+}
+
+function computeScores(part = state.activePart) {
+  const qs = getQuestions(part);
+  const pages = getPages(part);
+  const byPage = {};
+  pages.forEach(p => { if (p.pageNo > 1) byPage[p.pageNo] = 0; });
+
+  let total = 0;
+  let answeredCount = 0;
+  qs.forEach(q => {
+    const res = evaluateQuestion(part, q);
+    if (res.answered) answeredCount++;
+    if (res.correct) {
+      total++;
+      if (byPage[q.page] !== undefined) byPage[q.page]++;
+    }
+  });
+  return { total, answeredCount, byPage };
+}
+
+function numberToWords(n) {
+  const ones = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  const tens = ["","","Twenty","Thirty","Forty","Fifty"];
+  if (n < 20) return ones[n] || String(n);
+  const t = Math.floor(n / 10);
+  const o = n % 10;
+  return o === 0 ? tens[t] : `${tens[t]}-${ones[o].toLowerCase()}`;
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+// ============================================================================
+// UI RENDERING
+// ============================================================================
+
+function renderAll() {
+  renderTopBar();
+  renderPageTabs();
+  renderPaper();
+  renderNavigator();
+}
+
+function renderTopBar() {
+  const p1 = document.getElementById('btnPart1');
+  const p2 = document.getElementById('btnPart2');
+  if (state.activePart === 1) {
+    p1.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-slate-950";
+    p2.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-slate-800 text-slate-200 hover:bg-slate-700";
+  } else {
+    p1.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-slate-800 text-slate-200 hover:bg-slate-700";
+    p2.className = "px-2.5 py-1 rounded-md text-xs font-semibold transition bg-amber-500 text-slate-950";
+  }
+
+  const mExam = document.getElementById('btnModeExam');
+  const mPrac = document.getElementById('btnModePractice');
+  if (state.mode === 'exam') {
+    mExam.className = "px-2.5 py-1 rounded-md font-medium transition bg-blue-600 text-white";
+    mPrac.className = "px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white";
+  } else {
+    mExam.className = "px-2.5 py-1 rounded-md font-medium transition text-slate-300 hover:text-white";
+    mPrac.className = "px-2.5 py-1 rounded-md font-medium transition bg-blue-600 text-white";
+  }
+
+  const timerDisplay = document.getElementById('timerDisplay');
+  const sec = state.timers[state.activePart];
+  timerDisplay.textContent = formatTime(sec);
+  timerDisplay.className = sec <= 300 ? "font-bold text-rose-400 tracking-wider animate-pulse" : "font-bold text-amber-300 tracking-wider";
+  document.getElementById('btnTimerToggle').textContent = state.timerRunning ? 'Pause' : 'Start';
+
+  const { answeredCount } = computeScores(state.activePart);
+  document.getElementById('progressBadge').textContent = `${answeredCount}/50`;
+
+  const submitBtn = document.getElementById('btnSubmitPaper');
+  if (state.submitted[state.activePart]) {
+    submitBtn.textContent = "Re-open Exam";
+    submitBtn.className = "px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold shadow-sm transition";
+  } else {
+    submitBtn.textContent = "Submit & Grade";
+    submitBtn.className = "px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition";
+  }
+
+  document.getElementById('chkShowAllPages').checked = state.showAllPages;
+}
+
+function renderPageTabs() {
+  const container = document.getElementById('pageTabsContainer');
+  const pages = getPages();
+  const activePg = state.activePage[state.activePart];
+  container.innerHTML = pages.map(p => {
+    const isActive = !state.showAllPages && activePg === p.pageNo;
+    const cls = isActive
+      ? "bg-blue-600 text-white font-semibold"
+      : "bg-slate-700/70 text-slate-200 hover:bg-slate-700";
+    return `<button type="button" data-page-tab="${p.pageNo}" class="px-2.5 py-1 rounded text-xs whitespace-nowrap transition ${cls}">${p.label} <span class="opacity-75">(${p.qRange})</span></button>`;
+  }).join('');
+}
+
+function renderCoverPage(part) {
+  const isPart1 = part === 1;
+  const pages = getPages(part);
+  const isSubmitted = state.submitted[part];
+  const scores = computeScores(part);
+  const idxVal = escapeHtml(state.indexNo[part] || '');
+
+  const examinerRows = pages.filter(p => p.pageNo > 1).map(p => `
+    <tr>
+      <td class="border border-slate-800 px-2 py-1 text-center">${p.pageNo}</td>
+      <td class="border border-slate-800 px-2 py-1 text-center">${p.qRange}</td>
+      <td class="border border-slate-800 px-2 py-1 text-center font-bold text-blue-700">${isSubmitted ? scores.byPage[p.pageNo] : ''}</td>
+    </tr>`).join('');
+
+  return `
+  <section id="sheet-page-1" class="exam-sheet rounded-lg p-4 sm:p-8 max-w-4xl mx-auto">
+    <!-- Top Official Header -->
+    <div class="border-b-2 border-slate-900 pb-4">
+      <div class="text-[11px] sm:text-xs leading-snug text-slate-800 mb-2">
+        <div class="sinhala-font">සියලු ම හිමිකම් ඇවිරිණි]</div>
+        <div class="tamil-font">முழுப் பதிப்புரிமையுடையது]</div>
+        <div class="italic paper-font">All Rights Reserved]</div>
+      </div>
+
+      <div class="text-center space-y-1.5">
+        <div class="text-xs sm:text-sm font-semibold text-slate-900">
+          <span class="sinhala-font">ශ්‍රී ලංකා විභාග දෙපාර්තමේන්තුව</span> /
+          <span class="tamil-font">இலங்கைப் பரீட்சைத் திணைக்களம்</span> /
+          <span class="paper-font">Department of Examinations, Sri Lanka</span>
+        </div>
+        <h1 class="paper-font text-base sm:text-lg font-bold tracking-wide text-slate-950">
+          Sri Lanka Law College Entrance Examination - Model Paper
+        </h1>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <div class="paper-font text-sm sm:text-base font-bold text-slate-950">
+            (02) General Knowledge and Intelligence<br/>
+            <span>${isPart1 ? 'Part I - General Knowledge' : 'Part II - Intelligence'}</span>
+          </div>
+          <span class="paper-font italic text-xs sm:text-sm font-semibold border-2 border-slate-900 rounded-full px-3.5 py-0.5 bg-white">
+            One hour
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions to Candidates -->
+    <div class="text-center paper-font font-bold text-sm sm:text-base my-3">Instructions to Candidates</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Left Column: Very Important + Important -->
+      <div class="space-y-4">
+        <div class="exam-inner-frame p-3.5 paper-font text-xs sm:text-sm space-y-2.5 bg-white">
+          <div class="font-bold">Very Important :</div>
+          <div class="mx-auto max-w-[230px] border-4 border-slate-900 rounded-md p-2.5 text-center bg-white">
+            <div class="font-bold text-xs">Do not use Pencil</div>
+            <div class="text-xs mb-1.5">to write answers.</div>
+            <svg viewBox="0 0 140 54" class="w-28 h-11 mx-auto" aria-hidden="true">
+              <line x1="20" y1="44" x2="115" y2="12" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="14,46 22,40 24,47" fill="#111827"/>
+              <line x1="35" y1="8" x2="105" y2="46" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="105" y1="8" x2="35" y2="46" stroke="#dc2626" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="italic text-xs leading-relaxed">
+            ✳ Answerscripts where the numbers are not written as indicated below will not be marked / evaluated.
+          </p>
+          <div class="flex justify-center gap-6 font-bold text-lg tracking-widest">
+            <span>1</span><span>2</span><span>3</span><span>4</span>
+          </div>
+        </div>
+
+        <div class="exam-inner-frame p-3.5 paper-font text-xs sm:text-[13px] space-y-2 bg-white">
+          <div class="font-bold">Important :</div>
+          <ul class="space-y-1.5 italic leading-snug">
+            <li>✳ This paper consists of 50 questions on ${isPart1 ? '05' : '08'} pages.</li>
+            ${isPart1 ? '<li>✳ Before answering the paper arrange all the pages in order.</li>' : ''}
+            <li>✳ Answer all questions on this paper itself.</li>
+            <li>✳ The time allowed for this paper is one hour.</li>
+            <li>✳ Commence answering only after the Centre Supervisor’s announcement.</li>
+            <li>✳ Instructions given should be strictly followed in answering this paper and marks will not be awarded for answers not in accordance with these instructions.</li>
+            ${!isPart1 ? '<li>✳ Calculators should not be used.</li>' : ''}
+            <li>✳ Even if you are not attempting the paper hand it over to the Supervisor.</li>
+            <li class="border border-slate-800 rounded px-2 py-1 not-italic font-semibold">✳ Write the answers clearly and legibly in blue or black ink only and not in pencil.</li>
+            <li>✳ It is an offence to remove this paper from the examination hall or turn out photocopies of the same.</li>
+            <li>✳ Answer scripts with illegible figures, illegible handwriting, those where erasing fluid has been used and written in pencil will not be marked / evaluated.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: Index No + Examiner's Use Only -->
+      <div class="space-y-4">
+        <div class="exam-inner-frame p-4 paper-font text-xs sm:text-sm bg-white text-center space-y-3">
+          <div class="font-semibold">Write your Index Number here and on page 3 in the space indicated.</div>
+          <div class="pt-1">
+            <input type="text" data-index-input="${part}" value="${idxVal}" placeholder="Enter Index Number..."
+              class="dotted-input w-4/5 text-center text-base py-1" />
+          </div>
+          <div class="text-xs text-slate-600">Checked as correct</div>
+          <div class="pt-3 border-b-2 border-dotted border-slate-500 w-3/4 mx-auto"></div>
+          <div class="text-xs text-slate-700">Invigilator’s Initials</div>
+        </div>
+
+        <div class="exam-inner-frame p-3.5 paper-font text-xs bg-white space-y-3">
+          <div class="font-bold text-center text-sm">For Examiner’s use only</div>
+          <table class="w-full border-collapse border border-slate-800 text-xs">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="border border-slate-800 px-2 py-1.5">Page No.</th>
+                <th class="border border-slate-800 px-2 py-1.5">Question Nos.</th>
+                <th class="border border-slate-800 px-2 py-1.5">Marks awarded</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${examinerRows}
+              <tr class="font-bold bg-slate-50">
+                <td colspan="2" class="border border-slate-800 px-2 py-2 text-center">Total</td>
+                <td class="border border-slate-800 px-2 py-2 text-center text-base text-blue-700">${isSubmitted ? scores.total : ''}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="pt-1">
+            <div class="font-bold text-center mb-1.5">Final Score</div>
+            <table class="w-full border-collapse border border-slate-800 text-xs">
+              <tr>
+                <td class="border border-slate-800 px-2 py-1.5 w-28">In figures</td>
+                <td class="border border-slate-800 px-2 py-1.5 font-bold text-blue-700">${isSubmitted ? `${scores.total} / 50` : ''}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-800 px-2 py-1.5">In words</td>
+                <td class="border border-slate-800 px-2 py-1.5 font-bold text-blue-700">${isSubmitted ? numberToWords(scores.total) : ''}</td>
+              </tr>
+            </table>
+          </div>
+
+          <table class="w-full border-collapse border border-slate-800 text-xs">
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 w-32">Marking Examiner</td>
+              <td class="border border-slate-800 px-2 py-1.5 text-slate-500 italic">${isSubmitted ? 'Auto-Graded' : ''}</td>
+            </tr>
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5">Checked by</td>
+              <td class="border border-slate-800 px-2 py-1.5"></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between text-xs paper-font text-slate-600">
+      <span class="font-sans text-[11px] text-slate-400">www.PramukaLawSchool.com</span>
+      <span class="italic">[See page two</span>
+    </div>
+  </section>`;
+}
+
+function renderQuestionBlock(part, q) {
+  const userAns = state.answers[part][q.id];
+  const isFlagged = !!state.flagged[part][q.id];
+  const showFeedback = state.submitted[part] || (state.mode === 'practice' && state.revealed[part][q.id]);
+  const evalRes = evaluateQuestion(part, q);
+
+  let html = '';
+
+  if (q.instructionBefore) {
+    html += `
+      <div class="mb-4 pb-2 border-b border-slate-200 paper-font text-xs sm:text-[14px] leading-relaxed text-slate-900">
+        <div class="flex items-start gap-2">
+          <span class="text-base leading-none mt-0.5">●</span>
+          <div>${q.instructionBefore}</div>
+        </div>
+      </div>`;
+  }
+
+  if (q.diagramId === 'venn_26_30') {
+    html += svgVenn26To30();
+  }
+
+  const statusPill = showFeedback
+    ? (evalRes.correct
+        ? `<span class="no-print inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">✓ Correct</span>`
+        : `<span class="no-print inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">✕ ${evalRes.answered ? 'Incorrect' : 'Unanswered'}</span>`)
+    : '';
+
+  const flagBtn = `
+    <button type="button" data-flag-q="${q.id}" title="Flag question for review"
+      class="no-print px-2 py-0.5 rounded text-[11px] font-medium border transition ${isFlagged ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+      ${isFlagged ? '⚑ Flagged' : '⚐ Flag'}
+    </button>`;
+
+  const practiceCheckBtn = (state.mode === 'practice' && !state.submitted[part])
+    ? `<button type="button" data-reveal-q="${q.id}" class="no-print px-2 py-0.5 rounded text-[11px] font-medium border border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100 transition">
+        ${state.revealed[part][q.id] ? 'Hide Answer' : 'Check Answer'}
+       </button>`
+    : '';
+
+  html += `<article id="q-card-${part}-${q.id}" class="py-3.5 border-b border-slate-200/80 last:border-b-0 scroll-mt-32">`;
+
+  // Header row with question number, text, and utility pills
+  html += `
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div class="flex items-start gap-2 paper-font text-sm sm:text-[15px] leading-relaxed text-slate-950 flex-1">
+        <span class="font-bold shrink-0 w-7">${q.id}.</span>
+        <div class="flex-1">${q.text || ''}</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        ${statusPill}
+        ${practiceCheckBtn}
+        ${flagBtn}
+      </div>
+    </div>`;
+
+  // Question Body by Type
+  if (q.type === 'mcq') {
+    const valDisplay = userAns ? String(userAns) : '';
+    const longOptions = q.options.some(o => o.length > 36);
+    const gridCols = longOptions ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
+    html += `
+      <div class="pl-7 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="grid ${gridCols} gap-2 flex-1">
+          ${q.options.map((opt, idx) => {
+            const num = idx + 1;
+            let cls = "mcq-option border border-slate-200 rounded-lg px-3 py-2 text-left paper-font text-xs sm:text-[13.5px] flex items-start gap-2 bg-white cursor-pointer";
+            if (Number(userAns) === num) cls += " selected-opt";
+            if (showFeedback) {
+              if (num === q.answer) cls += " correct-opt";
+              else if (Number(userAns) === num && num !== q.answer) cls += " wrong-opt";
+            }
+            return `
+              <button type="button" data-mcq-q="${q.id}" data-mcq-val="${num}" class="${cls}">
+                <span class="font-bold shrink-0">(${num})</span>
+                <span>${opt}</span>
+              </button>`;
+          }).join('')}
+        </div>
+        <div class="answer-paren-box text-sm shrink-0 self-end">
+          (<span class="answer-paren-val">${valDisplay}</span>)
+        </div>
+      </div>`;
+  } else if (q.type === 'syllogism') {
+    const valDisplay = userAns ? String(userAns) : '';
+    const labels = [
+      "Only conclusion A follows",
+      "Only conclusion B follows",
+      "Both A and B follow",
+      "Neither A nor B follows"
+    ];
+    html += `
+      <div class="pl-7 space-y-3">
+        <div class="paper-font text-xs sm:text-[14px] space-y-1.5 bg-slate-50/80 border border-slate-200 rounded-lg p-3">
+          <div class="grid grid-cols-[95px_1fr] gap-1">
+            <div class="font-bold">Statement :</div>
+            <div class="space-y-0.5">
+              <div><span class="font-semibold">I.</span> ${q.statements[0]}</div>
+              <div><span class="font-semibold">II.</span> ${q.statements[1]}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-[95px_1fr] gap-1 pt-1 border-t border-slate-200/70">
+            <div class="font-bold">Conclusion :</div>
+            <div class="space-y-0.5">
+              <div><em class="font-semibold">A.</em> ${q.conclusions[0]}</div>
+              <div><em class="font-semibold">B.</em> ${q.conclusions[1]}</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 flex-1">
+            ${labels.map((lbl, idx) => {
+              const num = idx + 1;
+              let cls = "mcq-option border border-slate-200 rounded-lg px-2.5 py-2 text-left text-xs flex items-center gap-2 bg-white cursor-pointer";
+              if (Number(userAns) === num) cls += " selected-opt";
+              if (showFeedback) {
+                if (num === q.answer) cls += " correct-opt";
+                else if (Number(userAns) === num && num !== q.answer) cls += " wrong-opt";
+              }
+              return `
+                <button type="button" data-mcq-q="${q.id}" data-mcq-val="${num}" class="${cls}">
+                  <span class="font-bold paper-font">(${num})</span>
+                  <span>${lbl}</span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="answer-paren-box text-sm shrink-0 self-end">
+            (<span class="answer-paren-val">${valDisplay}</span>)
+          </div>
+        </div>
+      </div>`;
+  } else if (q.type === 'visual_mcq') {
+    const valDisplay = userAns ? String(userAns) : '';
+    const { seq, choices } = getVisualSeqData(q.diagramId);
+    html += `
+      <div class="pl-0 sm:pl-7 space-y-3">
+        <!-- Sequence Row -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          ${seq.join('')}
+        </div>
+        <!-- Choices Row -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            ${choices.map((svg, idx) => {
+              const num = idx + 1;
+              let cls = "pattern-choice-card rounded-lg p-2 flex flex-col items-center gap-1.5 cursor-pointer";
+              if (Number(userAns) === num) cls += " selected-opt";
+              if (showFeedback) {
+                if (num === q.answer) cls += " correct-opt";
+                else if (Number(userAns) === num && num !== q.answer) cls += " wrong-opt";
+              }
+              return `
+                <button type="button" data-mcq-q="${q.id}" data-mcq-val="${num}" class="${cls}">
+                  ${svg}
+                  <span class="paper-font text-xs font-bold">(${num})</span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="answer-paren-box text-sm shrink-0 self-end">
+            (<span class="answer-paren-val">${valDisplay}</span>)
+          </div>
+        </div>
+      </div>`;
+  } else if (q.type === 'short') {
+    const val = escapeHtml(userAns || '');
+    html += `
+      <div class="pl-7 mt-2 space-y-2">
+        <input type="text" data-text-q="${q.id}" value="${val}" placeholder="Write your answer on the dotted line..."
+          class="dotted-input w-full py-1.5 text-sm" />
+      </div>`;
+  } else if (q.type === 'numeric') {
+    const val = escapeHtml(userAns || '');
+    html += `
+      <div class="pl-7 mt-2 flex justify-end">
+        <div class="answer-paren-box text-sm">
+          (<input type="text" data-text-q="${q.id}" value="${val}" placeholder="..."
+            class="dotted-input w-28 sm:w-36 text-center text-sm py-0.5 mx-1" />)
+        </div>
+      </div>`;
+  } else if (q.type === 'grid_numeric') {
+    const val = escapeHtml(userAns || '');
+    html += `
+      <div class="pl-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <table class="paper-font text-sm sm:text-base font-bold text-slate-900 border-separate border-spacing-x-6 border-spacing-y-1 bg-slate-50/70 border border-slate-200 rounded-lg px-2 py-2">
+          ${q.grid.map(row => `
+            <tr>
+              ${row.map(cell => `<td class="text-right ${cell === '?' ? 'text-blue-700' : ''}">${cell}</td>`).join('')}
+            </tr>`).join('')}
+        </table>
+        <div class="answer-paren-box text-sm shrink-0 self-end">
+          (<input type="text" data-text-q="${q.id}" value="${val}" placeholder="..."
+            class="dotted-input w-24 text-center text-sm py-0.5 mx-1" />)
+        </div>
+      </div>`;
+  } else if (q.type === 'diagram_numeric') {
+    const val = escapeHtml(userAns || '');
+    html += `
+      <div class="pl-0 sm:pl-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="flex-1">${renderNumberDiagram(q.diagramId)}</div>
+        <div class="answer-paren-box text-sm shrink-0 self-end">
+          (<input type="text" data-text-q="${q.id}" value="${val}" placeholder="..."
+            class="dotted-input w-24 text-center text-sm py-0.5 mx-1" />)
+        </div>
+      </div>`;
+  }
+
+  // Feedback / Explanation Box
+  if (showFeedback) {
+    const correctDisplay = q.modelAnswer ? q.modelAnswer : `(${q.answer})`;
+    const selfMarkControls = (q.type === 'short') ? `
+      <div class="mt-2 pt-2 border-t border-slate-200/80 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-600">Self-mark short answer:</span>
+        <button type="button" data-selfmark-q="${q.id}" data-selfmark-val="true"
+          class="px-2 py-0.5 rounded font-medium border ${evalRes.correct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'}">
+          ✓ Count as Correct
+        </button>
+        <button type="button" data-selfmark-q="${q.id}" data-selfmark-val="false"
+          class="px-2 py-0.5 rounded font-medium border ${!evalRes.correct ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'}">
+          ✕ Count as Incorrect
+        </button>
+      </div>` : '';
+
+    html += `
+      <div class="no-print ml-0 sm:ml-7 mt-3 rounded-lg p-3 text-xs leading-relaxed border ${evalRes.correct ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950' : 'bg-amber-50/90 border-amber-200 text-slate-900'}">
+        <div class="font-bold mb-0.5">Model Answer: <span class="text-blue-800">${escapeHtml(correctDisplay)}</span></div>
+        <div class="text-slate-700">${q.explanation}</div>
+        ${selfMarkControls}
+      </div>`;
+  }
+
+  html += `</article>`;
+  return html;
+}
+
+function renderPaper() {
+  const container = document.getElementById('paperContainer');
+  const part = state.activePart;
+  const pages = getPages(part);
+  const questions = getQuestions(part);
+  const activePg = state.activePage[part];
+  const isPart1 = part === 1;
+
+  const pagesToShow = state.showAllPages ? pages : pages.filter(p => p.pageNo === activePg);
+  const nextPageWords = { 2: "three", 3: "four", 4: "five", 5: "six", 6: "seven", 7: "eight" };
+
+  let out = '';
+
+  pagesToShow.forEach(pg => {
+    if (pg.pageNo === 1) {
+      out += renderCoverPage(part);
+      return;
+    }
+
+    const pageQs = questions.filter(q => q.page === pg.pageNo);
+    const isLastPage = pg.pageNo === pages[pages.length - 1].pageNo;
+    const idxVal = escapeHtml(state.indexNo[part] || '');
+
+    const page3Header = pg.pageNo === 3 ? `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-300">
+        <div class="border border-slate-900 rounded px-2.5 py-1 text-[10px] sm:text-[11px] leading-tight paper-font bg-white">
+          <div class="font-bold">Sri Lanka Law College Entrance Examination - Model Paper</div>
+          <div>(02) General Knowledge and Intelligence — ${isPart1 ? 'Part I - General Knowledge' : 'Part II - Intelligence'}</div>
+        </div>
+        <div class="border border-slate-900 rounded-lg px-3 py-1.5 paper-font text-xs font-bold flex items-center gap-2 bg-white">
+          <span>Index No :</span>
+          <input type="text" data-index-input="${part}" value="${idxVal}" placeholder="............"
+            class="dotted-input w-28 text-xs py-0" />
+        </div>
+      </div>` : '';
+
+    out += `
+    <section id="sheet-page-${pg.pageNo}" class="exam-sheet rounded-lg p-4 sm:p-8 max-w-4xl mx-auto">
+      <div class="text-center paper-font text-xs font-bold text-slate-700 mb-2">- ${pg.pageNo} -</div>
+      ${page3Header}
+      <div class="exam-inner-frame p-3.5 sm:p-6 bg-white">
+        ${pageQs.map(q => renderQuestionBlock(part, q)).join('')}
+        ${isLastPage ? '<div class="text-center text-lg tracking-[0.6em] py-4 text-slate-800 select-none">✳ ✳ ✳</div>' : ''}
+      </div>
+      <div class="mt-3 flex items-center justify-between text-xs paper-font text-slate-600">
+        <span class="font-sans text-[11px] text-slate-400">www.PramukaLawSchool.com</span>
+        <div class="flex items-center gap-2">
+          ${!isLastPage ? `<span class="italic">[see page ${nextPageWords[pg.pageNo] || (pg.pageNo + 1)}</span>` : ''}
+          <span class="inline-block w-10 h-6 border border-slate-800 rounded text-center leading-6 font-bold text-blue-700 text-xs">
+            ${state.submitted[part] ? computeScores(part).byPage[pg.pageNo] : ''}
+          </span>
+        </div>
+      </div>
+    </section>`;
+  });
+
+  // Page-by-page navigation footer when single-page mode is active
+  if (!state.showAllPages) {
+    const prevPg = activePg > 1 ? activePg - 1 : null;
+    const nextPg = activePg < pages.length ? activePg + 1 : null;
+    out += `
+      <div class="no-print max-w-4xl mx-auto flex items-center justify-between pt-2">
+        <button type="button" id="btnPrevPage" ${!prevPg ? 'disabled' : ''} class="px-4 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40">
+          ← Previous Page
+        </button>
+        <span class="text-xs font-medium text-slate-600">Page ${activePg} of ${pages.length}</span>
+        <button type="button" id="btnNextPage" ${!nextPg ? 'disabled' : ''} class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40">
+          Next Page →
+        </button>
+      </div>`;
+  }
+
+  container.innerHTML = out;
+}
+
+function renderNavigator() {
+  const part = state.activePart;
+  const qs = getQuestions(part);
+  const isSubmitted = state.submitted[part];
+  const scores = computeScores(part);
+
+  document.getElementById('navTitle').textContent = part === 1 ? 'Part I: General Knowledge' : 'Part II: Intelligence';
+  document.getElementById('navSubtitle').textContent = `${scores.answeredCount} / 50 Answered • 1 Hour`;
+
+  const scoreCard = document.getElementById('navScoreCard');
+  if (isSubmitted || state.mode === 'practice') {
+    scoreCard.classList.remove('hidden');
+    const pct = Math.round((scores.total / 50) * 100);
+    document.getElementById('navScoreFraction').textContent = `${scores.total} / 50`;
+    document.getElementById('navScorePercent').textContent = `${pct}%`;
+    document.getElementById('navScoreNote').textContent = isSubmitted
+      ? `Final Score: ${numberToWords(scores.total)} (updated on Cover Page)`
+      : 'Live score (Practice Mode)';
+  } else {
+    scoreCard.classList.add('hidden');
+  }
+
+  // Filter buttons active state
+  document.querySelectorAll('.nav-filter-btn').forEach(btn => {
+    const f = btn.getAttribute('data-filter');
+    if (f === state.navFilter) {
+      btn.className = "nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-900 text-white";
+    } else {
+      btn.className = "nav-filter-btn px-2 py-1 rounded-md font-medium bg-slate-100 text-slate-700 hover:bg-slate-200";
+    }
+  });
+
+  const grid = document.getElementById('navGrid');
+  grid.innerHTML = qs.map(q => {
+    const res = evaluateQuestion(part, q);
+    const flagged = !!state.flagged[part][q.id];
+    const showFb = isSubmitted || (state.mode === 'practice' && state.revealed[part][q.id]);
+
+    if (state.navFilter === 'unanswered' && res.answered) return '';
+    if (state.navFilter === 'flagged' && !flagged) return '';
+    if (state.navFilter === 'wrong' && (!showFb || res.correct)) return '';
+
+    let cls = "h-8 rounded-md text-xs font-semibold border transition flex items-center justify-center relative ";
+    if (showFb) {
+      cls += res.correct
+        ? "bg-emerald-600 text-white border-emerald-700"
+        : "bg-rose-600 text-white border-rose-700";
+    } else if (flagged) {
+      cls += "bg-amber-400 text-slate-950 border-amber-500";
+    } else if (res.answered) {
+      cls += "bg-blue-600 text-white border-blue-700";
+    } else {
+      cls += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100";
+    }
+
+    return `<button type="button" data-jump-q="${q.id}" data-jump-page="${q.page}" class="${cls}">${q.id}</button>`;
+  }).join('') || `<div class="col-span-5 text-center text-xs text-slate-400 py-4">No questions match this filter.</div>`;
+}
+
+// ============================================================================
+// TIMER & MODAL HELPERS
+// ============================================================================
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  state.timerRunning = true;
+  timerInterval = setInterval(() => {
+    if (state.timers[state.activePart] > 0) {
+      state.timers[state.activePart]--;
+      document.getElementById('timerDisplay').textContent = formatTime(state.timers[state.activePart]);
+      if (state.timers[state.activePart] === 0) {
+        pauseTimer();
+        showToast("Time is up for this part! You can submit to see your score.");
+      }
+      if (state.timers[state.activePart] % 5 === 0) saveState();
+    } else {
+      pauseTimer();
+    }
+  }, 1000);
+  renderTopBar();
+}
+
+function pauseTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  state.timerRunning = false;
+  saveState();
+  renderTopBar();
+}
+
+function showModal(title, bodyHtml, buttons) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  const footer = document.getElementById('modalFooter');
+  footer.innerHTML = '';
+  buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = b.label;
+    btn.className = b.cls;
+    btn.addEventListener('click', () => {
+      hideModal();
+      if (b.onClick) b.onClick();
+    });
+    footer.appendChild(btn);
+  });
+  const modal = document.getElementById('appModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function hideModal() {
+  const modal = document.getElementById('appModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+let toastTimeout = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  if (toastTimeout) clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => el.classList.add('hidden'), 2800);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ============================================================================
+// EVENT LISTENERS (DELEGATED & STATIC)
+// ============================================================================
+
+document.getElementById('btnPart1').addEventListener('click', () => {
+  if (state.activePart !== 1) {
+    pauseTimer();
+    state.activePart = 1;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('btnPart2').addEventListener('click', () => {
+  if (state.activePart !== 2) {
+    pauseTimer();
+    state.activePart = 2;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+document.getElementById('btnModeExam').addEventListener('click', () => {
+  state.mode = 'exam';
+  saveState();
+  renderAll();
+  showToast("Switched to Exam Mode — answers hidden until submission.");
+});
+
+document.getElementById('btnModePractice').addEventListener('click', () => {
+  state.mode = 'practice';
+  saveState();
+  renderAll();
+  showToast("Switched to Practice Mode — click 'Check Answer' on any question.");
+});
+
+document.getElementById('btnTimerToggle').addEventListener('click', () => {
+  if (state.timerRunning) pauseTimer();
+  else startTimer();
+});
+
+document.getElementById('btnTimerReset').addEventListener('click', () => {
+  pauseTimer();
+  state.timers[state.activePart] = 3600;
+  saveState();
+  renderTopBar();
+  showToast("Timer reset to 60:00.");
+});
+
+document.getElementById('chkShowAllPages').addEventListener('change', (e) => {
+  state.showAllPages = e.target.checked;
+  saveState();
+  renderPageTabs();
+  renderPaper();
+});
+
+document.getElementById('btnPrintPaper').addEventListener('click', () => {
+  window.print();
+});
+
+document.getElementById('btnResetPart').addEventListener('click', () => {
+  const partName = state.activePart === 1 ? 'Part I (General Knowledge)' : 'Part II (Intelligence)';
+  showModal(
+    `Clear ${partName}?`,
+    `<p>This will erase all your entered answers, flags, and scores for <strong>${partName}</strong> and reset its timer to 60:00.</p>`,
+    [
+      { label: 'Cancel', cls: 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200 hover:bg-slate-300 text-slate-800' },
+      {
+        label: 'Clear Answers',
+        cls: 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white',
+        onClick: () => {
+          pauseTimer();
+          const p = state.activePart;
+          state.answers[p] = {};
+          state.selfMarks[p] = {};
+          state.flagged[p] = {};
+          state.revealed[p] = {};
+          state.submitted[p] = false;
+          state.timers[p] = 3600;
+          saveState();
+          renderAll();
+          showToast(`${partName} cleared.`);
+        }
+      }
+    ]
+  );
+});
+
+document.getElementById('btnSubmitPaper').addEventListener('click', () => {
+  const p = state.activePart;
+  if (state.submitted[p]) {
+    state.submitted[p] = false;
+    saveState();
+    renderAll();
+    showToast("Exam re-opened for editing.");
+    return;
+  }
+
+  const { answeredCount } = computeScores(p);
+  const partName = p === 1 ? 'Part I: General Knowledge' : 'Part II: Intelligence';
+  showModal(
+    `Submit ${partName}?`,
+    `<p>You have answered <strong>${answeredCount} of 50</strong> questions.</p>
+     <p class="text-slate-600">Submitting will grade your paper, reveal all model answers and explanations, and fill in the <strong>For Examiner's use only</strong> score table on the Cover Page.</p>`,
+    [
+      { label: 'Keep Working', cls: 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200 hover:bg-slate-300 text-slate-800' },
+      {
+        label: 'Submit & Grade Now',
+        cls: 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white',
+        onClick: () => {
+          pauseTimer();
+          state.submitted[p] = true;
+          saveState();
+          renderAll();
+          const finalScores = computeScores(p);
+          showToast(`Graded! Score: ${finalScores.total} / 50 (${numberToWords(finalScores.total)})`);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    ]
+  );
+});
+
+document.getElementById('modalCloseBtn').addEventListener('click', hideModal);
+document.getElementById('appModal').addEventListener('click', (e) => {
+  if (e.target.id === 'appModal') hideModal();
+});
+
+// Mobile Navigator Toggle
+document.getElementById('btnNavToggle').addEventListener('click', () => {
+  const drawer = document.getElementById('navDrawer');
+  if (window.innerWidth < 1024) {
+    drawer.classList.toggle('hidden');
+    drawer.classList.toggle('fixed');
+    drawer.classList.toggle('inset-y-0');
+    drawer.classList.toggle('right-0');
+    drawer.classList.toggle('z-50');
+    drawer.classList.toggle('bg-white');
+    drawer.classList.toggle('p-3');
+    drawer.classList.toggle('shadow-2xl');
+  } else {
+    drawer.classList.toggle('lg:block');
+    drawer.classList.toggle('hidden');
+  }
+});
+
+document.getElementById('btnCloseNavMobile').addEventListener('click', () => {
+  const drawer = document.getElementById('navDrawer');
+  drawer.classList.add('hidden');
+  drawer.classList.remove('fixed', 'inset-y-0', 'right-0', 'z-50', 'bg-white', 'p-3', 'shadow-2xl');
+});
+
+// Page Tabs Click
+document.getElementById('pageTabsContainer').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-page-tab]');
+  if (!btn) return;
+  const pg = Number(btn.getAttribute('data-page-tab'));
+  state.activePage[state.activePart] = pg;
+  if (state.showAllPages) {
+    const el = document.getElementById(`sheet-page-${pg}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    renderPageTabs();
+    renderPaper();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  saveState();
+});
+
+// Navigator Filters & Jump
+document.getElementById('navDrawer').addEventListener('click', (e) => {
+  const fBtn = e.target.closest('.nav-filter-btn');
+  if (fBtn) {
+    state.navFilter = fBtn.getAttribute('data-filter');
+    renderNavigator();
+    return;
+  }
+  const jBtn = e.target.closest('[data-jump-q]');
+  if (jBtn) {
+    const qId = Number(jBtn.getAttribute('data-jump-q'));
+    const pg = Number(jBtn.getAttribute('data-jump-page'));
+    if (!state.showAllPages && state.activePage[state.activePart] !== pg) {
+      state.activePage[state.activePart] = pg;
+      renderPageTabs();
+      renderPaper();
+    }
+    const card = document.getElementById(`q-card-${state.activePart}-${qId}`);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (window.innerWidth < 1024) {
+      document.getElementById('btnCloseNavMobile').click();
+    }
+  }
+});
+
+// Delegated Paper Interactions (MCQs, Text Inputs, Flags, Practice Reveal, Self-Mark, Prev/Next)
+document.getElementById('paperContainer').addEventListener('click', (e) => {
+  const part = state.activePart;
+
+  const mcqBtn = e.target.closest('[data-mcq-q]');
+  if (mcqBtn) {
+    const qId = Number(mcqBtn.getAttribute('data-mcq-q'));
+    const val = Number(mcqBtn.getAttribute('data-mcq-val'));
+    state.answers[part][qId] = state.answers[part][qId] === val ? undefined : val;
+    if (state.answers[part][qId] === undefined) delete state.answers[part][qId];
+    saveState();
+    renderAll();
+    return;
+  }
+
+  const flagBtn = e.target.closest('[data-flag-q]');
+  if (flagBtn) {
+    const qId = Number(flagBtn.getAttribute('data-flag-q'));
+    state.flagged[part][qId] = !state.flagged[part][qId];
+    saveState();
+    renderAll();
+    return;
+  }
+
+  const revBtn = e.target.closest('[data-reveal-q]');
+  if (revBtn) {
+    const qId = Number(revBtn.getAttribute('data-reveal-q'));
+    state.revealed[part][qId] = !state.revealed[part][qId];
+    saveState();
+    renderAll();
+    return;
+  }
+
+  const smBtn = e.target.closest('[data-selfmark-q]');
+  if (smBtn) {
+    const qId = Number(smBtn.getAttribute('data-selfmark-q'));
+    const val = smBtn.getAttribute('data-selfmark-val') === 'true';
+    state.selfMarks[part][qId] = val;
+    saveState();
+    renderAll();
+    return;
+  }
+
+  if (e.target.id === 'btnPrevPage') {
+    if (state.activePage[part] > 1) {
+      state.activePage[part]--;
+      saveState();
+      renderPageTabs();
+      renderPaper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+
+  if (e.target.id === 'btnNextPage') {
+    const pages = getPages(part);
+    if (state.activePage[part] < pages.length) {
+      state.activePage[part]++;
+      saveState();
+      renderPageTabs();
+      renderPaper();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return;
+  }
+});
+
+document.getElementById('paperContainer').addEventListener('input', (e) => {
+  const part = state.activePart;
+
+  if (e.target.hasAttribute('data-index-input')) {
+    const val = e.target.value;
+    state.indexNo[part] = val;
+    // Sync cover page & page 3 index number inputs without re-rendering full DOM
+    document.querySelectorAll(`[data-index-input="${part}"]`).forEach(inp => {
+      if (inp !== e.target) inp.value = val;
+    });
+    saveState();
+    return;
+  }
+
+  if (e.target.hasAttribute('data-text-q')) {
+    const qId = Number(e.target.getAttribute('data-text-q'));
+    const val = e.target.value;
+    if (val.trim() === '') delete state.answers[part][qId];
+    else state.answers[part][qId] = val;
+    saveState();
+    renderTopBar();
+    renderNavigator();
+  }
+});
+
+// Initial Render
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUSL LL.B. Entrance Exam — General Knowledge Quiz Set 3 (Tamil Medium)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tamil-text {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    .option-card {
+      transition: all 0.15s ease;
+    }
+    .option-card:active {
+      transform: scale(0.995);
+    }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.7s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+          SET 3
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">OUSL LL.B. Entrance — GK Practice (Set 3)</h1>
+          <p class="text-xs text-slate-500 truncate tamil-text">பொது அறிவு மாதிரி வினாத்தாள் 3 · தமிழ் மொழிமூலம்</p>
+        </div>
+      </div>
+
+      <div id="header-quiz-controls" class="hidden items-center gap-2 sm:gap-3 shrink-0">
+        <div id="timer-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold tabular-nums">
+          <svg class="w-4 h-4 text-violet-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="timer-display">60:00</span>
+        </div>
+        <button id="btn-open-submit" type="button" class="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Submit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: START / CONFIG SCREEN -->
+    <section id="view-start" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-50 text-violet-700 text-xs font-semibold">
+            Paper II · General Knowledge · Practice Set 3
+          </span>
+          <span id="best-score-badge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+            Best Score: <span id="best-score-value">0%</span>
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          LL.B. Entrance Exam — Mock Test Set 3
+        </h2>
+        <p class="mt-2 text-slate-600 text-sm sm:text-base tamil-text">
+          50 புதிய பல்தேர்வு வினாக்கள் · செயற்கை நுண்ணறிவு, நடப்பு நிகழ்வுகள், சட்ட வரலாறு, தலைநகரங்கள் & சர்வதேச அமைப்புகள்
+        </p>
+
+        <!-- Mode Selection -->
+        <div class="mt-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Select Quiz Mode</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="mode-exam" type="button" class="mode-btn text-left p-4 rounded-xl border-2 border-violet-600 bg-violet-50/50 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 text-sm sm:text-base">Exam Mode (60-Min Timer)</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-violet-100 text-violet-700 tamil-text">தேர்வு முறை</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600">Simulates the 1-hour OUSL Paper II exam. Answers and full topic breakdown are shown after submitting.</p>
+            </button>
+            <button id="mode-practice" type="button" class="mode-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-900 text-sm sm:text-base">Practice Mode</span>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 tamil-text">பயிற்சி முறை</span>
+              </div>
+              <p class="mt-1.5 text-xs text-slate-600">Instant feedback immediately after selecting an option on each question.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="mt-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Topic Filter</label>
+          <div id="category-buttons" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Options Row -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="toggle-shuffle" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500" />
+            <span class="text-sm font-medium text-slate-700">Shuffle questions <span class="text-slate-400 tamil-text">(வினாக்களைக் கலக்குக)</span></span>
+          </label>
+
+          <button id="btn-start-quiz" type="button" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span>Start Quiz</span>
+            <span id="start-q-count" class="px-2 py-0.5 rounded-md bg-violet-500/60 text-xs">50 Qs</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Info Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-semibold text-slate-500">Total Questions</div>
+          <div class="mt-1 text-xl font-extrabold text-slate-900">50</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-semibold text-slate-500">Exam Duration</div>
+          <div class="mt-1 text-xl font-extrabold text-slate-900">60 min</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-semibold text-slate-500">Pass Mark</div>
+          <div class="mt-1 text-xl font-extrabold text-emerald-600">50%</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4">
+          <div class="text-xs font-semibold text-slate-500">Shortcuts</div>
+          <div class="mt-1 text-sm font-bold text-slate-700">A–D / ← →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE QUIZ SCREEN -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Progress Bar Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2">
+          <div class="font-bold text-slate-800">
+            Question <span id="quiz-q-index">1</span> of <span id="quiz-q-total">50</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-600">
+            <span>Answered: <strong id="quiz-answered-count" class="text-violet-600">0</strong></span>
+            <span>Flagged: <strong id="quiz-flagged-count" class="text-amber-600">0</strong></span>
+            <button id="btn-toggle-palette" type="button" class="text-violet-600 hover:text-violet-800 font-semibold underline underline-offset-2">
+              Navigator
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-violet-600 rounded-full transition-all duration-300" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Question Navigator -->
+      <div id="palette-panel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator</h3>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-600 inline-block"></span> Current</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Answered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Flagged</span>
+          </div>
+        </div>
+        <div id="palette-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="q-category-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            Category
+          </span>
+          <button id="btn-flag-q" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+            </svg>
+            <span id="flag-btn-label">Flag for Review</span>
+          </button>
+        </div>
+
+        <h2 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 tamil-text">
+          Question text goes here
+        </h2>
+
+        <!-- Options -->
+        <div id="q-options" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Practice Mode Feedback Banner -->
+        <div id="practice-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium tamil-text">
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← Previous
+          </button>
+
+          <button id="btn-clear-choice" type="button" class="hidden text-xs font-semibold text-slate-500 hover:text-rose-600 transition">
+            Clear Choice
+          </button>
+
+          <button id="btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-sm transition">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & REVIEW SCREEN -->
+    <section id="view-results" class="hidden space-y-6">
+      <!-- Performance Summary Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Result Overview · Set 3</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Your Exam Performance</h2>
+          </div>
+          <span id="result-pass-pill" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide">
+            PASSED
+          </span>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+          <!-- Circular Score Ring -->
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <svg class="w-36 h-36" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"></circle>
+              <circle id="score-ring" class="progress-ring-circle" cx="60" cy="60" r="52" fill="none" stroke="#7c3aed" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="result-percent" class="text-3xl font-extrabold text-slate-900 tabular-nums">0%</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Score</span>
+            </div>
+          </div>
+
+          <!-- Stats Text -->
+          <div class="flex-1 w-full text-center sm:text-left">
+            <h3 id="result-headline" class="text-xl font-bold text-slate-900">Great progress!</h3>
+            <p id="result-subtext" class="mt-1 text-sm text-slate-600">
+              Review your answers below or copy your missed questions to share back in chat for targeted revision.
+            </p>
+            <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-xl bg-emerald-50 border border-emerald-100 p-3">
+                <div class="text-xs font-semibold text-emerald-700">Correct</div>
+                <div id="stat-correct" class="text-xl font-extrabold text-emerald-800">0</div>
+              </div>
+              <div class="rounded-xl bg-rose-50 border border-rose-100 p-3">
+                <div class="text-xs font-semibold text-rose-700">Incorrect</div>
+                <div id="stat-incorrect" class="text-xl font-extrabold text-rose-800">0</div>
+              </div>
+              <div class="rounded-xl bg-slate-100 border border-slate-200 p-3">
+                <div class="text-xs font-semibold text-slate-600">Unanswered</div>
+                <div id="stat-unanswered" class="text-xl font-extrabold text-slate-800">0</div>
+              </div>
+              <div class="rounded-xl bg-violet-50 border border-violet-100 p-3">
+                <div class="text-xs font-semibold text-violet-700">Time Taken</div>
+                <div id="stat-time" class="text-xl font-extrabold text-violet-900 tabular-nums">0m 00s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Breakdown -->
+        <div class="mt-7 pt-6 border-t border-slate-100">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Topic-Wise Accuracy</h4>
+          <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" type="button" class="hidden px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition">
+            Retry Incorrect Questions
+          </button>
+          <button id="btn-copy-summary" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 text-sm font-bold shadow-xs transition">
+            Copy Results & Mistakes
+          </button>
+          <button id="btn-restart" type="button" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-sm transition">
+            Start New Attempt
+          </button>
+          <span id="copy-toast" class="hidden text-xs font-semibold text-emerald-700">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <!-- Review Your Answers -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Review Your Answers</h3>
+            <p class="text-xs text-slate-500">Filter by status to focus on mistakes.</p>
+          </div>
+          <div id="review-filters" class="flex flex-wrap gap-1.5">
+            <button data-filter="all" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white">All</button>
+            <button data-filter="incorrect" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Incorrect</button>
+            <button data-filter="correct" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+            <button data-filter="unanswered" type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Unanswered</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-Page Submit Confirmation Modal -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-extrabold text-slate-900">Submit Exam?</h3>
+      <p id="submit-modal-msg" class="mt-2 text-sm text-slate-600">
+        You have answered 0 of 50 questions. Once submitted, you will see your score and full answer review.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="btn-cancel-submit" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+          Keep Reviewing
+        </button>
+        <button id="btn-confirm-submit" type="button" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow-sm">
+          Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EXAM_DURATION_SEC = 60 * 60; // 60 minutes
+
+    const QUESTIONS = [
+      // AI World & 2026 Current Affairs (12)
+      { id: 1, category: "AI & 2026 Current Affairs", q: "உலகின் முதலாவது விரிவான செயற்கை நுண்ணறிவுச் சட்டத்தை (AI Act) நிறைவேற்றிய சர்வதேச அமைப்பு எது?", options: ["ஐக்கிய நாடுகள் சபை", "ஐரோப்பிய ஒன்றியம்", "ஆசியான் அமைப்பு", "ஆபிரிக்க ஒன்றியம்"], answer: 1 },
+      { id: 2, category: "AI & 2026 Current Affairs", q: "'செயற்கை நுண்ணறிவின் தந்தை' என அழைக்கப்படும் கணினி விஞ்ஞானி யார்?", options: ["அலன் ட்யூரிங்", "ஜோன் மெக்கார்த்தி", "டிம் பெர்னர்ஸ்-லீ", "சார்ள்ஸ் பாபேஜ்"], answer: 1 },
+      { id: 3, category: "AI & 2026 Current Affairs", q: "2026ஆம் ஆண்டில் பிரேசில் நாட்டின் ஜனாதிபதியாக மீண்டும் தெரிவு செய்யப்பட்டவர் யார்?", options: ["ஜெய்ர் போல்சனாரோ", "லூயிஸ் இனாசியோ லூலா டா சில்வா", "டில்மா ரூசெப்", "மைக்கேல் டெமர்"], answer: 1 },
+      { id: 4, category: "AI & 2026 Current Affairs", q: "2026ஆம் ஆண்டிற்கான உலகின் சிறந்த தீவு சுற்றுலாத் தலமாகத் தெரிவு செய்யப்பட்ட நாடு எது?", options: ["மாலைதீவு", "இலங்கை", "இந்தோனேசியா", "சிஷெல்ஸ்"], answer: 1 },
+      { id: 5, category: "AI & 2026 Current Affairs", q: "2026ஆம் ஆண்டின் ஹென்லி கடவுச்சீட்டு சுட்டெண்ணில் முதலிடம் பிடித்த நாடு எது?", options: ["ஜப்பான்", "சிங்கப்பூர்", "ஜெர்மனி", "பிரான்ஸ்"], answer: 1 },
+      { id: 6, category: "AI & 2026 Current Affairs", q: "2026ஆம் ஆண்டில் நடைபெற்ற ICC ஆடவர் T20 உலகக் கிண்ணத் தொடரில் தொடர் நாயகன் விருதை வென்றவர் யார்?", options: ["ஜஸ்பிரிட் பும்ரா", "சஞ்சு சாம்சன்", "விராட் கோலி", "சூர்யகுமார் யாதவ்"], answer: 1 },
+      { id: 7, category: "AI & 2026 Current Affairs", q: "இலங்கை பாராளுமன்றத்தில் 2027ஆம் ஆண்டிற்கான வரவு செலவுத் திட்டத்தின் மூன்றாம் வாசிப்பு எத்தனை மேலதிக வாக்குகளால் நிறைவேற்றப்பட்டது?", options: ["75 வாக்குகள்", "88 வாக்குகள்", "99 வாக்குகள்", "112 வாக்குகள்"], answer: 2 },
+      { id: 8, category: "AI & 2026 Current Affairs", q: "2027ஆம் ஆண்டிற்கான 19ஆவது பிரிக்ஸ் (BRICS) உச்சி மாநாட்டை நடத்தவுள்ள நாடு எது?", options: ["பிரேசில்", "சீனா", "ரஷ்யா", "தென்னாப்பிரிக்கா"], answer: 1 },
+      { id: 9, category: "AI & 2026 Current Affairs", q: "2027ஆம் ஆண்டிற்கான 32ஆவது ஐ.நா. காலநிலை மாற்ற மாநாடு (COP32) எந்த நாட்டில் நடைபெறவுள்ளது?", options: ["கென்யா", "எத்தியோப்பியா", "எகிப்து", "மராக்கோ"], answer: 1 },
+      { id: 10, category: "AI & 2026 Current Affairs", q: "2026ஆம் ஆண்டில் நடைபெற்ற திருமதி உலக அழகி போட்டியில் மூன்றாம் இடத்தைப் பிடித்த இலங்கைப் பெண்மணி யார்?", options: ["கரோலின் ஜூரி", "சபீனா யூசுப்", "ரோஸி சேனாநாயக்க", "புஷ்பிகா டி சில்வா"], answer: 1 },
+      { id: 11, category: "AI & 2026 Current Affairs", q: "இலங்கையின் தேசிய டிஜிட்டல் அடையாள அட்டைத் திட்டத்தின் பிரதான தொழில்நுட்பப் பங்காளராக ஒப்பந்தம் செய்யப்பட்ட நிறுவனம் எது?", options: ["டாட்டா கன்சல்டன்சி சர்வீசஸ்", "இன்போசிஸ்", "விப்ரோ", "எச்.சி.எல்"], answer: 1 },
+      { id: 12, category: "AI & 2026 Current Affairs", q: "நோபல் அமைதிப் பரிசை இரண்டு முறை வென்ற ஐக்கிய நாடுகளின் அமைப்பு எது?", options: ["உலக உணவுத் திட்டம்", "ஐக்கிய நாடுகளின் அகதிகளுக்கான உயர்ஸ்தானிகராலயம்", "ஐக்கிய நாடுகளின் சிறுவர் நிதியம்", "சர்வதேச தொழிலாளர் அமைப்பு"], answer: 1 },
+
+      // SL Law, Constitution & Education History (10)
+      { id: 13, category: "SL Law & History", q: "இலங்கையில் பாடசாலை மாணவர்களுக்கு இலவசப் பாடநூல்கள் வழங்கும் திட்டம் அறிமுகப்படுத்தப்பட்ட ஆண்டு எது?", options: ["1972", "1978", "1980", "1985"], answer: 2 },
+      { id: 14, category: "SL Law & History", q: "இலங்கையின் அரசியலமைப்பில் அடிப்படை உரிமைகள் எத்தனையாவது அத்தியாயத்தில் உள்ளடக்கப்பட்டுள்ளன?", options: ["முதலாவது அத்தியாயம்", "இரண்டாவது அத்தியாயம்", "மூன்றாவது அத்தியாயம்", "நான்காவது அத்தியாயம்"], answer: 2 },
+      { id: 15, category: "SL Law & History", q: "இலங்கையில் ஜனாதிபதித் தேர்தலில் போட்டியிடுவதற்கான குறைந்தபட்ச வயதெல்லை எவ்வளவு?", options: ["25 வயது", "30 வயது", "35 வயது", "40 வயது"], answer: 2 },
+      { id: 16, category: "SL Law & History", q: "இலங்கையில் அரசியலமைப்புத் திருத்தம் ஒன்றை நிறைவேற்றப் பாராளுமன்றத்தில் தேவைப்படும் குறைந்தபட்ச பெரும்பான்மை எவ்வளவு?", options: ["சாதாரண பெரும்பான்மை", "மூன்றில் இரண்டு பெரும்பான்மை", "நான்கில் மூன்று பெரும்பான்மை", "ஐந்தில் நான்கு பெரும்பான்மை"], answer: 1 },
+      { id: 17, category: "SL Law & History", q: "இலங்கையில் சட்டமா அதிபரை நியமிக்கும் அதிகாரம் யாருக்கு உள்ளது?", options: ["பிரதமர்", "பிரதம நீதியரசர்", "ஜனாதிபதி", "சபாநாயகர்"], answer: 2 },
+      { id: 18, category: "SL Law & History", q: "இலங்கையின் முதலாவது பெண் பிரதம நீதியரசராகப் பதவி வகித்தவர் யார்?", options: ["கலாநிதி ஷிராணி பண்டாரநாயக்க", "முர்து பெர்னாண்டோ", "சந்திரிகா குமாரதுங்க", "சிறிமாவோ பண்டாரநாயக்க"], answer: 0 },
+      { id: 19, category: "SL Law & History", q: "இலங்கையில் பொதுத் தேர்தலில் வாக்களிப்பதற்கான குறைந்தபட்ச வயதெல்லை எவ்வளவு?", options: ["16 வயது", "18 வயது", "20 வயது", "21 வயது"], answer: 1 },
+      { id: 20, category: "SL Law & History", q: "இலங்கையில் கோல்புரூக்–கேமரன் சீர்திருத்தங்கள் நடைமுறைப்படுத்தப்பட்ட ஆண்டு எது?", options: ["1815", "1833", "1910", "1931"], answer: 1 },
+      { id: 21, category: "SL Law & History", q: "இலங்கையில் ஆளுநர் நாயகம் பதவி ஒழிக்கப்பட்டு ஜனாதிபதி பதவி உருவாக்கப்பட்ட ஆண்டு எது?", options: ["1948", "1956", "1972", "1978"], answer: 2 },
+      { id: 22, category: "SL Law & History", q: "இலங்கையில் உள்ளூராட்சி மன்றங்களின் சாதாரண பதவிக்காலம் எத்தனை வருடங்கள்?", options: ["3 வருடங்கள்", "4 வருடங்கள்", "5 வருடங்கள்", "6 வருடங்கள்"], answer: 1 },
+
+      // World Capitals & International Organizations (12)
+      { id: 23, category: "Capitals & Orgs", q: "நியூசிலாந்தின் தலைநகரம் எது?", options: ["ஓக்லாந்து", "வெலிங்டன்", "கிறைஸ்ட்சேர்ச்", "ஹமில்டன்"], answer: 1 },
+      { id: 24, category: "Capitals & Orgs", q: "பிரேசிலின் தலைநகரம் எது?", options: ["ரியோ டி ஜெனிரோ", "சாவோ பாலோ", "பிரேசிலியா", "சால்வடோர்"], answer: 2 },
+      { id: 25, category: "Capitals & Orgs", q: "துருக்கியின் தலைநகரம் எது?", options: ["இஸ்தான்புல்", "அங்காரா", "அன்டால்யா", "இஸ்மிர்"], answer: 1 },
+      { id: 26, category: "Capitals & Orgs", q: "தென்கொரியாவின் தலைநகரம் எது?", options: ["புசான்", "சியோல்", "பியோங்யாங்", "இன்சியோன்"], answer: 1 },
+      { id: 27, category: "Capitals & Orgs", q: "கென்யாவின் தலைநகரம் எது?", options: ["மொம்பாசா", "நைரோபி", "கம்பாலா", "அடிஸ் அபாபா"], answer: 1 },
+      { id: 28, category: "Capitals & Orgs", q: "சர்வதேச நாணய நிதியத்தின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["நியூயோர்க்", "வொஷிங்டன்", "ஜெனீவா", "பாரிஸ்"], answer: 1 },
+      { id: 29, category: "Capitals & Orgs", q: "ஐக்கிய நாடுகளின் உணவு மற்றும் விவசாய அமைப்பின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["ஜெனீவா", "பாரிஸ்", "ரோம்", "வியன்னா"], answer: 2 },
+      { id: 30, category: "Capitals & Orgs", q: "சர்வதேச அணுசக்தி முகமையின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["ஜெனீவா", "வியன்னா", "நியூயோர்க்", "பிரஸ்ஸல்ஸ்"], answer: 1 },
+      { id: 31, category: "Capitals & Orgs", q: "பொதுநலவாய அமைப்பின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["ஒட்டாவா", "கன்பெரா", "லண்டன்", "புதுடெல்லி"], answer: 2 },
+      { id: 32, category: "Capitals & Orgs", q: "ஐக்கிய நாடுகளின் சிறுவர் நிதியத்தின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["ஜெனீவா", "நியூயோர்க்", "பாரிஸ்", "லண்டன்"], answer: 1 },
+      { id: 33, category: "Capitals & Orgs", q: "உலக வானிலை அமைப்பின் தலைமையகம் எங்கு அமைந்துள்ளது?", options: ["ஜெனீவா", "ரோம்", "வியன்னா", "நியூயோர்க்"], answer: 0 },
+      { id: 34, category: "Capitals & Orgs", q: "சர்வதேச காவல்துறை அமைப்பின் தலைமையகம் எந்த நாட்டில் அமைந்துள்ளது?", options: ["அமெரிக்கா", "பிரான்ஸ்", "சுவிட்சர்லாந்து", "நெதர்லாந்து"], answer: 1 },
+
+      // Sri Lanka Geography & Institutions (8)
+      { id: 35, category: "SL Geography", q: "இலங்கையின் நிர்வாகத் தலைநகரம் எது?", options: ["கொழும்பு", "ஸ்ரீ ஜயவர்தனபுர கோட்டை", "கண்டி", "அனுராதபுரம்"], answer: 1 },
+      { id: 36, category: "SL Geography", q: "இலங்கையின் தேசிய பறவை எது?", options: ["மயில்", "காட்டுக்கோழி", "புறா", "கிளி"], answer: 1 },
+      { id: 37, category: "SL Geography", q: "இலங்கையின் தேசிய விளையாட்டு எது?", options: ["கிரிக்கெட்", "கரப்பந்து", "கால்பந்து", "வலைப்பந்து"], answer: 1 },
+      { id: 38, category: "SL Geography", q: "இலங்கையில் உள்ள சிங்கராஜா மழைக்காடு யுனெஸ்கோ உலக பாரம்பரியத் தளமாக அறிவிக்கப்பட்ட ஆண்டு எது?", options: ["1982", "1988", "1991", "1995"], answer: 1 },
+      { id: 39, category: "SL Geography", q: "இலங்கையின் மிகப்பெரிய தேசிய வனவிலங்குப் பூங்கா எது?", options: ["யால தேசிய பூங்கா", "வில்பத்து தேசிய பூங்கா", "உடவளவை தேசிய பூங்கா", "மின்னெரியா தேசிய பூங்கா"], answer: 1 },
+      { id: 40, category: "SL Geography", q: "இலங்கையில் 'மலைநாட்டின் தலைநகரம்' என அழைக்கப்படும் நகரம் எது?", options: ["நுவரெலியா", "கண்டி", "பதுளை", "மாத்தளை"], answer: 1 },
+      { id: 41, category: "SL Geography", q: "இலங்கையின் கிழக்கு மாகாணத்தில் உள்ள மாவட்டங்களின் எண்ணிக்கை எத்தனை?", options: ["2", "3", "4", "5"], answer: 1 },
+      { id: 42, category: "SL Geography", q: "இலங்கையில் விக்டோரியா நீர்த்தேக்கம் எந்த நதியின் குறுக்கே அமைக்கப்பட்டுள்ளது?", options: ["களனி கங்கை", "மகாவலி கங்கை", "களு கங்கை", "வளவை கங்கை"], answer: 1 },
+
+      // Science, Sports & General Knowledge (8)
+      { id: 43, category: "Science & GK", q: "மனித இதயத்தில் உள்ள அறைகளின் எண்ணிக்கை எத்தனை?", options: ["2", "3", "4", "6"], answer: 2 },
+      { id: 44, category: "Science & GK", q: "சாதாரண மனித உடலின் வெப்பநிலை செல்சியஸில் அண்ணளவாக எவ்வளவு?", options: ["35°C", "37°C", "39°C", "40°C"], answer: 1 },
+      { id: 45, category: "Science & GK", q: "வளிமண்டல அழுத்தத்தை அளக்கப் பயன்படும் கருவி எது?", options: ["வெப்பமானி", "பாரமானி", "காற்றுமானி", "ஈரப்பதன்மானி"], answer: 1 },
+      { id: 46, category: "Science & GK", q: "'சிவப்புக் கோள்' என அழைக்கப்படும் கோள் எது?", options: ["புதன்", "வெள்ளி", "செவ்வாய்", "சனி"], answer: 2 },
+      { id: 47, category: "Science & GK", q: "சாதாரண வளிமண்டல அழுத்தத்தில் நீர் கொதிக்கும் வெப்பநிலை எவ்வளவு?", options: ["80°C", "90°C", "100°C", "120°C"], answer: 2 },
+      { id: 48, category: "Science & GK", q: "பூகம்பங்களின் தீவிரத்தை அளக்கப் பயன்படும் அளவுகோல் எது?", options: ["செல்சியஸ் அளவுகோல்", "ரிக்டர் அளவுகோல்", "கெல்வின் அளவுகோல்", "டெசிபல் அளவுகோல்"], answer: 1 },
+      { id: 49, category: "Science & GK", q: "ஒரு சதுரங்கப் பலகையில் உள்ள மொத்த சதுரங்களின் எண்ணிக்கை எத்தனை?", options: ["32", "48", "64", "81"], answer: 2 },
+      { id: 50, category: "Science & GK", q: "சர்வதேச மகளிர் தினம் எப்போது அனுஷ்டிக்கப்படுகிறது?", options: ["பெப்ரவரி 14", "மார்ச் 8", "மே 1", "ஜூன் 5"], answer: 1 }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      mode: "exam",
+      selectedCategory: "All",
+      shuffle: false,
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: new Set(),
+      secondsElapsed: 0,
+      secondsRemaining: EXAM_DURATION_SEC,
+      timerId: null,
+      reviewFilter: "all",
+      screen: "start"
+    };
+
+    const viewStart = document.getElementById("view-start");
+    const viewQuiz = document.getElementById("view-quiz");
+    const viewResults = document.getElementById("view-results");
+    const headerQuizControls = document.getElementById("header-quiz-controls");
+    const timerDisplay = document.getElementById("timer-display");
+    const timerBadge = document.getElementById("timer-badge");
+    const submitModal = document.getElementById("submit-modal");
+
+    function loadBestScore() {
+      try {
+        const best = localStorage.getItem("ousl_llb_gk_set3_best_score");
+        if (best !== null) {
+          document.getElementById("best-score-value").textContent = best + "%";
+          document.getElementById("best-score-badge").classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    function saveBestScore(pct) {
+      try {
+        const prev = Number(localStorage.getItem("ousl_llb_gk_set3_best_score") || 0);
+        if (pct > prev) {
+          localStorage.setItem("ousl_llb_gk_set3_best_score", String(pct));
+        }
+      } catch (e) {}
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatTimeWords(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function getCategories() {
+      const counts = { All: QUESTIONS.length };
+      QUESTIONS.forEach(q => {
+        counts[q.category] = (counts[q.category] || 0) + 1;
+      });
+      return counts;
+    }
+
+    function renderCategoryButtons() {
+      const container = document.getElementById("category-buttons");
+      const counts = getCategories();
+      container.innerHTML = "";
+      Object.entries(counts).forEach(([cat, count]) => {
+        const active = state.selectedCategory === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white shadow-xs transition"
+          : "px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = cat;
+          renderCategoryButtons();
+          document.getElementById("start-q-count").textContent = `${count} Qs`;
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      const examBtn = document.getElementById("mode-exam");
+      const pracBtn = document.getElementById("mode-practice");
+      if (mode === "exam") {
+        examBtn.className = "mode-btn text-left p-4 rounded-xl border-2 border-violet-600 bg-violet-50/50 transition";
+        pracBtn.className = "mode-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition";
+      } else {
+        pracBtn.className = "mode-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 transition";
+        examBtn.className = "mode-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition";
+      }
+    }
+
+    function switchScreen(name) {
+      state.screen = name;
+      viewStart.classList.toggle("hidden", name !== "start");
+      viewQuiz.classList.toggle("hidden", name !== "quiz");
+      viewResults.classList.toggle("hidden", name !== "results");
+      headerQuizControls.classList.toggle("hidden", name !== "quiz");
+      headerQuizControls.classList.toggle("flex", name === "quiz");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.secondsElapsed = 0;
+      state.secondsRemaining = EXAM_DURATION_SEC;
+
+      if (state.mode === "exam") {
+        timerDisplay.textContent = formatTime(state.secondsRemaining);
+        timerBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold tabular-nums";
+        state.timerId = setInterval(() => {
+          state.secondsElapsed += 1;
+          state.secondsRemaining = Math.max(0, state.secondsRemaining - 1);
+          timerDisplay.textContent = formatTime(state.secondsRemaining);
+          if (state.secondsRemaining <= 300) {
+            timerBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold tabular-nums";
+          }
+          if (state.secondsRemaining === 0) {
+            submitQuiz();
+          }
+        }, 1000);
+      } else {
+        timerDisplay.textContent = "00:00";
+        timerBadge.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold tabular-nums";
+        state.timerId = setInterval(() => {
+          state.secondsElapsed += 1;
+          timerDisplay.textContent = formatTime(state.secondsElapsed);
+        }, 1000);
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function startQuiz(customList = null) {
+      let pool = customList
+        ? [...customList]
+        : state.selectedCategory === "All"
+          ? [...QUESTIONS]
+          : QUESTIONS.filter(q => q.category === state.selectedCategory);
+
+      if (state.shuffle && !customList) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      state.activeQuestions = pool;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.reviewFilter = "all";
+
+      switchScreen("quiz");
+      startTimer();
+      renderQuestion();
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+      state.activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isCurrent = idx === state.currentIndex;
+        const isAnswered = state.answers[q.id] !== undefined;
+        const isFlagged = state.flagged.has(q.id);
+
+        let cls = "h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center relative ";
+        if (isCurrent) {
+          cls += "bg-violet-600 text-white border-violet-600 ring-2 ring-violet-200";
+        } else if (state.mode === "practice" && isAnswered) {
+          const isCorrect = state.answers[q.id] === q.answer;
+          cls += isCorrect
+            ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+            : "bg-rose-100 text-rose-800 border-rose-300";
+        } else if (isAnswered) {
+          cls += "bg-emerald-50 text-emerald-700 border-emerald-300";
+        } else {
+          cls += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+        }
+
+        btn.className = cls;
+        btn.textContent = String(idx + 1);
+        if (isFlagged) {
+          const dot = document.createElement("span");
+          dot.className = "w-2 h-2 rounded-full bg-amber-400 absolute -top-0.5 -right-0.5 border border-white";
+          btn.appendChild(dot);
+        }
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderPalette();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const chosen = state.answers[q.id];
+      const answeredCount = Object.keys(state.answers).length;
+
+      document.getElementById("quiz-q-index").textContent = String(state.currentIndex + 1);
+      document.getElementById("quiz-q-total").textContent = String(total);
+      document.getElementById("quiz-answered-count").textContent = String(answeredCount);
+      document.getElementById("quiz-flagged-count").textContent = String(state.flagged.size);
+      document.getElementById("quiz-progress-bar").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("q-category-badge").textContent = q.category;
+      document.getElementById("q-text").textContent = `${state.currentIndex + 1}. ${q.q}`;
+
+      const isFlagged = state.flagged.has(q.id);
+      const flagBtn = document.getElementById("btn-flag-q");
+      const flagLabel = document.getElementById("flag-btn-label");
+      if (isFlagged) {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-amber-400 bg-amber-50 text-xs font-semibold text-amber-800 transition";
+        flagLabel.textContent = "Flagged";
+      } else {
+        flagBtn.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:border-amber-300 hover:text-amber-700 transition";
+        flagLabel.textContent = "Flag for Review";
+      }
+
+      const clearBtn = document.getElementById("btn-clear-choice");
+      clearBtn.classList.toggle("hidden", !(state.mode === "exam" && chosen !== undefined));
+
+      const optionsContainer = document.getElementById("q-options");
+      optionsContainer.innerHTML = "";
+      const practiceLocked = state.mode === "practice" && chosen !== undefined;
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = chosen === idx;
+        const isCorrectOpt = idx === q.answer;
+
+        let cls = "option-card text-left p-4 rounded-xl border-2 flex items-start gap-3 ";
+        let badgeCls = "w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ";
+
+        if (practiceLocked) {
+          if (isCorrectOpt) {
+            cls += "border-emerald-500 bg-emerald-50 text-emerald-950";
+            badgeCls += "bg-emerald-600 text-white";
+          } else if (isSelected && !isCorrectOpt) {
+            cls += "border-rose-500 bg-rose-50 text-rose-950";
+            badgeCls += "bg-rose-600 text-white";
+          } else {
+            cls += "border-slate-200 bg-slate-50/60 text-slate-500";
+            badgeCls += "bg-slate-200 text-slate-500";
+          }
+        } else if (isSelected) {
+          cls += "border-violet-600 bg-violet-50/70 text-violet-950 shadow-xs";
+          badgeCls += "bg-violet-600 text-white";
+        } else {
+          cls += "border-slate-200 bg-white hover:border-violet-300 hover:bg-slate-50 text-slate-800";
+          badgeCls += "bg-slate-100 text-slate-600";
+        }
+
+        btn.className = cls;
+        btn.disabled = practiceLocked;
+        btn.innerHTML = `
+          <span class="${badgeCls}">${LETTERS[idx]}</span>
+          <span class="text-sm sm:text-base font-medium tamil-text flex-1">${optText}</span>
+        `;
+
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackEl = document.getElementById("practice-feedback");
+      if (practiceLocked) {
+        feedbackEl.classList.remove("hidden");
+        if (chosen === q.answer) {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 tamil-text";
+          feedbackEl.textContent = `✓ சரியான விடை! (+2 புள்ளிகள்) — ${LETTERS[q.answer]}) ${q.options[q.answer]}`;
+        } else {
+          feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800 tamil-text";
+          feedbackEl.textContent = `✕ தவறான விடை. சரியான விடை: ${LETTERS[q.answer]}) ${q.options[q.answer]}`;
+        }
+      } else {
+        feedbackEl.classList.add("hidden");
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (state.currentIndex === total - 1) {
+        nextBtn.textContent = "Finish & Submit";
+        nextBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition";
+      } else {
+        nextBtn.textContent = "Next →";
+        nextBtn.className = "px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold shadow-sm transition";
+      }
+    }
+
+    function selectOption(optIdx) {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.mode === "practice" && state.answers[q.id] !== undefined) return;
+      state.answers[q.id] = optIdx;
+      renderQuestion();
+      renderPalette();
+    }
+
+    function openSubmitModal() {
+      const total = state.activeQuestions.length;
+      const answered = Object.keys(state.answers).length;
+      const unanswered = total - answered;
+      const msg = unanswered > 0
+        ? `You have answered ${answered} of ${total} questions (${unanswered} unanswered). Submit now to view your score and full answer review?`
+        : `You have answered all ${total} questions. Ready to submit and view your results?`;
+      document.getElementById("submit-modal-msg").textContent = msg;
+      submitModal.classList.remove("hidden");
+    }
+
+    function submitQuiz() {
+      submitModal.classList.add("hidden");
+      stopTimer();
+
+      const total = state.activeQuestions.length;
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      const catStats = {};
+
+      state.activeQuestions.forEach(q => {
+        if (!catStats[q.category]) catStats[q.category] = { correct: 0, total: 0 };
+        catStats[q.category].total += 1;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) {
+          unanswered += 1;
+        } else if (ans === q.answer) {
+          correct += 1;
+          catStats[q.category].correct += 1;
+        } else {
+          incorrect += 1;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const passed = pct >= 50;
+      if (total === QUESTIONS.length) {
+        saveBestScore(pct);
+      }
+
+      const pill = document.getElementById("result-pass-pill");
+      pill.textContent = passed ? "✓ PASSED" : "✕ NOT PASSED";
+      pill.className = passed
+        ? "px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800"
+        : "px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide bg-rose-100 text-rose-800";
+
+      document.getElementById("result-percent").textContent = `${pct}%`;
+      const ring = document.getElementById("score-ring");
+      const circumference = 2 * Math.PI * 52;
+      ring.style.stroke = passed ? "#10b981" : "#f43f5e";
+      ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+
+      document.getElementById("result-headline").textContent =
+        pct >= 80 ? "Excellent performance!" :
+        pct >= 50 ? "Great progress — Passed!" :
+        "Keep practising!";
+
+      document.getElementById("stat-correct").textContent = String(correct);
+      document.getElementById("stat-incorrect").textContent = String(incorrect);
+      document.getElementById("stat-unanswered").textContent = String(unanswered);
+      document.getElementById("stat-time").textContent = formatTimeWords(state.secondsElapsed);
+
+      const catContainer = document.getElementById("category-breakdown");
+      catContainer.innerHTML = "";
+      Object.entries(catStats).forEach(([cat, st]) => {
+        const cPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const barColor = cPct >= 70 ? "bg-emerald-500" : cPct >= 50 ? "bg-amber-500" : "bg-rose-500";
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl border border-slate-200 bg-slate-50/70";
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+            <span>${cat}</span>
+            <span>${st.correct}/${st.total} (${cPct}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full" style="width: ${cPct}%"></div>
+          </div>
+        `;
+        catContainer.appendChild(card);
+      });
+
+      const retryWrongBtn = document.getElementById("btn-retry-wrong");
+      retryWrongBtn.classList.toggle("hidden", incorrect + unanswered === 0);
+
+      switchScreen("results");
+      renderReviewList();
+      loadBestScore();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+
+      const filtered = state.activeQuestions.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+        const ans = state.answers[q.id];
+        if (state.reviewFilter === "correct") return ans === q.answer;
+        if (state.reviewFilter === "incorrect") return ans !== undefined && ans !== q.answer;
+        if (state.reviewFilter === "unanswered") return ans === undefined;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500">No questions match this filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(({ q, num }) => {
+        const ans = state.answers[q.id];
+        const isCorrect = ans === q.answer;
+        const isUnanswered = ans === undefined;
+
+        const statusBadge = isUnanswered
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Unanswered</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✓ Correct (+2)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">✕ Incorrect</span>`;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isUserPick = ans === idx;
+          const isRight = idx === q.answer;
+          let cls = "p-3 rounded-lg border text-xs sm:text-sm tamil-text flex items-center justify-between gap-2 ";
+          let tag = "";
+
+          if (isRight) {
+            cls += "border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold";
+            tag = isUserPick
+              ? `<span class="text-[11px] font-bold text-emerald-700 shrink-0">✓ YOUR ANSWER</span>`
+              : `<span class="text-[11px] font-bold text-emerald-700 shrink-0">✓ CORRECT</span>`;
+          } else if (isUserPick) {
+            cls += "border-rose-400 bg-rose-50 text-rose-950 font-semibold";
+            tag = `<span class="text-[11px] font-bold text-rose-700 shrink-0">✕ YOUR ANSWER</span>`;
+          } else {
+            cls += "border-slate-200 bg-white text-slate-600";
+          }
+
+          return `<div class="${cls}"><span><strong>${LETTERS[idx]})</strong> ${opt}</span>${tag}</div>`;
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-slate-200 p-4 sm:p-5 bg-white";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+            <div class="text-sm sm:text-base font-bold text-slate-900 tamil-text flex-1">${num}. ${q.q}</div>
+            ${statusBadge}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${optionsHtml}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function copyResultsSummary() {
+      const total = state.activeQuestions.length;
+      const correct = state.activeQuestions.filter(q => state.answers[q.id] === q.answer).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const missed = state.activeQuestions.filter(q => state.answers[q.id] !== q.answer);
+
+      let lines = [
+        `OUSL LL.B. GK Set 3 Result: ${correct}/${total} (${pct}%) | Time: ${formatTimeWords(state.secondsElapsed)}`,
+        ""
+      ];
+      if (missed.length > 0) {
+        lines.push("Missed Questions:");
+        missed.forEach(q => {
+          const picked = state.answers[q.id];
+          const pickedText = picked === undefined ? "Unanswered" : q.options[picked];
+          lines.push(`- Q${q.id} [${q.category}]: ${q.q} | My answer: ${pickedText} | Correct: ${q.options[q.answer]}`);
+        });
+      } else {
+        lines.push("All questions answered correctly!");
+      }
+
+      const text = lines.join("\n");
+      const showToast = () => {
+        const toast = document.getElementById("copy-toast");
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(() => {
+          fallbackCopy(text);
+          showToast();
+        });
+      } else {
+        fallbackCopy(text);
+        showToast();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Event Listeners
+    document.getElementById("mode-exam").addEventListener("click", () => setMode("exam"));
+    document.getElementById("mode-practice").addEventListener("click", () => setMode("practice"));
+    document.getElementById("toggle-shuffle").addEventListener("change", (e) => {
+      state.shuffle = e.target.checked;
+    });
+    document.getElementById("btn-start-quiz").addEventListener("click", () => startQuiz());
+
+    document.getElementById("btn-toggle-palette").addEventListener("click", () => {
+      document.getElementById("palette-panel").classList.toggle("hidden");
+    });
+
+    document.getElementById("btn-flag-q").addEventListener("click", () => {
+      const q = state.activeQuestions[state.currentIndex];
+      if (state.flagged.has(q.id)) state.flagged.delete(q.id);
+      else state.flagged.add(q.id);
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("btn-clear-choice").addEventListener("click", () => {
+      const q = state.activeQuestions[state.currentIndex];
+      delete state.answers[q.id];
+      renderQuestion();
+      renderPalette();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderPalette();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderPalette();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    document.getElementById("btn-open-submit").addEventListener("click", openSubmitModal);
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-submit").addEventListener("click", submitQuiz);
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      stopTimer();
+      switchScreen("start");
+    });
+
+    document.getElementById("btn-retry-wrong").addEventListener("click", () => {
+      const missed = state.activeQuestions.filter(q => state.answers[q.id] !== q.answer);
+      if (missed.length > 0) startQuiz(missed);
+    });
+
+    document.getElementById("btn-copy-summary").addEventListener("click", copyResultsSummary);
+
+    document.querySelectorAll(".review-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.reviewFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".review-filter-btn").forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white"
+            : "review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        renderReviewList();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (state.screen !== "quiz" || !submitModal.classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (key === "arrowright" && state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        renderPalette();
+      } else if (key === "arrowleft" && state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestion();
+        renderPalette();
+      } else if (["a", "b", "c", "d"].includes(key)) {
+        selectOption(["a", "b", "c", "d"].indexOf(key));
+      } else if (["1", "2", "3", "4"].includes(key)) {
+        selectOption(Number(key) - 1);
+      }
+    });
+
+    // Init
+    loadBestScore();
+    renderCategoryButtons();
+    setMode("exam");
+  </script>
+</body>
+</html>

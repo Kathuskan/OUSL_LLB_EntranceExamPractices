@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUSL LL.B. Entrance Exam Prep — IQ Paper 15 (2026–2027)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1f33',
+              900: '#071524',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-navy-800 text-white shadow-lg border-b border-navy-700">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-navy-900 font-extrabold flex items-center justify-center shadow-inner shrink-0 text-sm">
+              IQ 15
+            </div>
+            <div>
+              <h1 class="text-sm sm:text-base font-bold tracking-tight leading-snug">
+                OUSL LL.B. Entrance Exam Prep — IQ Paper 15 (2026–2027)
+              </h1>
+              <p class="text-xs text-slate-300 hidden sm:block">
+                Translated Interactive Model Paper • 40 Questions • 1 Hour
+              </p>
+            </div>
+          </div>
+          <!-- Mobile Navigator Toggle -->
+          <button id="mobileNavToggle" class="lg:hidden px-3 py-2 rounded-lg bg-navy-700 hover:bg-navy-600 text-xs font-semibold border border-slate-600 flex items-center gap-1.5">
+            <span>Navigator</span>
+            <span id="mobileProgressBadge" class="bg-amber-500 text-navy-900 px-1.5 py-0.5 rounded-md font-bold">0/40</span>
+          </button>
+        </div>
+
+        <!-- Controls Row: Timer, Mode Toggle, Progress, Submit -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 sm:gap-3">
+          <!-- Countdown Timer -->
+          <div class="flex items-center gap-1.5 bg-navy-900/80 border border-slate-700 rounded-xl px-2.5 py-1.5">
+            <span class="text-amber-400 text-xs font-semibold uppercase tracking-wider hidden sm:inline">Time</span>
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-bold text-white w-14 text-center">60:00</span>
+            <button id="timerStartPause" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">Start</button>
+            <button id="timerReset" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition" title="Reset Timer">Reset</button>
+          </div>
+
+          <!-- Mode Toggle -->
+          <div class="flex items-center bg-navy-900/80 border border-slate-700 rounded-xl p-1 text-xs font-semibold">
+            <button id="modeExamBtn" class="px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition">Exam Mode</button>
+            <button id="modePracticeBtn" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">Practice Mode</button>
+          </div>
+
+          <!-- Progress & Submit -->
+          <div class="flex items-center gap-2">
+            <span id="headerProgress" class="hidden sm:inline-block text-xs font-semibold text-slate-200 bg-navy-700 px-3 py-2 rounded-xl border border-slate-600">
+              0 / 40 Answered
+            </span>
+            <button id="submitPaperBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-xs sm:text-sm shadow transition">
+              Submit Paper
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Section Jump Bar -->
+      <div class="mt-2.5 pt-2 border-t border-navy-700/80 flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
+        <span class="text-slate-400 font-medium shrink-0 mr-1">Sections:</span>
+        <a href="#sec-1" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">1. Couples (1–4)</a>
+        <a href="#sec-2" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">2. Series (5–11)</a>
+        <a href="#sec-3" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">3. Seminar (12–14)</a>
+        <a href="#sec-4" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">4. Math (15–20)</a>
+        <a href="#sec-5" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">5. Odd Out (21–25)</a>
+        <a href="#sec-6" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">6. Fruits (26–28)</a>
+        <a href="#sec-7" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">7. Word Grid (29–33)</a>
+        <a href="#sec-8" class="px-2.5 py-1 rounded-lg bg-navy-700/70 hover:bg-navy-600 text-slate-200 whitespace-nowrap transition">8. Visual/Patterns (34–40)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT LAYOUT -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- LEFT / COLLAPSIBLE QUESTION NAVIGATOR -->
+    <aside id="navigatorPanel" class="hidden lg:block lg:w-72 shrink-0">
+      <div class="sticky top-32 bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-navy-800">Question Navigator</h2>
+          <span id="navFlagCount" class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">0 Flagged</span>
+        </div>
+
+        <!-- 40 Question Grid -->
+        <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 mb-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy-700"></span> Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Flagged</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Incorrect</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500"></span> Self-Check</div>
+        </div>
+
+        <!-- View Results Button (visible after submission) -->
+        <button id="openResultsFromNav" class="hidden mt-4 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition">
+          View Results Dashboard
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: EXAM PAPER CONTENT -->
+    <main id="examContainer" class="flex-1 space-y-8 min-w-0">
+      <!-- Mode Banner -->
+      <div id="modeBanner" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="text-xs sm:text-sm text-slate-600">
+          <span class="font-bold text-navy-800">Exam Mode Active:</span> Answers are saved as you go. Click <span class="font-semibold text-amber-600">Submit Paper</span> when finished to see your score and full explanations.
+        </div>
+        <button id="resetAllBtn" class="text-xs font-semibold text-rose-600 hover:text-rose-700 self-start sm:self-center shrink-0 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition">
+          Reset Paper
+        </button>
+      </div>
+
+      <!-- Sections Rendered Dynamically by JS -->
+      <div id="sectionsRoot" class="space-y-8"></div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-navy-800">Ready to finish IQ Paper 15?</h3>
+          <p class="text-xs text-slate-500">35 questions are auto-graded; 5 PDF visual questions are marked for self-check.</p>
+        </div>
+        <button id="bottomSubmitBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-sm shadow transition">
+          Submit &amp; Grade Paper
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- CONFIRMATION MODAL (No alert/confirm!) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="confirmTitle" class="text-lg font-bold text-navy-800 mb-2">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirmCancelBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Cancel</button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 text-sm font-bold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS DASHBOARD MODAL -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full my-auto shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-navy-800 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold">Results Dashboard — IQ Paper 15</h2>
+          <p class="text-xs text-slate-300 mt-0.5">OUSL LL.B. Entrance Exam Preparation (2026–2027)</p>
+        </div>
+        <button id="closeResultsBtn" class="p-2 rounded-xl bg-navy-700 hover:bg-navy-600 text-slate-200 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- Top KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Auto-Graded Score</div>
+            <div id="resScoreText" class="text-3xl font-extrabold text-navy-800 mt-1">0 / 35</div>
+            <div class="text-[11px] text-slate-500 mt-1">+ 5 PDF Visual Self-Check</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Percentage</div>
+            <div id="resPercentText" class="text-3xl font-extrabold text-navy-800 mt-1">0%</div>
+            <div id="resTargetBadge" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold"></div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Time Taken</div>
+            <div id="resTimeText" class="text-3xl font-extrabold text-navy-800 mt-1">00:00</div>
+            <div class="text-[11px] text-slate-500 mt-1">Target: ≤ 60:00</div>
+          </div>
+        </div>
+
+        <!-- Topic Breakdown -->
+        <div>
+          <h3 class="text-sm font-bold text-navy-800 mb-3">Topic Performance Breakdown</h3>
+          <div id="topicBreakdownList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Note on 5 Visual PDF Questions -->
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-900">
+          <span class="font-bold">Note on Visual PDF Questions (Q34, Q35, Q37, Q38, Q39):</span> These 5 questions rely on diagrams printed on Pages 5–7 of the original PDF paper. They are recorded for your self-check and do not penalize your auto-graded score out of 35.
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-end gap-3">
+        <button id="reviewAnswersBtn" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold transition">
+          Review All Answers &amp; Explanations
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. EXAM DATA (ALL 40 QUESTIONS, OPTIONS, ANSWERS, EXPLANATIONS)
+    // =========================================================================
+    const SECTIONS = [
+      {
+        id: 'sec-1',
+        title: 'Section 1: Analytical Logic — Married Couples & Cities',
+        range: 'Questions 1 – 4',
+        topic: 'Analytical Logic',
+        passage: `
+          <p class="mb-2 font-medium text-slate-700">Carefully read the following details about four married couples and the cities they visited, and answer Questions 1–4:</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+            <li>Lalith did not go to Paris.</li>
+            <li>Kamal is neither Sunethra's nor Himali's husband, and none of these three went to Paris.</li>
+            <li>Nilu is neither Lalith's nor Ananda's wife, and none of these three went to Tokyo.</li>
+            <li>Tissa is neither Nalani's nor Sunethra's husband, and none of these three went to Vienna.</li>
+            <li>Nalani is not Kamal's wife, and neither of them went to Tokyo.</li>
+            <li>Nilu and Nalani did not go to New York.</li>
+          </ul>
+        `,
+        hasLogicGrid: true
+      },
+      {
+        id: 'sec-2',
+        title: 'Section 2: Number & Letter Series',
+        range: 'Questions 5 – 11',
+        topic: 'Series & Coding',
+        passage: `<p class="text-sm text-slate-600">Identify the pattern in each number or letter sequence to find the missing term or odd number.</p>`
+      },
+      {
+        id: 'sec-3',
+        title: 'Section 3: Analytical Logic — Seminar Selection',
+        range: 'Questions 12 – 14',
+        topic: 'Analytical Logic',
+        passage: `
+          <p class="mb-2 font-medium text-slate-700">A professor is selecting students for a seminar from a group consisting of <strong>Sarath, Ranjan, Sheldon, Vimal, Tilak, Aruna, and Tissa</strong>. Any combination satisfying the following conditions is acceptable:</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm text-slate-700">
+            <li>If Sarath is invited, Ranjan must be invited.</li>
+            <li>If both Ranjan and Vimal are invited, Tilak cannot be invited.</li>
+            <li>If both Vimal and Sheldon are invited, Tilak cannot be invited.</li>
+            <li>If Sheldon is invited, either Aruna or Tissa must be invited.</li>
+            <li>Either Tilak or Aruna must be invited, but not both.</li>
+            <li>Aruna and Tissa cannot both be invited.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'sec-4',
+        title: 'Section 4: Quantitative Aptitude',
+        range: 'Questions 15 – 20',
+        topic: 'Quantitative Math',
+        passage: `<p class="text-sm text-slate-600">Solve each mathematical word problem without a calculator.</p>`
+      },
+      {
+        id: 'sec-5',
+        title: 'Section 5: Odd One Out',
+        range: 'Questions 21 – 25',
+        topic: 'Odd One Out',
+        passage: `<p class="text-sm text-slate-600">Identify the item that does not belong to the group in each question.</p>`
+      },
+      {
+        id: 'sec-6',
+        title: 'Section 6: Truth & Liar Puzzle — Mangoes & Oranges',
+        range: 'Questions 26 – 28',
+        topic: 'Analytical Logic',
+        passage: `
+          <p class="mb-2 font-medium text-slate-700">Five students were questioned for knocking down a total of <strong>7 mangoes</strong> and <strong>5 oranges</strong> from the school garden. Below are the answers each student gave about the fruits they picked:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-sm">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Amal:</strong> 1 mango and 1 orange only</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Pavan:</strong> 2 mangoes and 1 orange only</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Kasim:</strong> 2 mangoes only</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>David:</strong> 1 mango and 2 oranges only</div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:col-span-2"><strong>Ezhil (Emil):</strong> 1 orange only</div>
+          </div>
+        `
+      },
+      {
+        id: 'sec-7',
+        title: 'Section 7: Word-Number Grid Puzzle',
+        range: 'Questions 29 – 33',
+        topic: 'Word-Number Grid',
+        passage: `
+          <p class="text-sm text-slate-700">Each English letter represents a <strong>unique digit from 1 to 9</strong> (each digit used only once). The sum of each row (left to right) and each column (top to bottom) is given below. You are given: <span class="font-bold text-navy-800">R = 7, O = 5, E = 1</span>.</p>
+        `,
+        hasWordGrid: true
+      },
+      {
+        id: 'sec-8',
+        title: 'Section 8: Visual & Number Pattern Puzzles',
+        range: 'Questions 34 – 40',
+        topic: 'Visual & Pattern Puzzles',
+        passage: `<p class="text-sm text-slate-600">Note: Questions 34, 35, 37, 38, and 39 reference visual diagrams on Pages 5–7 of the printed PDF and are set to <strong>Self-Check</strong> mode so they do not penalize your auto-graded score. Questions 36 and 40 are auto-graded.</p>`
+      }
+    ];
+
+    const QUESTIONS = [
+      // Section 1
+      { id: 1, sec: 'sec-1', topic: 'Analytical Logic', type: 'mcq', text: "Who is Kamal's wife? Where did they go?", options: ['(1) Nalani : Tokyo', '(2) Nilu : Vienna', '(3) Sunethra : Vienna', '(4) Himali : Paris'], answer: 1, explanation: "Kamal is not married to Sunethra, Himali, or Nalani, so Kamal's wife must be Nilu. Neither Kamal nor Nilu went to Paris, Tokyo, or New York, so they must have visited Vienna." },
+      { id: 2, sec: 'sec-1', topic: 'Analytical Logic', type: 'mcq', text: "Who is Tissa's wife? Where did they go?", options: ['(1) Himali : Tokyo', '(2) Sunethra : Paris', '(3) Nilu : Tokyo', '(4) Himali : Vienna'], answer: 0, explanation: "Tissa is not married to Nalani or Sunethra, and Nilu is married to Kamal. Therefore, Tissa's wife is Himali. Since Kamal/Nilu went to Vienna, Ananda/Nalani went to Paris, and Lalith did not go to Tokyo, Tissa & Himali must have visited Tokyo." },
+      { id: 3, sec: 'sec-1', topic: 'Analytical Logic', type: 'mcq', text: "Who is Nalani's husband? Where did they go?", options: ['(1) Lalith : Tokyo', '(2) Ananda : Vienna', '(3) Tissa : New York', '(4) Ananda : Paris'], answer: 3, explanation: "Kamal, Sunethra, Himali, and Lalith did not go to Paris, and Nilu went to Vienna. Thus Nalani must have gone to Paris. Since her husband cannot be Kamal, Tissa, or Lalith (who didn't go to Paris), her husband is Ananda." },
+      { id: 4, sec: 'sec-1', topic: 'Analytical Logic', type: 'mcq', text: "Which couple went to New York?", options: ['(1) Lalith : Sunethra', '(2) Ananda : Nalani', '(3) Ananda : Sunethra', '(4) Lalith : Himali'], answer: 0, explanation: "After pairing Kamal–Nilu (Vienna), Ananda–Nalani (Paris), and Tissa–Himali (Tokyo), the remaining couple is Lalith & Sunethra, who visited New York." },
+
+      // Section 2
+      { id: 5, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the missing number: 41, 37, 46, 30, 55, 19, ?", options: ['(1) 68', '(2) 47', '(3) 5', '(4) 82'], answer: 0, explanation: "Alternating subtraction and addition of consecutive squares: -2² (-4), +3² (+9), -4² (-16), +5² (+25), -6² (-36). Next is +7² (+49): 19 + 49 = 68." },
+      { id: 6, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the missing number: 720, 360, ?, 30, 6, 1", options: ['(1) 40', '(2) 120', '(3) 180', '(4) 240'], answer: 1, explanation: "Divide sequentially by 2, 3, 4, 5, 6: 720 ÷ 2 = 360; 360 ÷ 3 = 120; 120 ÷ 4 = 30; 30 ÷ 5 = 6; 6 ÷ 6 = 1." },
+      { id: 7, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the missing number: 81, 72, 63, 54, 45, ?", options: ['(1) 22', '(2) 42', '(3) 36', '(4) 21'], answer: 2, explanation: "Subtract 9 each step (descending multiples of 9): 45 - 9 = 36." },
+      { id: 8, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Which of the following is an odd number (odd one out): 9678, 4572, 3572, or 5261?", options: ['(1) 9678', '(2) 3572', '(3) 4572', '(4) 5261'], answer: 3, explanation: "9678, 3572, and 4572 are all even numbers; 5261 is the only odd number." },
+      { id: 9, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the next letter: A, I, P, V, A, E, ?", options: ['(1) F', '(2) G', '(3) H', '(4) J'], answer: 2, explanation: "Alphabetical positions increase by +8, +7, +6, +5, +4, +3 (wrapping after Z): A(1)+8=I(9), +7=P(16), +6=V(22), +5=A(1), +4=E(5), +3=H(8)." },
+      { id: 10, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the next group: ACE, FHJ, KMO, PRT, ?", options: ['(1) UXZ', '(2) RTU', '(3) UWY', '(4) ZBG'], answer: 2, explanation: "Each triplet skips one letter (+2, +2), and each new triplet begins with the very next letter after the previous one ends. After T comes U, so U–W–Y." },
+      { id: 11, sec: 'sec-2', topic: 'Series & Coding', type: 'mcq', text: "Find the next group: ADH, MPT, YBF, ?", options: ['(1) DHK', '(2) KNR', '(3) YAF', '(4) ZAD'], answer: 1, explanation: "Within each triplet, letters jump +3 then +4 (A→D→H, M→P→T, Y→B→F). Starting letters advance by +12 each time: A(1)→M(13)→Y(25)→K(11). From K: +3=N, +4=R → KNR." },
+
+      // Section 3
+      { id: 12, sec: 'sec-3', topic: 'Analytical Logic', type: 'mcq', text: "Which of the following is an acceptable group that can be invited?", options: ['(1) Sarath, Ranjan, and Sheldon', '(2) Vimal, Aruna, and Tissa', '(3) Ranjan, Tilak, and Aruna', '(4) Vimal, Sheldon, and Aruna'], answer: 3, explanation: "(1) fails because neither Tilak nor Aruna is invited and Sheldon lacks Aruna/Tissa. (2) fails because Aruna & Tissa cannot both be invited. (3) fails because Tilak & Aruna cannot both be invited. (4) satisfies all six rules." },
+      { id: 13, sec: 'sec-3', topic: 'Analytical Logic', type: 'mcq', text: "If both Sheldon and Tissa are invited, which of the following MUST be true?", options: ['(1) Vimal must be invited.', '(2) Aruna must be invited.', '(3) Tilak must be invited.', '(4) Sarath cannot be invited.'], answer: 2, explanation: "Since Tissa is invited, Aruna cannot be invited (Rule 6). Since either Tilak or Aruna must be invited (Rule 5), Tilak must be invited." },
+      { id: 14, sec: 'sec-3', topic: 'Analytical Logic', type: 'mcq', text: "If both Sheldon and Tilak are invited, which of the following MUST be FALSE?", options: ['(1) Tissa is invited.', '(2) Vimal is invited.', '(3) Sarath is invited.', '(4) Aruna is not invited.'], answer: 1, explanation: "By Rule 3, if both Vimal and Sheldon are invited, Tilak cannot be invited. Since both Sheldon and Tilak ARE invited, Vimal cannot be invited—making 'Vimal is invited' definitely false." },
+
+      // Section 4
+      { id: 15, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "A fruit juice manufacturing company produces 250 ml of pure pineapple juice from 750 g of pineapple. To prepare 1 litre of pineapple drink, 200 ml of pure pineapple juice is diluted with water. From 1 litre of diluted pineapple drink, 5 equal-sized packets are produced. What is the mass of pineapple (in grams) used to make one packet of pineapple drink?", options: ['(1) 110', '(2) 120', '(3) 130', '(4) 150'], answer: 1, explanation: "750 g ÷ 250 ml = 3 g of pineapple per ml of pure juice. 1 litre (5 packets) uses 200 ml × 3 g = 600 g of pineapple. One packet uses 600 g ÷ 5 = 120 g." },
+      { id: 16, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "In the year 2000, Akram's father's age was four times Akram's age. If Akram was born in 1990, in which year was Akram's father's age twice Akram's age?", options: ['(1) 2010', '(2) 2013', '(3) 2018', '(4) 2020'], answer: 3, explanation: "In 2000, Akram was 10 and his father was 40 (30-year difference). Father is twice Akram's age when Akram turns 30 (and father is 60), which is 1990 + 30 = 2020." },
+      { id: 17, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "Five students sat for an exam with a pass mark of 40. All of them passed, and the sum of their marks was 205. If two students obtained the highest (equal) marks and two students obtained the lowest (equal) marks, what mark did the remaining student obtain?", options: ['(1) 40', '(2) 41', '(3) 42', '(4) 43'], answer: 1, explanation: "Every student scored at least 40, leaving only 205 - (5 × 40) = 5 excess marks. With two equal lowest (40 + x), one middle (40 + y), and two equal highest (40 + z) where 0 ≤ x < y < z and 2x + y + 2z = 5, the only integer solution is x = 0, y = 1, z = 2 → marks are 40, 40, 41, 42, 42. The middle student scored 41." },
+      { id: 18, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "In a 50-over cricket match, the target to win is 309 runs. At the end of the 10th over, the run rate was 4.5. What is the minimum run rate required in the remaining 40 overs to reach the target?", options: ['(1) 6.4', '(2) 6.5', '(3) 6.6', '(4) 7.5'], answer: 2, explanation: "Runs scored in 10 overs = 10 × 4.5 = 45. Remaining runs = 309 - 45 = 264. Required run rate = 264 ÷ 40 = 6.6 runs per over." },
+      { id: 19, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "A 200-metre-long train travelling at 60 km/h took 30 seconds to pass completely through a tunnel. What is the length of the tunnel in metres?", options: ['(1) 270', '(2) 290', '(3) 300', '(4) 310'], answer: 2, explanation: "Speed = 60 km/h = 60 × (1000/3600) = 50/3 m/s. Total distance covered in 30 s = (50/3) × 30 = 500 m. Tunnel length = 500 m - 200 m (train length) = 300 m." },
+      { id: 20, sec: 'sec-4', topic: 'Quantitative Math', type: 'mcq', text: "Mr. Perera borrowed Rs. 50,000 from Bank A at an annual simple interest rate of 18%. At the same time, he borrowed Rs. 75,000 from Bank B. After one year, he paid the exact same amount of interest on both loans. What is Bank B's annual simple interest rate?", options: ['(1) 10%', '(2) 12%', '(3) 15%', '(4) 17%'], answer: 1, explanation: "Interest on Bank A = 50,000 × 18% = Rs. 9,000. For Bank B: Rate = (9,000 / 75,000) × 100% = 12%." },
+
+      // Section 5
+      { id: 21, sec: 'sec-5', topic: 'Odd One Out', type: 'mcq', text: "Identify the odd one out:", options: ['(1) [Check original PDF — Option 1 missing in text scan]', '(2) Colombo', '(3) Hambantota', '(4) Trincomalee', '(5) Mannar'], answer: 0, explanation: "Colombo, Hambantota, Trincomalee, and Mannar are all coastal port cities in Sri Lanka; Option (1) in the printed paper is the non-coastal/inland city." },
+      { id: 22, sec: 'sec-5', topic: 'Odd One Out', type: 'mcq', text: "Identify the odd one out:", options: ['(1) Father', '(2) Mother', '(3) Sister', '(4) Son', '(5) Daughter'], answer: 2, explanation: "Father, Mother, Son, and Daughter represent direct vertical parent–child relationships, whereas Sister is a horizontal sibling relationship." },
+      { id: 23, sec: 'sec-5', topic: 'Odd One Out', type: 'mcq', text: "Identify the odd one out:", options: ['(1) Lion', '(2) Tiger', '(3) Eagle', '(4) Buffalo', '(5) Crow'], answer: 3, explanation: "Lion, Tiger, Eagle, and Crow eat meat/prey (carnivores/omnivores), whereas the Buffalo is the only herbivore." },
+      { id: 24, sec: 'sec-5', topic: 'Odd One Out', type: 'mcq', text: "Identify the odd one out:", options: ['(1) USA', '(2) Canada', '(3) India', '(4) Brazil', '(5) Sri Lanka'], answer: 4, explanation: "USA, Canada, India, and Brazil are large continental nations, whereas Sri Lanka is an island nation." },
+      { id: 25, sec: 'sec-5', topic: 'Odd One Out', type: 'mcq', text: "Identify the odd one out:", options: ['(1) Three', '(2) Seven', '(3) Eleven', '(4) Nineteen', '(5) Fifteen'], answer: 4, explanation: "3, 7, 11, and 19 are prime numbers; 15 (= 3 × 5) is the only composite number." },
+
+      // Section 6
+      { id: 26, sec: 'sec-6', topic: 'Analytical Logic', type: 'mcq', text: "If only ONE student is lying, and that student actually picked 1 mango and 1 orange only, who could it be?", options: ['(1) Amal', '(2) Pavan', '(3) Kasim', '(4) David', '(5) Emil (Ezhil)'], answer: 4, explanation: "Total claimed = 6 mangoes, 5 oranges; actual = 7 mangoes, 5 oranges. So the single liar's actual pick has +1 mango and +0 oranges compared to their claim. If they actually picked (1M, 1O), they must have claimed (0M, 1O), which is Emil (Ezhil)." },
+      { id: 27, sec: 'sec-6', topic: 'Analytical Logic', type: 'mcq', text: "If only ONE student is lying, and that student actually picked 3 mangoes and 1 orange only, who could it be?", options: ['(1) Amal', '(2) Pavan', '(3) Kasim', '(4) David', '(5) Emil (Ezhil)'], answer: 1, explanation: "The single liar's claim must be 1 mango fewer and the same number of oranges as their actual pick: (3M - 1M, 1O) = (2M, 1O), which is Pavan." },
+      { id: 28, sec: 'sec-6', topic: 'Analytical Logic', type: 'mcq', text: "If the total number of mangoes picked by the truth-tellers is 4, and the total number of oranges picked by the liars is 2, what did Amal actually pick?", options: ['(1) Two mangoes only', '(2) One orange only', '(3) One mango and one orange only', '(4) One mango and two oranges only', '(5) Three mangoes and one orange only'], answer: 2, explanation: "Since total oranges = 5 and liars picked 2, truth-tellers picked 3 oranges (and 4 mangoes). The ONLY subset of students whose claims sum to (4M, 3O) is {Amal (1,1), Kasim (2,0), David (1,2)}. Therefore Amal is a truth-teller and actually picked 1 mango and 1 orange only." },
+
+      // Section 7
+      { id: 29, sec: 'sec-7', topic: 'Word-Number Grid', type: 'number', text: "What is the value of T?", answer: '6', explanation: "From Col 5 (R+S+O+E+E+O = 27): 7+S+5+1+1+5 = 27 → S = 8. From Row 5 (R+O+S+T+E+R = 34): 7+5+8+T+1+7 = 34 → T = 6." },
+      { id: 30, sec: 'sec-7', topic: 'Word-Number Grid', type: 'number', text: "What is the value of N?", answer: '3', explanation: "From Col 6 (S+T+N+R+R+N = 34): 8+6+2N+7+7 = 34 → 2N = 6 → N = 3." },
+      { id: 31, sec: 'sec-7', topic: 'Word-Number Grid', type: 'number', text: "What is the value of C?", answer: '2', explanation: "From Row 4 (C+E+N+T+E+R = 20): C+1+3+6+1+7 = 20 → C = 2." },
+      { id: 32, sec: 'sec-7', topic: 'Word-Number Grid', type: 'number', text: "What is the value of L?", answer: '9', explanation: "From Row 2 (A+T+T+E+S+T = 31) we get A = 4. The assigned digits are E=1, C=2, N=3, A=4, O=5, T=6, R=7, S=8, leaving L = 9 (verified by Row 6: 8+4+9+5+5+3 = 34)." },
+      { id: 33, sec: 'sec-7', topic: 'Word-Number Grid', type: 'number', text: "What is the sum of the 6 English letters along the diagonal from the Northwest (top-left) corner to the Southeast (bottom-right) corner?", answer: '24', explanation: "The NW-to-SE diagonal letters are A, T, A, T, E, N → 4 + 6 + 4 + 6 + 1 + 3 = 24." },
+
+      // Section 8
+      { id: 34, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'mcq', selfCheck: true, pdfPage: 5, text: "Which of the following figures is different? (Refer to Page 5 of the original PDF)", options: ['A', 'B', 'C', 'D', 'E'], answer: null, explanation: "PDF Visual Reference — Self-Check: Compare the figures on Page 5 of your original PDF paper and verify with your TLC class answer key." },
+      { id: 35, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'number', selfCheck: true, pdfPage: 6, text: "What is the most suitable number to replace the question mark (?) in the diagram? (Refer to Page 6 of the original PDF)", answer: null, explanation: "PDF Visual Reference — Self-Check: Check the cross-number diagram on Page 6 of your original PDF paper (note: top + center = right, and left + top + center? Verify with your TLC key)." },
+      { id: 36, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'number', text: "What is the most suitable number to replace the question mark (?) in the 4×4 grid below?", hasGrid36: true, answer: '52', explanation: "Each row alternates direction with the pattern +9, -3, +9: Row 1 (L→R): 1+9=10, 10-3=7, 7+9=16; Row 2 (R→L): 13+9=22, 22-3=19, 19+9=28; Row 3 (L→R): 25+9=34, 34-3=31, 31+9=40; Row 4 (R→L): 37+9=46, 46-3=43, 43+9=52." },
+      { id: 37, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'mcq', selfCheck: true, pdfPage: 6, text: "Which of the following figures is different? (Refer to Page 6 of the original PDF)", options: ['A', 'B', 'C', 'D', 'E'], answer: null, explanation: "PDF Visual Reference — Self-Check: Compare the branching tree figures on Page 6 of your original PDF paper." },
+      { id: 38, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'number', selfCheck: true, pdfPage: 7, text: "What is the most suitable number to replace the question mark (?) in the diagram? (Refer to Page 7 of the original PDF)", answer: null, explanation: "PDF Visual Reference — Self-Check: Refer to the number diagram on Page 7 of your original PDF paper." },
+      { id: 39, sec: 'sec-8', topic: 'Visual & Pattern Puzzles', type: 'mcq', selfCheck: true, pdfPage: 7, text: "Which figure should come next in the sequence? (Refer to Page 7 of the original PDF)", options: ['A', 'B', 'C', 'D', 'E'], answer: null, explanation: "PDF Visual Reference — Self-Check: Refer to the geometric line sequence on Page 7 of your original PDF paper." },
+      { id: 40, sec: 'sec-8', topic: 'Quantitative Math', type: 'mcq', text: "Three teams from England, Scotland, and Wales compete in two tournaments: Golf and Tennis. How many different possible outcomes can result from the two tournaments?", options: ['(1) 6', '(2) 8', '(3) 9', '(4) 12'], answer: 2, explanation: "There are 3 possible winners for Golf and 3 possible winners for Tennis. By the fundamental counting principle, total possible outcomes = 3 × 3 = 9." }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      mode: 'exam', // 'exam' | 'practice'
+      submitted: false,
+      answers: {}, // { qId: value }
+      checkedInPractice: {}, // { qId: true }
+      flagged: {}, // { qId: true }
+      timerSeconds: 3600, // 60 minutes
+      timerRunning: false,
+      timerInterval: null,
+      logicGrid: {}, // { 'row-col': 0 | 1 (X) | 2 (Check) }
+      wordGridLetters: { R: '7', O: '5', E: '1', A: '', C: '', L: '', N: '', S: '', T: '' },
+      highlightDiagonal: false
+    };
+
+    // =========================================================================
+    // 3. DOM HELPERS & MODAL CONFIRMATION
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+
+    function showConfirm(title, message, onConfirm) {
+      $('confirmTitle').textContent = title;
+      $('confirmMessage').textContent = message;
+      $('confirmModal').classList.remove('hidden');
+
+      const cleanup = () => {
+        $('confirmModal').classList.add('hidden');
+        $('confirmOkBtn').onclick = null;
+        $('confirmCancelBtn').onclick = null;
+      };
+
+      $('confirmCancelBtn').onclick = cleanup;
+      $('confirmOkBtn').onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      $('timerDisplay').textContent = formatTime(state.timerSeconds);
+      if (state.timerSeconds <= 300) {
+        $('timerDisplay').classList.add('text-rose-400');
+      } else {
+        $('timerDisplay').classList.remove('text-rose-400');
+      }
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        $('timerStartPause').textContent = 'Start';
+        $('timerStartPause').className = 'px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition';
+      } else {
+        state.timerRunning = true;
+        $('timerStartPause').textContent = 'Pause';
+        $('timerStartPause').className = 'px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-900 text-xs font-semibold transition';
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            $('timerStartPause').textContent = 'Start';
+            if (!state.submitted) gradePaper();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 3600;
+      $('timerStartPause').textContent = 'Start';
+      $('timerStartPause').className = 'px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition';
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 5. RENDERING INTERACTIVE SCRATCHPADS
+    // =========================================================================
+    function buildLogicGridHTML() {
+      const husbands = ['Lalith', 'Kamal', 'Tissa', 'Ananda'];
+      const cols = ['Sunethra', 'Himali', 'Nilu', 'Nalani', 'Paris', 'Tokyo', 'Vienna', 'New York'];
+      return `
+        <div class="mt-4 border-t border-slate-200 pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" id="toggleLogicGridBtn" class="text-xs font-bold text-navy-700 bg-navy-50 hover:bg-navy-100 px-3 py-2 rounded-xl border border-navy-100 transition flex items-center gap-2">
+              <span>🧩 Open Interactive Logic Grid Scratchpad</span>
+            </button>
+            <button type="button" id="clearLogicGridBtn" class="hidden text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">
+              Clear Grid
+            </button>
+          </div>
+          <div id="logicGridContainer" class="hidden mt-3 overflow-x-auto">
+            <p class="text-[11px] text-slate-500 mb-2">Click any cell to cycle: <strong>Blank → ✗ (No) → ✓ (Yes)</strong></p>
+            <table class="w-full text-xs border-collapse text-center min-w-[540px]">
+              <thead>
+                <tr class="bg-navy-800 text-white">
+                  <th class="p-2 border border-navy-700 text-left">Husband</th>
+                  <th colspan="4" class="p-1.5 border border-navy-700 bg-navy-700">Wives</th>
+                  <th colspan="4" class="p-1.5 border border-navy-700 bg-slate-700">Cities</th>
+                </tr>
+                <tr class="bg-slate-100 text-slate-700 font-semibold">
+                  <th class="p-2 border border-slate-300"></th>
+                  ${cols.map(c => `<th class="p-2 border border-slate-300">${c}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${husbands.map((h, rIdx) => `
+                  <tr class="bg-white">
+                    <td class="p-2 border border-slate-300 font-bold text-left text-navy-800 bg-slate-50">${h}</td>
+                    ${cols.map((c, cIdx) => `
+                      <td class="border border-slate-300 p-0">
+                        <button type="button" data-lg="${rIdx}-${cIdx}" class="logic-cell w-full h-9 flex items-center justify-center font-bold text-sm hover:bg-slate-50 transition"></button>
+                      </td>
+                    `).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildWordGridHTML() {
+      const rows = [
+        { letters: ['A', 'C', 'T', 'O', 'R', 'S'], sum: 32 },
+        { letters: ['A', 'T', 'T', 'E', 'S', 'T'], sum: 31 },
+        { letters: ['S', 'E', 'A', 'S', 'O', 'N'], sum: 29 },
+        { letters: ['C', 'E', 'N', 'T', 'E', 'R'], sum: 20 },
+        { letters: ['R', 'O', 'S', 'T', 'E', 'R'], sum: 34 },
+        { letters: ['S', 'A', 'L', 'O', 'O', 'N'], sum: 34 }
+      ];
+      const colSums = [33, 19, 36, 31, 27, 34];
+      const allLetters = ['A', 'C', 'E', 'L', 'N', 'O', 'R', 'S', 'T'];
+
+      return `
+        <div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- 6x6 Visual Grid -->
+          <div class="lg:col-span-7 overflow-x-auto">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-navy-800 uppercase tracking-wider">6 × 6 Word-Number Grid</span>
+              <button type="button" id="toggleDiagBtn" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 border border-amber-300 transition">
+                Highlight NW→SE Diagonal (Q33)
+              </button>
+            </div>
+            <table class="w-full max-w-md border-collapse text-center font-mono">
+              <tbody>
+                ${rows.map((row, r) => `
+                  <tr>
+                    ${row.letters.map((ch, c) => `
+                      <td data-wg-r="${r}" data-wg-c="${c}" data-wg-char="${ch}" class="wg-cell border border-slate-300 bg-white w-12 h-12 relative transition">
+                        <div class="text-base font-extrabold text-navy-800 leading-none">${ch}</div>
+                        <div class="wg-val text-[11px] font-bold text-emerald-600 mt-0.5">${state.wordGridLetters[ch] || '·'}</div>
+                      </td>
+                    `).join('')}
+                    <td class="border border-navy-200 bg-navy-800 text-amber-400 font-bold text-sm w-12 h-12">${row.sum}</td>
+                  </tr>
+                `).join('')}
+                <tr>
+                  ${colSums.map(s => `<td class="border border-navy-200 bg-navy-800 text-amber-400 font-bold text-sm h-10">${s}</td>`).join('')}
+                  <td class="bg-slate-100 border border-slate-300 text-[10px] font-bold text-slate-500">SUM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Letter-Value Scratchpad -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-bold text-navy-800 uppercase tracking-wider">Letter Scratchpad (1–9)</h4>
+              <button type="button" id="resetWordScratchpad" class="text-[11px] font-semibold text-rose-600 hover:underline">Reset</button>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-3">Type digits (1–9) to test values live on the grid. R, O, and E are pre-filled.</p>
+            <div class="grid grid-cols-3 gap-2">
+              ${allLetters.map(ch => {
+                const locked = ['R', 'O', 'E'].includes(ch);
+                return `
+                  <div class="flex items-center justify-between bg-white border ${locked ? 'border-amber-300 bg-amber-50/50' : 'border-slate-300'} rounded-xl px-2.5 py-1.5">
+                    <span class="font-bold text-sm text-navy-800">${ch} =</span>
+                    <input type="text" maxlength="1" data-wg-input="${ch}" value="${state.wordGridLetters[ch]}" ${locked ? 'readonly' : ''}
+                      class="w-8 text-center font-mono font-bold text-sm rounded-lg ${locked ? 'bg-transparent text-amber-800' : 'bg-slate-100 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-navy-900'}" />
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildGrid36HTML() {
+      const rows = [
+        ['1', '10', '7', '16'],
+        ['28', '19', '22', '13'],
+        ['25', '34', '31', '40'],
+        ['?', '43', '46', '37']
+      ];
+      return `
+        <div class="my-3 overflow-x-auto">
+          <table class="border-collapse text-center font-mono text-sm sm:text-base">
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  ${r.map(cell => `
+                    <td class="w-12 h-11 sm:w-14 sm:h-12 border border-slate-300 font-bold ${cell === '?' ? 'bg-amber-100 text-amber-800 text-lg' : 'bg-slate-50 text-navy-800'}">${cell}</td>
+                  `).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. RENDER EXAM SECTIONS & QUESTIONS
+    // =========================================================================
+    function renderExam() {
+      const root = $('sectionsRoot');
+      root.innerHTML = '';
+
+      SECTIONS.forEach(sec => {
+        const secQuestions = QUESTIONS.filter(q => q.sec === sec.id);
+        const secEl = document.createElement('section');
+        secEl.id = sec.id;
+        secEl.className = 'scroll-mt-36 space-y-4';
+
+        secEl.innerHTML = `
+          <!-- Section Context Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-navy-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-bold">${sec.title}</h2>
+              <span class="text-xs font-semibold bg-amber-500 text-navy-900 px-2.5 py-0.5 rounded-full">${sec.range}</span>
+            </div>
+            <div class="p-4 sm:p-5">
+              ${sec.passage}
+              ${sec.hasLogicGrid ? buildLogicGridHTML() : ''}
+              ${sec.hasWordGrid ? buildWordGridHTML() : ''}
+            </div>
+          </div>
+
+          <!-- Questions in this Section -->
+          <div class="space-y-4" id="qlist-${sec.id}"></div>
+        `;
+
+        root.appendChild(secEl);
+
+        const qList = secEl.querySelector(`#qlist-${sec.id}`);
+        secQuestions.forEach(q => {
+          const card = document.createElement('div');
+          card.id = `q-card-${q.id}`;
+          card.className = 'scroll-mt-36 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 transition';
+
+          const badgeHTML = q.selfCheck
+            ? `<span class="text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200 px-2.5 py-0.5 rounded-full">PDF Visual Reference — Self-Check (Page ${q.pdfPage})</span>`
+            : `<span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">${q.topic}</span>`;
+
+          let inputHTML = '';
+          if (q.type === 'mcq') {
+            inputHTML = `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3" data-q-options="${q.id}">
+                ${q.options.map((opt, idx) => `
+                  <button type="button" data-qid="${q.id}" data-opt="${idx}"
+                    class="opt-btn text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-navy-50 hover:border-navy-300 text-sm font-medium text-slate-800 transition flex items-center justify-between gap-2">
+                    <span>${opt}</span>
+                    <span class="opt-icon text-xs font-bold"></span>
+                  </button>
+                `).join('')}
+              </div>
+            `;
+          } else {
+            inputHTML = `
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <input type="text" inputmode="numeric" data-num-qid="${q.id}" placeholder="Enter number..."
+                  class="num-input w-44 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none font-mono font-bold text-base text-navy-900 transition" />
+                <span class="text-xs text-slate-500">Direct numerical answer</span>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-navy-800 text-white font-bold text-xs flex items-center justify-center">Q${q.id}</span>
+                ${badgeHTML}
+              </div>
+              <button type="button" data-flag-qid="${q.id}" class="flag-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-500 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition flex items-center gap-1">
+                <span>⚑</span> <span class="flag-label">Flag</span>
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-navy-900 leading-relaxed">${q.text}</p>
+            ${q.hasGrid36 ? buildGrid36HTML() : ''}
+            ${inputHTML}
+            <!-- Practice Mode Check Button -->
+            <div class="mt-3 flex items-center gap-2 practice-controls hidden" data-practice-ctrl="${q.id}">
+              <button type="button" data-check-qid="${q.id}" class="check-btn px-3.5 py-1.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">
+                Check Answer
+              </button>
+            </div>
+            <!-- Feedback & Explanation Box -->
+            <div id="feedback-${q.id}" class="hidden mt-4 rounded-xl p-3.5 text-xs sm:text-sm border"></div>
+          `;
+
+          qList.appendChild(card);
+        });
+      });
+
+      attachExamListeners();
+      renderNavigator();
+    }
+
+    // =========================================================================
+    // 7. INTERACTIVE LISTENERS
+    // =========================================================================
+    function attachExamListeners() {
+      // MCQ Option Click
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.submitted) return;
+          const qid = Number(btn.dataset.qid);
+          const opt = Number(btn.dataset.opt);
+          state.answers[qid] = opt;
+          updateQuestionUI(qid);
+          updateProgress();
+          renderNavigator();
+        });
+      });
+
+      // Number Input Change
+      document.querySelectorAll('.num-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          if (state.submitted) return;
+          const qid = Number(inp.dataset.numQid);
+          const val = inp.value.trim();
+          if (val === '') delete state.answers[qid];
+          else state.answers[qid] = val;
+          updateProgress();
+          renderNavigator();
+        });
+      });
+
+      // Flag Toggle
+      document.querySelectorAll('.flag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.flagQid);
+          state.flagged[qid] = !state.flagged[qid];
+          updateFlagUI(qid);
+          renderNavigator();
+        });
+      });
+
+      // Practice Mode Check Button
+      document.querySelectorAll('.check-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.checkQid);
+          state.checkedInPractice[qid] = true;
+          showQuestionFeedback(qid);
+          renderNavigator();
+        });
+      });
+
+      // Logic Grid Scratchpad
+      const toggleLG = $('toggleLogicGridBtn');
+      const clearLG = $('clearLogicGridBtn');
+      if (toggleLG) {
+        toggleLG.addEventListener('click', () => {
+          const cont = $('logicGridContainer');
+          const isHidden = cont.classList.toggle('hidden');
+          toggleLG.querySelector('span').textContent = isHidden
+            ? '🧩 Open Interactive Logic Grid Scratchpad'
+            : '🧩 Hide Interactive Logic Grid Scratchpad';
+          clearLG.classList.toggle('hidden', isHidden);
+        });
+      }
+      if (clearLG) {
+        clearLG.addEventListener('click', () => {
+          state.logicGrid = {};
+          document.querySelectorAll('.logic-cell').forEach(cell => {
+            cell.textContent = '';
+            cell.className = 'logic-cell w-full h-9 flex items-center justify-center font-bold text-sm hover:bg-slate-50 transition';
+          });
+        });
+      }
+      document.querySelectorAll('.logic-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          const key = cell.dataset.lg;
+          const next = ((state.logicGrid[key] || 0) + 1) % 3;
+          state.logicGrid[key] = next;
+          if (next === 0) {
+            cell.textContent = '';
+            cell.className = 'logic-cell w-full h-9 flex items-center justify-center font-bold text-sm hover:bg-slate-50 transition';
+          } else if (next === 1) {
+            cell.textContent = '✗';
+            cell.className = 'logic-cell w-full h-9 flex items-center justify-center font-bold text-sm bg-rose-50 text-rose-600 transition';
+          } else {
+            cell.textContent = '✓';
+            cell.className = 'logic-cell w-full h-9 flex items-center justify-center font-bold text-sm bg-emerald-100 text-emerald-700 transition';
+          }
+        });
+      });
+
+      // Word-Number Grid Scratchpad
+      document.querySelectorAll('[data-wg-input]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const ch = inp.dataset.wgInput;
+          const val = inp.value.replace(/[^1-9]/g, '');
+          inp.value = val;
+          state.wordGridLetters[ch] = val;
+          document.querySelectorAll(`.wg-cell[data-wg-char="${ch}"] .wg-val`).forEach(el => {
+            el.textContent = val || '·';
+          });
+        });
+      });
+
+      const resetWG = $('resetWordScratchpad');
+      if (resetWG) {
+        resetWG.addEventListener('click', () => {
+          ['A', 'C', 'L', 'N', 'S', 'T'].forEach(ch => {
+            state.wordGridLetters[ch] = '';
+            const inp = document.querySelector(`[data-wg-input="${ch}"]`);
+            if (inp) inp.value = '';
+            document.querySelectorAll(`.wg-cell[data-wg-char="${ch}"] .wg-val`).forEach(el => {
+              el.textContent = '·';
+            });
+          });
+        });
+      }
+
+      const toggleDiag = $('toggleDiagBtn');
+      if (toggleDiag) {
+        toggleDiag.addEventListener('click', () => {
+          state.highlightDiagonal = !state.highlightDiagonal;
+          document.querySelectorAll('.wg-cell').forEach(cell => {
+            if (cell.dataset.wgR === cell.dataset.wgC) {
+              cell.classList.toggle('bg-amber-100', state.highlightDiagonal);
+              cell.classList.toggle('ring-2', state.highlightDiagonal);
+              cell.classList.toggle('ring-amber-400', state.highlightDiagonal);
+              cell.classList.toggle('bg-white', !state.highlightDiagonal);
+            }
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 8. UI STATE UPDATES
+    // =========================================================================
+    function isQuestionCorrect(q) {
+      if (q.selfCheck) return null;
+      const userAns = state.answers[q.id];
+      if (userAns === undefined || userAns === '') return false;
+      if (q.type === 'mcq') return Number(userAns) === q.answer;
+      return String(userAns).trim() === String(q.answer).trim();
+    }
+
+    function updateQuestionUI(qid) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q.type === 'mcq') {
+        document.querySelectorAll(`.opt-btn[data-qid="${qid}"]`).forEach(btn => {
+          const idx = Number(btn.dataset.opt);
+          const selected = state.answers[qid] === idx;
+          btn.classList.toggle('bg-navy-800', selected);
+          btn.classList.toggle('text-white', selected);
+          btn.classList.toggle('border-navy-800', selected);
+          btn.classList.toggle('bg-slate-50/70', !selected);
+          btn.classList.toggle('text-slate-800', !selected);
+          btn.classList.toggle('border-slate-200', !selected);
+        });
+      }
+    }
+
+    function updateFlagUI(qid) {
+      const btn = document.querySelector(`.flag-btn[data-flag-qid="${qid}"]`);
+      if (!btn) return;
+      const flagged = !!state.flagged[qid];
+      btn.classList.toggle('bg-amber-100', flagged);
+      btn.classList.toggle('text-amber-800', flagged);
+      btn.classList.toggle('border-amber-400', flagged);
+      btn.querySelector('.flag-label').textContent = flagged ? 'Flagged' : 'Flag';
+    }
+
+    function showQuestionFeedback(qid) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      const fb = $(`feedback-${qid}`);
+      if (!fb) return;
+      fb.classList.remove('hidden');
+
+      if (q.selfCheck) {
+        fb.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm border bg-sky-50 border-sky-200 text-sky-900';
+        fb.innerHTML = `<div class="font-bold mb-1">ℹ PDF Visual Self-Check</div><p>${q.explanation}</p>`;
+        return;
+      }
+
+      const correct = isQuestionCorrect(q);
+      const correctText = q.type === 'mcq' ? q.options[q.answer] : q.answer;
+
+      if (correct) {
+        fb.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold mb-1">✓ Correct!</div><p>${q.explanation}</p>`;
+      } else {
+        fb.className = 'mt-4 rounded-xl p-3.5 text-xs sm:text-sm border bg-rose-50 border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold mb-1">✗ Incorrect — Correct Answer: <span class="underline">${correctText}</span></div><p>${q.explanation}</p>`;
+      }
+
+      // Highlight MCQ buttons if graded
+      if (q.type === 'mcq') {
+        document.querySelectorAll(`.opt-btn[data-qid="${qid}"]`).forEach(btn => {
+          const idx = Number(btn.dataset.opt);
+          const icon = btn.querySelector('.opt-icon');
+          icon.textContent = '';
+          if (idx === q.answer) {
+            btn.className = 'opt-btn text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-sm font-bold transition flex items-center justify-between gap-2';
+            icon.textContent = '✓';
+          } else if (state.answers[qid] === idx) {
+            btn.className = 'opt-btn text-left px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 text-sm font-bold transition flex items-center justify-between gap-2';
+            icon.textContent = '✗';
+          }
+        });
+      }
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(state.answers).length;
+      $('headerProgress').textContent = `${answeredCount} / 40 Answered`;
+      $('mobileProgressBadge').textContent = `${answeredCount}/40`;
+    }
+
+    function renderNavigator() {
+      const grid = $('navigatorGrid');
+      grid.innerHTML = '';
+      let flagCount = 0;
+
+      QUESTIONS.forEach(q => {
+        if (state.flagged[q.id]) flagCount++;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = q.id;
+
+        let cls = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+        const isGraded = state.submitted || (state.mode === 'practice' && state.checkedInPractice[q.id]);
+
+        if (isGraded) {
+          if (q.selfCheck) {
+            cls += 'bg-sky-500 text-white border-sky-600';
+          } else if (isQuestionCorrect(q)) {
+            cls += 'bg-emerald-500 text-white border-emerald-600';
+          } else {
+            cls += 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (state.flagged[q.id]) {
+          cls += 'bg-amber-400 text-navy-900 border-amber-500';
+        } else if (state.answers[q.id] !== undefined) {
+          cls += 'bg-navy-700 text-white border-navy-800';
+        } else {
+          cls += 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        }
+
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          const target = $(`q-card-${q.id}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (window.innerWidth < 1024) $('navigatorPanel').classList.add('hidden');
+        });
+        grid.appendChild(btn);
+      });
+
+      $('navFlagCount').textContent = `${flagCount} Flagged`;
+    }
+
+    // =========================================================================
+    // 9. MODE SWITCHING & GRADING
+    // =========================================================================
+    function setMode(mode) {
+      state.mode = mode;
+      const isPractice = mode === 'practice';
+      $('modeExamBtn').className = isPractice
+        ? 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition'
+        : 'px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition';
+      $('modePracticeBtn').className = isPractice
+        ? 'px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition'
+        : 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition';
+
+      $('modeBanner').querySelector('div').innerHTML = isPractice
+        ? `<span class="font-bold text-emerald-700">Practice Mode Active:</span> Click <strong>Check Answer</strong> on any question to immediately view the correct answer and step-by-step explanation.`
+        : `<span class="font-bold text-navy-800">Exam Mode Active:</span> Answers are saved as you go. Click <span class="font-semibold text-amber-600">Submit Paper</span> when finished to see your score and full explanations.`;
+
+      document.querySelectorAll('.practice-controls').forEach(el => {
+        el.classList.toggle('hidden', !isPractice || state.submitted);
+      });
+    }
+
+    function gradePaper() {
+      state.submitted = true;
+      if (state.timerRunning) toggleTimer();
+
+      // Disable inputs & hide practice check buttons
+      document.querySelectorAll('.num-input').forEach(inp => inp.disabled = true);
+      document.querySelectorAll('.practice-controls').forEach(el => el.classList.add('hidden'));
+
+      let correctCount = 0;
+      const autoTotal = 35;
+      const topicStats = {};
+
+      QUESTIONS.forEach(q => {
+        showQuestionFeedback(q.id);
+        if (!q.selfCheck) {
+          if (!topicStats[q.topic]) topicStats[q.topic] = { correct: 0, total: 0 };
+          topicStats[q.topic].total++;
+          if (isQuestionCorrect(q)) {
+            correctCount++;
+            topicStats[q.topic].correct++;
+          }
+        }
+      });
+
+      const pct = Math.round((correctCount / autoTotal) * 100);
+      const timeUsed = 3600 - state.timerSeconds;
+
+      $('resScoreText').textContent = `${correctCount} / ${autoTotal}`;
+      $('resPercentText').textContent = `${pct}%`;
+      $('resTimeText').textContent = formatTime(timeUsed);
+
+      const badge = $('resTargetBadge');
+      if (pct >= 70) {
+        badge.textContent = '✓ TLC 70+ Target Achieved!';
+        badge.className = 'inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        badge.textContent = 'Below TLC 70+ Target — Keep Drilling';
+        badge.className = 'inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+      }
+
+      // Render Topic Breakdown
+      const list = $('topicBreakdownList');
+      list.innerHTML = '';
+      Object.entries(topicStats).forEach(([topic, data]) => {
+        const tPct = Math.round((data.correct / data.total) * 100);
+        const barColor = tPct >= 70 ? 'bg-emerald-500' : tPct >= 40 ? 'bg-amber-500' : 'bg-rose-500';
+        list.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-700">${topic}</span>
+              <span class="text-navy-800">${data.correct} / ${data.total} (${tPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="${barColor} h-full rounded-full transition-all" style="width: ${tPct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      $('openResultsFromNav').classList.remove('hidden');
+      $('submitPaperBtn').textContent = 'View Results';
+      $('bottomSubmitBtn').textContent = 'View Results Dashboard';
+      renderNavigator();
+      $('resultsModal').classList.remove('hidden');
+    }
+
+    function handleSubmitClick() {
+      if (state.submitted) {
+        $('resultsModal').classList.remove('hidden');
+        return;
+      }
+      const answered = Object.keys(state.answers).length;
+      const unanswered = 40 - answered;
+      const msg = unanswered > 0
+        ? `You have answered ${answered} of 40 questions (${unanswered} unanswered). Are you sure you want to submit and grade your paper?`
+        : `You have answered all 40 questions! Ready to submit and view your score and explanations?`;
+      showConfirm('Submit IQ Paper 15?', msg, gradePaper);
+    }
+
+    function handleResetAll() {
+      showConfirm('Reset Entire Paper?', 'This will clear all your answers, flags, scratchpads, and reset the 60-minute timer.', () => {
+        state.submitted = false;
+        state.answers = {};
+        state.checkedInPractice = {};
+        state.flagged = {};
+        state.logicGrid = {};
+        state.wordGridLetters = { R: '7', O: '5', E: '1', A: '', C: '', L: '', N: '', S: '', T: '' };
+        state.highlightDiagonal = false;
+        resetTimer();
+        $('openResultsFromNav').classList.add('hidden');
+        $('submitPaperBtn').textContent = 'Submit Paper';
+        $('bottomSubmitBtn').textContent = 'Submit & Grade Paper';
+        renderExam();
+        setMode(state.mode);
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderExam();
+      updateTimerUI();
+      updateProgress();
+
+      $('timerStartPause').addEventListener('click', toggleTimer);
+      $('timerReset').addEventListener('click', resetTimer);
+      $('modeExamBtn').addEventListener('click', () => setMode('exam'));
+      $('modePracticeBtn').addEventListener('click', () => setMode('practice'));
+      $('submitPaperBtn').addEventListener('click', handleSubmitClick);
+      $('bottomSubmitBtn').addEventListener('click', handleSubmitClick);
+      $('resetAllBtn').addEventListener('click', handleResetAll);
+
+      $('mobileNavToggle').addEventListener('click', () => {
+        $('navigatorPanel').classList.toggle('hidden');
+      });
+
+      $('openResultsFromNav').addEventListener('click', () => $('resultsModal').classList.remove('hidden'));
+      $('closeResultsBtn').addEventListener('click', () => $('resultsModal').classList.add('hidden'));
+      $('reviewAnswersBtn').addEventListener('click', () => {
+        $('resultsModal').classList.add('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

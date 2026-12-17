@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE OPEN UNIVERSITY OF SRI LANKA — 2025 LL.B. Model Paper</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1f33',
+              900: '#071524',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .svg-bar { transition: opacity 0.15s ease, filter 0.15s ease; cursor: pointer; }
+    .svg-bar:hover { filter: brightness(1.1); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Row 1: Title + Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-navy-900 font-extrabold flex items-center justify-center text-xs shadow-inner shrink-0">
+              OUSL
+            </div>
+            <div>
+              <h1 class="text-sm sm:text-base font-bold tracking-tight leading-snug">
+                THE OPEN UNIVERSITY OF SRI LANKA — 2025 LL.B. Model Paper
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-300">
+                Department of Legal Studies • Pramuka Law School • Auto-Saved
+              </p>
+            </div>
+          </div>
+          <!-- Mobile Navigator Toggle -->
+          <button id="mobileNavBtn" type="button" class="lg:hidden px-3 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 text-xs font-bold text-amber-400 border border-slate-600 shrink-0">
+            Navigator
+          </button>
+        </div>
+
+        <!-- Controls: Timer, Mode, Submit, Reset -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+          <!-- Independent 60-Min Timer -->
+          <div class="flex items-center gap-1.5 bg-navy-800 border border-slate-700 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-semibold text-amber-400 uppercase hidden sm:inline">Timer</span>
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-bold text-white w-14 text-center">60:00</span>
+            <button id="timerToggleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition">Start</button>
+            <button id="timerResetBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition" title="Reset current paper timer">Reset</button>
+          </div>
+
+          <!-- Mode Toggle -->
+          <div class="flex items-center bg-navy-800 border border-slate-700 rounded-xl p-1 text-xs font-bold">
+            <button id="modeExamBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition">Exam Mode</button>
+            <button id="modePracticeBtn" type="button" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">Practice Mode</button>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-1.5">
+            <button id="submitPaperBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-xs sm:text-sm shadow transition">
+              Submit &amp; Score Paper
+            </button>
+            <button id="resetPaperBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-semibold text-xs transition">
+              Reset Paper
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: 4 Paper Switcher Tabs -->
+      <nav class="mt-3 pt-2.5 border-t border-slate-800 flex items-center gap-2 overflow-x-auto pb-0.5" aria-label="Paper Switcher">
+        <button type="button" data-tab="p1" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-amber-500 text-navy-900">
+          Paper I: IQ (25 Qs)
+        </button>
+        <button type="button" data-tab="p2" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-navy-800 text-slate-300 hover:bg-navy-700">
+          Paper II: General Knowledge (40 Qs)
+        </button>
+        <button type="button" data-tab="p3" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-navy-800 text-slate-300 hover:bg-navy-700">
+          Paper III: English Language
+        </button>
+        <button type="button" data-tab="p4" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-navy-800 text-slate-300 hover:bg-navy-700">
+          Paper IV: Tamil Language (தமிழ் மொழி)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- STICKY SIDEBAR QUESTION NAVIGATOR -->
+    <aside id="navigatorSidebar" class="hidden lg:block lg:w-72 shrink-0">
+      <div class="sticky top-36 bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex items-center justify-between mb-2">
+          <h2 id="navPaperTitle" class="text-sm font-bold text-navy-900">Paper I Navigator</h2>
+          <span id="navProgressText" class="text-xs font-bold text-navy-700 bg-navy-50 px-2 py-0.5 rounded-full">0 / 25</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+          <div id="navProgressBar" class="h-full bg-amber-500 transition-all" style="width: 0%"></div>
+        </div>
+
+        <!-- Navigator Grid -->
+        <div id="navigatorGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[52vh] overflow-y-auto pr-1 mb-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Legend -->
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 pt-3 border-t border-slate-100">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy-700"></span> Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Flagged</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Incorrect</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500"></span> Written</div>
+        </div>
+
+        <button id="viewResultsNavBtn" type="button" class="hidden mt-3 w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition">
+          View Results Dashboard
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN PAPER CONTENT AREA -->
+    <main class="flex-1 min-w-0 space-y-6">
+      <!-- Mode Info Banner -->
+      <div id="modeBanner" class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm text-xs sm:text-sm text-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <div id="modeBannerText"></div>
+        <span id="saveIndicator" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+          ✓ Progress Auto-Saved
+        </span>
+      </div>
+
+      <!-- Paper Containers (rendered once, toggled via active tab) -->
+      <div id="paper-p1" class="paper-view space-y-6"></div>
+      <div id="paper-p2" class="paper-view hidden space-y-6"></div>
+      <div id="paper-p3" class="paper-view hidden space-y-6"></div>
+      <div id="paper-p4" class="paper-view hidden space-y-6"></div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 id="bottomSubmitHeading" class="font-bold text-navy-900 text-sm sm:text-base">Finished this paper?</h3>
+          <p class="text-xs text-slate-500">Submit to calculate your score, highlight answers, and view model answers.</p>
+        </div>
+        <button id="bottomSubmitBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-sm shadow transition">
+          Submit &amp; Score Paper
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 id="confirmTitle" class="text-lg font-bold text-navy-900 mb-2">Confirm</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-6"></p>
+      <div class="flex justify-end gap-3">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-900 text-sm font-bold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS DASHBOARD MODAL ==================== -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full my-auto shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="resModalTitle" class="text-lg font-bold">Results Dashboard</h2>
+          <p class="text-xs text-slate-300">THE OPEN UNIVERSITY OF SRI LANKA — 2025 LL.B. Model Paper</p>
+        </div>
+        <button id="closeResultsBtn" type="button" class="w-8 h-8 rounded-xl bg-navy-700 hover:bg-navy-600 text-white font-bold">✕</button>
+      </div>
+      <div id="resultsBody" class="p-5 sm:p-6 overflow-y-auto space-y-5"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+        <button id="reviewPaperBtn" type="button" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold transition">
+          Review Answers on Paper
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE PAPER DATA (EXACT ORIGINAL CONTENT — NO TRANSLATION)
+    // =========================================================================
+
+    // ---------- PAPER I: IQ (25 QUESTIONS) ----------
+    const P1_SECTIONS = [
+      {
+        title: 'Questions From 1 to 5',
+        instruction: `Identify the relationship between the first two words in questions 1 to 5. To show a similar relationship, select the word from the following options that should fill the blank space corresponding to the word to the right of the :: sign.<br><span class="text-slate-600 mt-1 block">கேள்விகள் 1 முதல் 5 வரை, முதல் இரண்டு சொற்களுக்கு இடையே உள்ள தொடர்பை அடையாளம் காணவும். அதே போன்ற தொடர்பைக் காட்ட, :: குறியின் வலது பக்கத்தில் உள்ள வெற்றிடத்தை நிரப்பக்கூடிய சொல்லை கீழே உள்ள விருப்பங்களில் இருந்து தேர்ந்தெடுக்கவும்.</span>`,
+        qIds: [1, 2, 3, 4, 5]
+      },
+      {
+        title: 'Questions From 6 to 10',
+        instruction: `In questions 6 to 10, four pairs of words are given. Three of them are similar in some way. Choose the remaining pair of words that are not.<br><span class="text-slate-600 mt-1 block">நான்கு சொல் இணைகள் கொடுக்கப்பட்டுள்ளன. அவற்றில் மூன்று ஒரு குறிப்பிட்ட வகையில் ஒத்திருக்கின்றன. மீதமுள்ள ஒரு சொல் இணையைத் தேர்ந்தெடுக்கவும் (ஒற்றுமை இல்லாதது).</span>`,
+        qIds: [6, 7, 8, 9, 10]
+      },
+      {
+        title: 'Questions From 11 to 15',
+        instruction: `Select the correct answer for each mathematical problem.`,
+        qIds: [11, 12, 13, 14, 15]
+      },
+      {
+        title: 'Questions From 16 to 20',
+        instruction: `Study the following graph carefully to answer these questions. The following graph depicts the number of marks in Subjects A and B over the years by a student.<br><span class="text-slate-600 mt-1 block">கேள்விகளுக்கு பதிலளிக்கவும். இந்த வரைபடம் ஒரு மாணவரின் பாடம் A மற்றும் Bல் வெவ்வேறு ஆண்டுகளில் பெற்ற மதிப்பெண்களை காட்டுகிறது.</span>`,
+        hasBarChart: true,
+        qIds: [16, 17, 18, 19, 20]
+      },
+      {
+        title: 'Questions From 21 to 23',
+        instruction: `In the figure below, the triangle represents lawyers in a Municipal Council, the rectangular represents doctors, and the circle represents teachers in a Municipal Council. The total number of members in this municipal council is 40.<br><span class="text-slate-600 mt-1 block">கீழே உள்ள படத்தில்: முக்கோணம் → மாநகராட்சி மன்ற வழக்கறிஞர்களைக் குறிக்கிறது, செவ்வகம் → மாநகராட்சி மன்ற மருத்துவர்களைக் குறிக்கிறது, வட்டம் → மாநகராட்சி மன்ற ஆசிரியர்களைக் குறிக்கிறது. மொத்த உறுப்பினர்கள் எண்ணிக்கை = 40.</span>`,
+        hasVenn: true,
+        qIds: [21, 22, 23]
+      },
+      {
+        title: 'Questions 24–25',
+        instruction: `Read the statements carefully and choose the logically correct option.`,
+        qIds: [24, 25]
+      }
+    ];
+
+    const P1_QUESTIONS = [
+      { id: 1, text: 'Architect: Building :: Writer :\nகட்டடக்கலைஞர் : கட்டடம் :: எழுத்தாளர் :', options: ['(a) Novel', '(b) Reader', '(c) Pen (பேனா)', '(d) Paper'], ans: 0 },
+      { id: 2, text: 'Rain: Moisture :: Sun:\nமழை : ஈரப்பதம் :: சூரியன் :', options: ['(a) Heat', '(b) Light', '(c) Dry (வறட்சி)', '(d) Wind (காற்று)'], ans: 0 },
+      { id: 3, text: "Driver: Driver's License :: Voter :\nஓட்டுநர் : ஓட்டுநர் உரிமம் :: வாக்காளர் :", options: ['(a) Election (தேர்தல்)', '(b) National Identity Card', '(c) Ballot Paper (வாக்குச் சீட்டு)', '(d) Polling Card (வாக்களிப்பு அட்டை)'], ans: 1 },
+      { id: 4, text: 'India: Rajendra Prasad :: Sri Lanka:\nஇந்தியா : ராஜேந்திர பிரசாத் :: இலங்கை:', options: ['(a) Jawahallal Nehru', '(b) J. R. Jayewardene', '(c) William Gopallawa', '(d) D. S. Senanayake'], ans: 2 },
+      { id: 5, text: 'Painter: Canvas :: Sculptor :\nஓவியர் : கேன்வாஸ் :: சிற்பி :', options: ['(a) chisel (உளி)', '(b) Stone (கல்)', '(c) Sculpture', '(d) Hammer'], ans: 1 },
+      { id: 6, text: 'Choose the pair of words that is not similar:', options: ['(a) Blood vessels - blood', '(b) Brain - thoughts (மூளை - எண்ணங்கள்)', '(c) Lungs - air (நுரையீரல் - காற்று)', '(d) Stomach - food (இரைப்பை - உணவு)'], ans: 1 },
+      { id: 7, text: 'Choose the pair of words that is not similar:', options: ['(a) Doctor - Hospital (மருத்துவர் - மருத்துவமனை)', '(b) Pilot - Airplane (விமானி - விமானம்)', '(c) Teacher - Classroom', '(d) Chef - Hotel (சமையல்காரர் - ஹோட்டல்)'], ans: 1 },
+      { id: 8, text: 'Choose the pair of words that is not similar:', options: ['(a) Painter - Canvas (ஓவியர் - கேன்வாஸ்)', '(b) Farmer - Plough (விவசாயி - கலப்பை)', '(c) Singer - Microphone', '(d) Sculpture - Stone (சிற்பம் - கல்)'], ans: 3 },
+      { id: 9, text: 'Choose the pair of words that is not similar:', options: ['(a) Pen: Writing (பேனா : எழுதுதல்)', '(b) Scale: Weight (அளவுகோல் : எடை)', '(c) Eraser : Removing (அழிப்பான் : அழித்தல்)', '(d) Book : Reading (புத்தகம் : வாசித்தல்)'], ans: 1 },
+      { id: 10, text: 'Choose the pair of words that is not similar:', options: ['(a) Writer - Novel (எழுத்தாளர் - நாவல்)', '(b) Cook - Recipe (சமையல்காரர் - செய்முறை)', '(c) Engineer - Building (பொறியாளர் - கட்டிடம்)', '(d) Painter - Painting'], ans: 1 },
+      { id: 11, text: 'If the sum of 3 consecutive numbers is 72; what is the middle number according to ascending order?\n3 தொடர்ச்சியான எண்களின் கூட்டுத்தொகை 72 எனில், ஏறுவரிசையில் நடு எண் எது?', options: ['(a) 70', '(b) 23', '(c) 23', '(d) 24'], ans: 3 },
+      { id: 12, text: 'The ratio of the ages of A and B is 5: 7. If the sum of their ages after 4 years is 56; how old is A now?\nA மற்றும் B இன் வயது விகிதம் 5:7. 4 வருடங்களுக்கு பிறகு அவர்களின் வயதுகளின் கூட்டுத்தொகை 56 எனில், A இன் தற்போதைய வயது எவ்வளவு?', options: ['(a) 12', '(b) 20', '(c) 24', '(d) 35'], ans: 1 },
+      { id: 13, text: 'A ladder is leaning against a wall. The distance between the wall and the ladder is 6 meters and the height of the wall is 8 meters; find the length of the ladder.\nஒரு ஏணி சுவற்றில் சாய்ந்துள்ளது. ஏணியின் அடிப்பகுதிக்கும் சுவற்றிற்கும் இடையே உள்ள தூரம் 6 மீட்டர் மற்றும் சுவற்றின் உயரம் 8 மீட்டர் எனில், ஏணியின் நீளம் என்ன?', options: ['(a) 5', '(b) 10', '(c) 12', '(d) 15'], ans: 1 },
+      { id: 14, text: 'After increasing the price of a good by 20%, its price becomes Rs. 9600. What was its previous price?\nபொருளின் விலையை 20% உயர்த்தியபோது அதன் விலை ரூ. 9600 ஆகிறது. பொருளின் முந்தைய விலை என்ன?', options: ['(a) 800', '(b) 1152', '(c) 1200', '(d) 8000'], ans: 3 },
+      { id: 15, text: 'A works 4 times as much as B. If A can finish a piece of work alone in 40 days; how many days will it take for both of them to finish the work?\nA என்பவர் B ஐ விட 4 மடங்கு வேலை செய்கிறார். A மட்டும் ஒரு வேலையை 40 நாட்களில் முடிக்க முடியும் எனில், இருவரும் சேர்ந்து அந்த வேலையை எத்தனை நாட்களில் முடிப்பார்கள்?', options: ['(a) 8', '(b) 10', '(c) 32', '(d) 40'], ans: 2 },
+      { id: 16, text: 'What is the total marks in all subjects in 2022?\n2022ல் அனைத்துப் பாடங்களிலும் பெற்ற மொத்த மதிப்பெண்கள் எவ்வளவு?', options: ['(a) 100', '(b) 110', '(c) 130', '(d) None of these'], ans: 1 },
+      { id: 17, text: 'Which year has the highest percentage increase in subject A?\nஎந்த ஆண்டில் பாடம் Aல் அதிக சதவீத மதிப்பெண் உயர்வு ஏற்பட்டது?', options: ['(a) 2020', '(b) 2021', '(c) 2024', '(d) None of these'], ans: 1 },
+      { id: 18, text: 'What is the average score of the student in subject B?\nபாடம் Bல் மாணவர் பெற்ற சராசரி மதிப்பெண் எவ்வளவு?', options: ['(a) 65', '(b) 50', '(c) 60', '(d) None of these'], ans: 0 },
+      { id: 19, text: 'What is the ratio between subjects in 2025?\n2025ல் இரு பாடங்களுக்கும் இடையே உள்ள விகிதம் என்ன?', options: ['(a) 7:8', '(b) 75:85', '(c) 15:17', '(d) None of these'], ans: 2 },
+      { id: 20, text: 'Which subject has the highest percentage increase between 2020 and 2025?\n2020 முதல் 2025 வரை எந்த பாடத்தில் அதிக சதவீத உயர்வு ஏற்பட்டது?', options: ['(a) A', '(b) B', '(c) Both A & B', '(d) Cannot be determined.'], ans: 0 },
+      { id: 21, text: 'The number relating to the section representing lawyers and doctors, but not teachers;\nவழக்கறிஞர்களாகவும் மருத்துவர்களாகவும் உள்ள ஆனால் ஆசிரியர்கள் அல்லாத உறுப்பினர்களின் எண்ணிக்கை:', options: ['(a) 2', '(b) 4', '(c) 6', '(d) 7'], ans: 0 },
+      { id: 22, text: 'What does the part number 6 represent in the figure?\nபடத்தில் 6 என்பது எதைக் குறிக்கிறது?', options: ['(a) Although they are teachers, they are not doctors.', '(b) Although they are teachers; they are not lawyers.', '(c) They are not teachers, but they are doctors. (ஆசிரியர்கள் அல்ல ஆனால் மருத்துவர்கள்)', '(d) They are lawyers, doctors and teachers too. (வழக்கறிஞர்கள், மருத்துவர்கள் மற்றும் ஆசிரியர்கள்)'], ans: 3 },
+      { id: 23, text: 'How many members of this municipal council are not lawyers, doctors, or teachers?\nமன்றில் எத்தனை உறுப்பினர்கள் வழக்கறிஞர், மருத்துவர் அல்லது ஆசிரியர் அல்லாதவர்கள்?', options: ['(a) 4', '(b) 5', '(c) 6', '(d) Can not be determined.'], ans: 0 },
+      { id: 24, text: '"All Supreme Court judges are lawyers. Some lawyers are professors. No professor is a Supreme Court judge."\n"எல்லா உச்சநீதிமன்ற நீதிபதிகளும் வழக்கறிஞர்கள். சில வழக்கறிஞர்கள் பேராசிரியர்கள். எந்த பேராசிரியரும் உச்சநீதிமன்ற நீதிபதி அல்ல."\nWhich of the following statements is not true? / இவற்றில் எது உண்மை அல்ல?', options: ['(a) All Supreme Court judges are not professors. (எல்லா உச்சநீதிமன்ற நீதிபதிகளும் பேராசிரியர்கள் அல்ல)', '(b) Some lawyers are not Supreme Court judges. (சில வழக்கறிஞர்கள் உச்சநீதிமன்ற நீதிபதிகள் அல்ல)', '(c) All lawyers are Supreme Court judges. (எல்லா வழக்கறிஞர்களும் உச்சநீதிமன்ற நீதிபதிகள்)', '(d) Some professors are lawyers. (சில பேராசிரியர்கள் வழக்கறிஞர்கள்)'], ans: 2 },
+      { id: 25, text: '"If a person is convicted, they must have had a fair trial. Some people who had fair trials are acquitted."\n"ஒரு நபர் குற்றவாளி என தீர்ப்பளிக்கப்பட்டால், அவருக்கு நியாயமான விசாரணை கிடைத்திருக்க வேண்டும். நியாயமான விசாரணை கிடைத்த சிலர் விடுதலை செய்யப்படுகிறார்கள்."\nWhich of the following statements logically supports the above claim? / இந்த கூற்றை எது தர்க்கரீதியாக ஆதரிக்கிறது?', options: ['(a) Everyone convicted in a court of law had a fair trial. (நீதிமன்றத்தில் குற்றவாளி என தீர்ப்பளிக்கப்பட்ட அனைவருக்கும் நியாயமான விசாரணை கிடைத்தது)', '(b) Only those acquitted had fair trials. (நியாயமான விசாரணை கிடைத்தவர்கள் மட்டுமே விடுதலை செய்யப்பட்டனர்)', '(c) All fair trials result in conviction. (எல்லா நியாயமான விசாரணைகளும் குற்றவாளி என தீர்ப்பளிப்பதில் முடிகின்றன)', '(d) No one acquitted ever had a fair trial. (நியாயமான விசாரணை கிடைத்த எவரும் விடுதலை செய்யப்படவில்லை)'], ans: 0 }
+    ];
+
+    // ---------- PAPER II: GENERAL KNOWLEDGE (40 QUESTIONS) ----------
+    const P2_MCQS = [
+      { id: 1, text: 'Who was the first black president of South Africa?\nதென்னாப்பிரிக்காவின் முதல் கறுப்பின அதிபர் யார்?', options: ['(A) Jacob Zuma', '(B) Cyril Ramaphosa', '(C) Nelson Mandela', '(D) Thabo Mbeki'], ans: 2 },
+      { id: 2, text: 'What was the constitutional amendment that established Provincial Councils in Sri Lanka?\nஇலங்கையில் மாகாண சபைகள் எந்த அரசியலமைப்பு திருத்தம் மூலம் நிறுவப்பட்டது?', options: ['(A) 17th Amendment', '(B) 19th Amendment', '(C) 13th Amendment', '(D) 20th Amendment'], ans: 2 },
+      { id: 3, text: 'Who assassinated Mahatma Gandhi?\nமகாத்மா காந்தியை கொலை செய்தவர் யார்?', options: ['(A) Thenmozhi Rajaratnam', '(B) Nathuram Godse', '(C) Vinayak Savarkar', '(D) Sheikh Mujibur Rahman'], ans: 1 },
+      { id: 4, text: 'What is the largest botanical garden in Sri Lanka?\nஇலங்கையின் மிகப்பெரிய தாவரவியல் பூங்கா எது?', options: ['(A) Haggala', '(B) Peradeniya', '(C) Mirijjawila', '(D) Gampaha'], ans: 1 },
+      { id: 5, text: 'What year was the Paddy Marketing Board of Sri Lanka established?\nஇலங்கையின் நெல் சந்தை வாரியம் எந்த ஆண்டு நிறுவப்பட்டது?', options: ['(A) 1983', '(B) 1971', '(C) 1965', '(D) 1977'], ans: 1 },
+      { id: 6, text: 'Who is the 48th of Chief Justice of Sri Lanka?\nஇலங்கையின் 48வது தலைமை நீதிபதி யார்?', options: ['(A) Murdu Fernando', '(B) Shirani Bandaranayake', '(C) Padman Surasena', '(D) Dilip Nawaz'], ans: 0 },
+      { id: 7, text: 'Who was the speaker of parliament who resigned recently?\nசமீபத்தில் பதவி விலகிய பாராளுமன்ற சபாநாயகர் யார்?', options: ['(A) R. S. Pelpola', '(B) Asoka Ranwala', '(C) Rizvie Salih', '(D) Hemali Sujeewa Weerasekara'], ans: 1 },
+      { id: 8, text: 'What was the film directed by Ashoka Handagama that was banned in 2006?\nஅசோக ஹண்டகாமா இயக்கிய, 2006இல் தடைசெய்யப்பட்ட திரைப்படம் எது?', options: ['(A) Rani', '(B) Flying Fish', '(C) Aksharaya', '(D) Tani Tatuwen Piyabanna'], ans: 2 },
+      { id: 9, text: 'What countries make up the United Kingdom?\nஐக்கிய இராச்சியத்தை உருவாக்கும் நாடுகள் எவை?', options: ['(A) England, Ireland, Scotland, Wales', '(B) Scotland, England, Wales, Canada', '(C) England, Scotland, Wales, Northern Ireland', '(D) England, Northern Ireland, Ireland, Wales'], ans: 2 },
+      { id: 10, text: 'What is a color that is not a primary color?\nமுதன்மை நிறம் அல்லாத நிறம் எது?', options: ['(A) Red', '(B) Green', '(C) Blue', '(D) Yellow'], ans: 1 },
+      { id: 11, text: 'What is the capital of Mongolia?\nமங்கோலியாவின் தலைநகரம் எது?', options: ['(A) Bishkek', '(B) Astana', '(C) Tashkent', '(D) Ulaanbaatar'], ans: 3 },
+      { id: 12, text: 'In which country did the parliamentary system originate?\nஎந்த நாட்டில் பாராளுமன்ற முறை தோற்றுவிக்கப்பட்டது?', options: ['(A) Iceland', '(B) Greece', '(C) England', '(D) Italy'], ans: 2 },
+      { id: 13, text: 'What city is located closest to the Great Barrier Reef?\nthe Great Barrier Reef க்கு அருகிலுள்ள நகரம் எது?', options: ['(A) Brisbane', '(B) Cairns', '(C) Sydney', '(D) Melbourne'], ans: 1 },
+      { id: 14, text: 'What year was the first heart transplant?\nமுதல் இதய மாற்று அறுவை சிகிச்சை எந்த ஆண்டு நடந்தது?', options: ['(A) 1955', '(B) 1981', '(C) 1973', '(D) 1967'], ans: 3 },
+      { id: 15, text: 'Who is the father of modern physics?\nநவீன இயற்பியலின் தந்தை யார்?', options: ['(A) Isaac Newton', '(B) Albert Einstein', '(C) Stephen Hawking', '(D) Galileo Galilei'], ans: 1 },
+      { id: 16, text: 'Who is the scientist who invented the concept of AI?\nAI கருத்தியலை கண்டுபிடித்த விஞ்ஞானி யார்?', options: ['(A) Alan Turing', '(B) Charles Babbage', '(C) Marvin Minsky', '(D) John McCarthy'], ans: 3 },
+      { id: 17, text: 'Who is the father of natural evolution?\nஇயற்கை பரிணாமத்தின் தந்தை யார்?', options: ['(A) Alfred Wallace', '(B) Gregor Mendel', '(C) Charles Darwin', '(D) Louis Pasteur'], ans: 2 },
+      { id: 18, text: 'Which countries are set to host the 2027 Cricket World Cup?\n2027 கிரிக்கெட் உலகக்கோப்பை நடத்தவிருக்கும் நாடுகள் எவை?', options: ['(A) India, Pakistan, Bangladesh', '(B) Canada, Mexico, United States', '(C) South Africa, Zimbabwe, Namibia', '(D) Sri Lanka, India, Nepal'], ans: 2 },
+      { id: 19, text: "Which of these is a material that has been famous in Sri Lanka's economy since ancient times?\nபண்டைய காலம் முதல் இலங்கையின் பொருளாதாரத்தில் பிரபலமான பொருள் எது?", options: ['(A) Cinnamon', '(B) Tea', '(C) Rubber', '(D) Ivory'], ans: 0 },
+      { id: 20, text: 'Which country is called the Land of the Long White Cloud?\n"வெள்ளை வடக்கு மேகம்" என்று அழைக்கப்படும் நாடு எது?', options: ['(A) New Zealand', '(B) Mexico', '(C) North Korea', '(D) Canada'], ans: 0 }
+    ];
+
+    const P2_SHORTS = [
+      { id: 21, text: 'Who is the incumbent Foreign Minister of India?\nஇந்தியாவின் தற்போதைய வெளியுறவுத்துறை அமைச்சர் யார்?', model: 'S. Jaishankar', keywords: ['jaishankar'] },
+      { id: 22, text: 'What was the first satellite launched by Russia?\nரஷ்யா ஏவிய முதல் செயற்கைக்கோள் எது?', model: 'Sputnik 1', keywords: ['sputnik'] },
+      { id: 23, text: 'Which country was the first to grant women the right to vote?\nபெண்களுக்கு வாக்குரிமை வழங்கிய முதல் நாடு எது?', model: 'New Zealand', keywords: ['new zealand'] },
+      { id: 24, text: 'Which country has Sri Lanka borrowed the most?\nஇலங்கை அதிகம் கடன் வாங்கிய நாடு எது?', model: 'China', keywords: ['china'] },
+      { id: 25, text: 'In what year was the 19th Amendment introduced?\n19வது திருத்தம் எந்த ஆண்டு அறிமுகப்படுத்தப்பட்டது?', model: '2015', keywords: ['2015'] },
+      { id: 26, text: 'Who is the founder of the Ilankai Tamil Arasu Kachchi party?\nஇலங்கை தமிழரசுக் கட்சியின் நிறுவனர் யார்?', model: 'S. J. V. Chelvanayakam', keywords: ['chelvanayakam', 'selvanayakam'] },
+      { id: 27, text: 'What is the fundamental right enshrined in Article 14(A) of the Constitution?\nஅரசியலமைப்பின் 14(அ) விதியில் உள்ள அடிப்படை உரிமை என்ன?', model: 'Right of access to information / Right to Information (RTI)', keywords: ['information', 'rti'] },
+      { id: 28, text: 'Which party did Donald Trump represent in the 2025 US presidential election?\nடொனால்ட் டிரம்ப் 2025 அமெரிக்க தேர்தலில் எந்த கட்சியைப் பிரதிநிதித்துவப்படுத்தினார்?', model: 'Republican Party', keywords: ['republican', 'gop'] },
+      { id: 29, text: 'In what year was free education established in this country?\nஇந்த நாட்டில் இலவச கல்வி எந்த ஆண்டு நிறுவப்பட்டது?', model: '1945 (introduced 1944, implemented Oct 1945)', keywords: ['1945', '1944'] },
+      { id: 30, text: 'In what year did Marie Curie win the Nobel Prize in Chemistry?\nமேரி கியூரி வேதியியலில் நோபல் பரிசு பெற்ற ஆண்டு எது?', model: '1911', keywords: ['1911'] },
+      { id: 31, text: "Which country does the athlete who won the women's 100m final in the Olympics represent?\nஒலிம்பிக் பெண்கள் 100 மீட்டர் பந்தயத்தில் வென்ற விளையாட்டு வீரர் எந்த நாட்டைச் சேர்ந்தவர்?", model: 'Saint Lucia (Julien Alfred)', keywords: ['saint lucia', 'st lucia', 'st. lucia'] },
+      { id: 32, text: 'What is the main export of Sri Lanka?\nஇலங்கையின் முக்கிய ஏற்றுமதி பொருள் எது?', model: 'Apparel / Textiles & Garments', keywords: ['apparel', 'garment', 'textile', 'tea'] },
+      { id: 33, text: 'What is the full form of the ETCA agreement?\nETCA ஒப்பந்தத்தின் முழுப் பெயர் என்ன?', model: 'Economic and Technology Cooperation Agreement', keywords: ['economic and technology cooperation', 'economic & technology cooperation'] },
+      { id: 34, text: 'Who is the incumbent Minister of Justice of Sri Lanka?\nஇலங்கையின் தற்போதைய நீதித்துறை அமைச்சர் யார்?', model: 'Harshana Nanayakkara', keywords: ['nanayakkara', 'harshana'] },
+      { id: 35, text: 'Who is the most powerful god according to the Nordic faith?\nநார்டிக் நம்பிக்கையின் படி மிகவும் சக்திவாய்ந்த கடவுள் யார்?', model: 'Odin', keywords: ['odin'] },
+      { id: 36, text: 'What is the residuary law in Sri Lanka?\nஇலங்கையின் எஞ்சிய சட்டம் எது?', model: 'Roman-Dutch Law', keywords: ['roman-dutch', 'roman dutch'] },
+      { id: 37, text: 'What is the main judicial structure of the United Nations?\nஐக்கிய நாடுகளின் முக்கிய நீதி அமைப்பு எது?', model: 'International Court of Justice (ICJ)', keywords: ['international court of justice', 'icj'] },
+      { id: 38, text: 'Where was the 24th ASEAN Economic Community held?\n24வது ஆசியான் பொருளாதார சமூகம் எங்கு நடைபெற்றது?', model: 'Vientiane, Laos', keywords: ['vientiane', 'laos'] },
+      { id: 39, text: 'In which country did the Renaissance begin?\nமறுமலர்ச்சி எந்த நாட்டில் தொடங்கியது?', model: 'Italy', keywords: ['italy'] },
+      { id: 40, text: 'Who is the President of the Bar Association of Sri Lanka?\nஇலங்கை வழக்கறிஞர் சங்கத்தின் தலைவர் யார்?', model: 'Rajeev Amarasuriya / Anura Meddegoda', keywords: ['amarasuriya', 'meddegoda', 'rajeev', 'anura'] }
+    ];
+
+    // ---------- PAPER III (PDF: PAPER IV - ENGLISH LANGUAGE TEST) ----------
+    const P3_PASSAGE = [
+      "Sri Lanka, though small in size, is blessed with extraordinary biodiversity. Its forests, grasslands, wetlands, and coastal ecosystems provide shelter to a wide range of animals, many of which are endemic to the island. From the majestic elephants and elusive leopards to rare birds, reptiles, and the critically endangered sloth bear, the country is home to a rich variety of wildlife. Tourists from around the world flock to Sri Lanka's national parks, such as Yala, Uda Walawe, and Wilpattu, to witness the beauty of these creatures in their natural habitats. Wildlife tourism not only showcases the island's natural treasures but also supports thousands of local livelihoods through employment in the hospitality and safari industries.",
+      "However, beneath the surface of this natural wonder lies a growing crisis. The wildlife of Sri Lanka is under severe threat due to a combination of habitat destruction, human encroachment, and poor conservation management. One of the most tragic outcomes of this crisis is the rising Human-Elephant Conflict (HEC), which has resulted in the deaths of 239 elephants and 57 people so far in 2024. These deaths are often violent and heartbreaking. Elephants are killed by gunshots, jaw bombs, poisoning, electrocution, and accidents on roads and railways. At the same time, humans lose their lives and their crops as elephants, pushed out of their shrinking habitats, enter villages in search of food.",
+      "Long-term studies in areas like Ruhunu National Park have shown that more than half of elephant calves do not survive to adolescence. This is due to several factors, including a lack of access to traditional feeding grounds, especially during dry seasons. Political decisions, such as the construction of electric fences between lands managed by the Department of Wildlife Conservation and the Forest Department, have blocked elephants from moving freely between ranges. In some cases, these fences are installed not to protect wildlife or people, but to enable illegal encroachment into forest land for cultivation. As a result, elephant mothers struggle to find enough food to produce milk for their young. Many calves die during weaning, slowly starving due to a lack of nutrition. This situation has been described by conservationists as a process of planned annihilation.",
+      "Uda Walawe National Park, once a sanctuary where hundreds of elephants gathered during the dry season, is also showing signs of ecological collapse. Invasive alien plants have spread rapidly, replacing the nutritious grasses that once covered the park. Once it was common to see large herds of elephants in the area, but today, spotting even 40 or 50 in a day is considered fortunate. In addition, politically backed claims over land by local temples threaten to take over even more of the park's remaining elephant ranges. As the environment deteriorates, tourism too will decline, and the communities that depend on it—safari jeep drivers, hotel staff, and local vendors—will suffer.",
+      "The crisis does not affect elephants alone. Increasing numbers of leopards are being killed, especially in the hill country where forests are being cleared for development. These graceful predators are caught in traps or killed in fear. Sloth bears, once known for avoiding humans at all costs, are now being sighted in human settlements—an alarming sign of desperation and displacement caused by the destruction of their habitats.",
+      "This ongoing loss of wildlife is not just an ecological disaster; it is a cultural and economic one. Sri Lanka's natural heritage is part of its national identity, and its preservation is essential for future generations. Without urgent and sincere efforts to protect natural habitats, enforce conservation laws, and manage land use sustainably, the island may soon lose the very creatures that make it one of the most beautiful and biodiverse places on Earth."
+    ];
+
+    const P3_MCQS = [
+      { id: 1, text: 'What is Sri Lanka known for in terms of biodiversity?', options: ['(a) Being the largest island in the Indian Ocean', '(b) Having no endemic species', '(c) Its rich variety of wildlife and unique ecosystems', '(d) Its desert landscapes'], ans: 2 },
+      { id: 2, text: 'Which of the following is NOT a national park mentioned in the article?', options: ['(a) Yala', '(b) Uda Walawe', '(c) Sinharaja', '(d) Wilpattu'], ans: 2 },
+      { id: 3, text: 'What is one major reason for the rise in Human-Elephant Conflict (HEC)?', options: ['(a) Increase in elephant population', '(b) Availability of food in villages', '(c) Shrinking of elephant habitats', '(d) Protection by electric fences'], ans: 2 },
+      { id: 4, text: 'How many elephants died due to HEC in 2024 (so far)?', options: ['(a) 57', '(b) 150', '(c) 239', '(d) 100'], ans: 2 },
+      { id: 5, text: 'How do elephants commonly die due to conflict with humans?', options: ['(a) Natural causes', '(b) Starvation in forests', '(c) Gunshots, poisoning, and electrocution', '(d) Drowning in rivers'], ans: 2 },
+      { id: 6, text: 'Why do many elephant calves not survive into adolescence in Ruhunu National Park?', options: ['(a) Poaching', '(b) Lack of veterinary care', '(c) Hunger and lack of milk from mothers', '(d) Attacks by predators'], ans: 2 },
+      { id: 7, text: 'What political action has worsened elephant movement and survival?', options: ['(a) Exporting elephants', '(b) Building temples in national parks', '(c) Erecting electric fences between conservation lands', '(d) Banning eco-tourism'], ans: 2 },
+      { id: 8, text: 'What is the term used in the article to describe the deliberate destruction of elephants?', options: ['(a) Planned relocation', '(b) Natural migration', '(c) Process of planned annihilation', '(d) Accidental extinction'], ans: 2 },
+      { id: 9, text: 'What environmental issue is degrading the vegetation in Uda Walawe National Park?', options: ['(a) Frequent landslides', '(b) Expansion of sand dunes', '(c) Spread of Invasive Alien Species (IAS)', '(d) Excessive rainfall'], ans: 2 },
+      { id: 10, text: 'What is the impact of wildlife decline on local communities?', options: ['(a) They are unaffected', '(b) They move to cities', '(c) Loss of income and tourism jobs', '(d) They stop using vehicles'], ans: 2 },
+      { id: 11, text: 'Which species, other than elephants, are increasingly entering human settlements?', options: ['(a) Tigers', '(b) Sloth bears', '(c) Monkeys', '(d) Deer'], ans: 1 },
+      { id: 12, text: 'Why are sloth bears moving closer to humans?', options: ['(a) To find new prey', '(b) Their habitats are being destroyed', '(c) They are not afraid of people', '(d) They are overpopulated'], ans: 1 },
+      { id: 13, text: 'How are leopards mainly being killed in the hills?', options: ['(a) Shot by tourists', '(b) Eaten by elephants', '(c) Caught in snares and traps', '(d) Drowned in rivers'], ans: 2 },
+      { id: 14, text: 'What is one consequence mentioned regarding declining wildlife tourism?', options: ['(a) Wildlife will increase', '(b) More local tourists will come', '(c) Local businesses will suffer', '(d) New national parks will open'], ans: 2 },
+      { id: 15, text: 'What overall message does the article convey?', options: ['(a) Wildlife conservation is impossible in Sri Lanka', '(b) Wild animals should be kept in zoos', '(c) Urgent action is needed to protect Sri Lanka\'s wildlife', '(d) Tourism should be banned to protect animals'], ans: 2 }
+    ];
+
+    const P3_CLOZE = [
+      { id: 1, opts: ['only', 'one', 'most', 'many'], ans: 'one' },
+      { id: 2, opts: ['base', 'common', 'residuary', 'supreme'], ans: 'supreme' },
+      { id: 3, opts: ['independence', 'sovereignty', 'supremacy', 'free'], ans: 'independence' },
+      { id: 4, opts: ['by', 'within', 'with', 'in'], ans: 'within' },
+      { id: 5, opts: ['to', 'in', 'into', 'from'], ans: 'into' },
+      { id: 6, opts: ['who', 'what', 'which', 'whose'], ans: 'which' },
+      { id: 7, opts: ['from', 'to', 'by', 'through'], ans: 'from' },
+      { id: 8, opts: ['in', 'of', 'to', 'with'], ans: 'of' },
+      { id: 9, opts: ['with', 'by', 'from', 'through'], ans: 'by' },
+      { id: 10, opts: ['independently', 'effectively', 'efficiently', 'speedily'], ans: 'independently' },
+      { id: 11, opts: ['relate', 'relevance', 'relevant', 'related'], ans: 'related' },
+      { id: 12, opts: ['to', 'on', 'by', 'in'], ans: 'on' },
+      { id: 13, opts: ['work', 'practice', 'represent', 'appear'], ans: 'practice' },
+      { id: 14, opts: ['for', 'to', 'in', 'across'], ans: 'to' },
+      { id: 15, opts: ['to', 'for', 'in', 'with'], ans: 'for' }
+    ];
+
+    // ---------- PAPER IV: TAMIL LANGUAGE TEST (தமிழ் மொழிப் பரீட்சை) ----------
+    const P4_SPELLING = [
+      { id: 'sp1', num: 1, options: ['(1) உயர்ச்சி', '(2) முயற்சி', '(3) கவர்ச்சி', '(4) வளற்சி'], ans: 3 },
+      { id: 'sp2', num: 2, options: ['(1) வாழ்த்து', '(2) பாராட்டு', '(3) இகழ்தல்', '(4) புகள்தல்'], ans: 3 },
+      { id: 'sp3', num: 3, options: ['(1) முயற்ச்சி', '(2) பயிற்சி', '(3) உயர்ச்சி', '(4) நெகிழ்ச்சி'], ans: 0 },
+      { id: 'sp4', num: 4, options: ['(1) அத்தியாவசியம்', '(2) செலவாணி', '(3) பௌதிகவியல்', '(4) சமூகவியல்'], ans: 1 },
+      { id: 'sp5', num: 5, options: ['(1) வேலையாள்', '(2) தொழிலாளி', '(3) உளைப்பாளி', '(4) வேலைக்காரன்'], ans: 2 }
+    ];
+
+    const P4_ALPHA = [
+      { id: 'al1', num: 1, prompt: 'யு. அடிமை   |   டீ. இயல்   |   ஊ. ஆக்கம்   |   னு. அன்பு', options: ['(1) யு, டீ, னு, ஊ', '(2) யு, னு, டீ, ஊ', '(3) யு, னு, ஊ, டீ', '(4) னு, யு, டீ, ஊ'], ans: 2 },
+      { id: 'al2', num: 2, prompt: 'யு. உள்ளம்   |   டீ. உடும்பு   |   ஊ. உரிமை   |   னு. உவப்பு', options: ['(1) யு, ஊ, னு, டீ', '(2) டீ, ஊ, னு, யு', '(3) டீ, னு, ஊ, யு', '(4) னு, டீ, ஊ, யு'], ans: 1 },
+      { id: 'al3', num: 3, prompt: 'யு. சுற்றறிக்கை   |   டீ. மேலதிகாரி   |   ஊ. சிற்றூழியர்   |   னு. விடுதி', options: ['(1) ஊ, யு, டீ, னு', '(2) ஊ, டீ, யு, னு', '(3) யு, ஊ, டீ, னு', '(4) யு, ஊ, னு, டீ'], ans: 0 },
+      { id: 'al4', num: 4, prompt: 'யு. தர்மம்   |   டீ. சர்மம்   |   ஊ. கர்மம்   |   னு. ஓர்மம்', options: ['(1) னு, டீ, யு, ஊ', '(2) னு, டீ, ஊ, யு', '(3) னு, ஊ, டீ, யு', '(4) யு, னு, டீ, ஊ'], ans: 2 },
+      { id: 'al5', num: 5, prompt: 'யு. கண்மணி   |   டீ. கண்ணீர்   |   ஊ. கண்டல்   |   னு. கண்ணாடி', options: ['(1) யு, டீ, னு, ஊ', '(2) ஊ, யு, னு, டீ', '(3) யு, னு, டீ, ஊ', '(4) ஊ, னு, டீ, யு'], ans: 3 }
+    ];
+
+    const P4_IDIOMS = [
+      { id: 'id1', num: 1, prompt: 'கண்வளர்தல்', options: ['(1) நித்திரை செய்தல்', '(2) இறத்தல்', '(3) அறிவு உண்டாதல்', '(4) பின்வாங்குதல்'], ans: 0 },
+      { id: 'id2', num: 2, prompt: 'கால்பிடித்தல்', options: ['(1) ஆரம்பித்தல்', '(2) காலைப்பற்றிக் கெஞ்சுதல்', '(3) தடைப்படல்', '(4) மன்னிப்பு கேட்டல்'], ans: 1 },
+      { id: 'id3', num: 3, prompt: 'கை பிசைதல்', options: ['(1) அளவு கடத்தல்', '(2) வருந்துதல்', '(3) வேடிக்கை', '(4) செய்வதறியாது திகைத்தல்'], ans: 3 },
+      { id: 'id4', num: 4, prompt: 'செவி சாய்த்தல்', options: ['(1) கேட்பதற்கு இனிமையாக இருத்தல்', '(2) நல்லறிவு கூறல்', '(3) கேட்கப்படுதல்', '(4) இணங்கிக் கேட்டல்'], ans: 3 },
+      { id: 'id5', num: 5, prompt: 'தலைப்பாரம்', options: ['(1) பெருங்குழப்பம்', '(2) தலைக்கணம்', '(3) பிதற்றுதல்', '(4) வெளிவரல்'], ans: 1 }
+    ];
+
+    const P4_ANTONYMS = [
+      { id: 'an1', num: 1, prompt: 'அமைதி', options: ['1. குழப்பம்', '2. அட்டகாசம்', '3. போர்', '4. சாந்தம்'], ans: 0 },
+      { id: 'an2', num: 2, prompt: 'அர்த்தம்', options: ['1. பகாப்பதம்', '2. பதம்', '3. அனர்த்தம்', '4. பொருள்'], ans: 2 },
+      { id: 'an3', num: 3, prompt: 'அருமை', options: ['1. பெருமை', '2. எளிமை', '3. தருமை', '4. சிறுமை'], ans: 1 },
+      { id: 'an4', num: 4, prompt: 'அருள்', options: ['1. மருள்', '2. அவ்வருள்', '3. கருள்', '4. இருள்'], ans: 0 },
+      { id: 'an5', num: 5, prompt: 'அலர்தல்', options: ['1. அவ்வலர்தல்', '2. விரிதல்', '3. குவிதல்', '4. மலர்தல்'], ans: 2 }
+    ];
+
+    const P4_SYNONYMS = [
+      { id: 'sy1', num: 1, prompt: 'ஒட்பம்', options: ['(1) ஆடம்பரம்', '(2) துணிவு', '(3) பாதுகாப்பு', '(4) அறிவு'], ans: 3 },
+      { id: 'sy2', num: 2, prompt: 'அமர்', options: ['(1) அமைதி', '(2) அடைக்கலம்', '(3) போர்', '(4) முடிவு'], ans: 2 },
+      { id: 'sy3', num: 3, prompt: 'உடு', options: ['(1) முகடு', '(2) கடல்', '(3) நட்சத்திரம்', '(4) கிரகம்'], ans: 2 },
+      { id: 'sy4', num: 4, prompt: 'பூஞ்சோலை', options: ['(1) அடவி', '(2) உத்தியானம்', '(3) கானகம்', '(4) ஆயன்'], ans: 1 },
+      { id: 'sy5', num: 5, prompt: 'அரசாட்சி', options: ['(1) சனநாயகம்', '(2) ஒப்புரவு', '(3) கோண்மை', '(4) ஆட்சி'], ans: 2 }
+    ];
+
+    const P4_GRAMMAR = [
+      { id: 'gr1', num: 1, text: 'பந்தியின் மையக்கருத்து கட்டுரையின் தலைமைக் கருத்தின் ஒரு கூறாக அமைதல் வேண்டும்.', ans: 'சரி', note: 'இலக்கணப் பிழை இல்லை.' },
+      { id: 'gr2', num: 2, text: 'பதவிக்குரிய ஓய்வூதிய சம்பளம் தொடர்பாக அரசாங்கத்தினால் எதிர்காலத்தில் எடுக்கப்படும் கொள்கை அடிப்படையிலான தீர்மானங்களுக்கு உட்பட வேண்டும்.', ans: 'சரி', note: 'இலக்கணப் பிழை இல்லை.' },
+      { id: 'gr3', num: 3, text: 'அரச சேவை ஆணைக்குழுவின் செயற்பாட்டு ஒழுங்கு விதிமுறைகளுக்கும் இலங்கை ஜனநாயக சோசலிசக் குடியரசின் தாபன விதிக்கோவைக்கும் அரச நிதி ஒழுங்குகளுக்கும் திணைக்களத்திள் ஏனைய கட்டளைகளுக்கும் இந்நியமனம் உட்பட்டிருக்கும்.', ans: 'பிழை', note: '"திணைக்களத்திள்" என்பது பிழை → "திணைக்களத்தின்" என அமைய வேண்டும்.' },
+      { id: 'gr4', num: 4, text: 'பத்தொன்பதாம் இருபதாம் நூற்றாண்டுகளில் தமிழ் மொழிக்கு ஆக்கம் தந்த பெரியார்கள் மிகச்சிலரே.', ans: 'சரி', note: 'இலக்கணப் பிழை இல்லை.' },
+      { id: 'gr5', num: 5, text: 'உலகம் இனிது நடைபெறுவதற்கும் மக்கள் உயர் நலமுறுதற்கும் இலட்சியங்கள் கருவியாகின்றது.', ans: 'பிழை', note: 'எழுவாய் பன்மை ("இலட்சியங்கள்") → பயனிலை "கருவியாகின்றன" என அமைய வேண்டும்.' }
+    ];
+
+    const P4_PRECIS_PASSAGE = `உலக வாழ்வின் நெளிவு சுழிவுகளையும், வாழ்க்கைப் பிரச்சினைகளின் காரணங்கள் தாற்பரியங்களையும் இலக்கியங்களின் வாயிலாக உணர்த்த முடியும். உலகினைச் செவ்வனே புரிந்து கொள்ளவும், ஆரோக்கியமான உணர்வுகளையும் பெறுமதி வாய்ந்த அனுபவங்களையும் பெருக்கவும், வாழ்க்கையில் நம்பிக்கையினையும் உற்சாகத்தினையும் ஊட்டவும் இலக்கியங்கள் உதவும்.
+
+இன்றைய சமூகப் பிரச்சனையைத் தீர்க்க இலக்கியத்தினால் இயலுமா என்று சிலர் கேட்கலாம். அந்தப் பொறுப்பினை இலக்கியம் எடுத்தல் இயலாததேயாயினும் பிரச்சினைகள் பலவற்றைத் தோற்றுவித்தவனும் எதிர்நோக்குபவனும் தீர்க்க வேண்டியவனுமாகிய மனிதனது உள்ளத்தின் மீதும் செல்வாக்குச் செலுத்துதல் இலக்கியத்துக்குச் சாத்தியமானதே. உயிரியல் தேவைகளால் நிர்ணயிக்கப்படும் விலங்குகளின் நடத்தையைப் போலன்றி மனிதரது உறவுகளும் நடத்தைகளும் மனதினால் தீர்மானிக்கப்படுகின்றன. அந்த மனதினை நெகிழ்த்தவும் பதப்படுத்தவும் மாற்றவும் இலக்கியத்தினால் ஓரளவுக்கேனும் இயலும். மனித சமூகம் பின்னல்கள் மிகுந்ததாக இருந்தாலும் விருத்தியடையும் வாய்ப்பினை மிகுதியாகக் கொண்டது. அவ்வாறு மனித சமுதாயம் ஈட்டிய வளர்ச்சியில் இலக்கியத்துக்கும் பங்குண்டு. பல முரண்பாடுகளுக்கு மத்தியிலும் சில விழுமியங்களையும் நியமங்களையும் பேணும் ஆர்வம் கொண்டதே மனித சமூகம். அது ஒதுக்க வேண்டியவற்றை ஒதுக்கியும் ஏற்க வேண்டியவற்றை ஏற்றும் வந்துள்ளது. உலகப் புரிந்துணர்வை, சமூக நலன் பேணும் ஆர்வத்தை, அழகியல் விருப்பினை இலக்கியம் மெல்ல மெல்ல வளர்த்து வந்தவாற்றினை அறிந்து கொள்ள முடியும்.`;
+
+    const P4_COMP_PASSAGE = `மக்கள் மயப்படுத்தப்படும் அமைப்புக்களின் உரிமையை, தொழிலாளர் நேரடியாகக் கொண்டிருக்க வேண்டும் என்பது அரசாங்கத்தின் நோக்கமாகும். இதனை அடிப்படையாகக் கொண்டே, மொத்த பங்குகளில் 10 சதவீதம் தொழிலாளர்களுக்கு அன்பளிப்பாக வழங்கப்படுகின்றது. இந்தப் பங்குகளின் உரிமை சம்பந்தமாக, எவ்வித கட்டுப்பாடுகளும் விதிக்கப்படுவதில்லை. பங்கிலாபம் மூலதன இலாபம் போன்ற நன்மைகளை அவர்கள் பெறுவார்கள். மக்கள் மயப்படுத்தல் என்ற கொள்கை பலனளிக்க வேண்டுமானால், அதிக எண்ணிக்கையான அரச நிறுவனங்களின் உரிமை, பரவலாக்கப்பட வேண்டும் என்பது அரசாங்கத்தின் பிரதான நோக்கமாகும். தொழிலாளர்கள் பெறுகின்ற பங்குரிமையைத் தவிர, ஒரு குறிப்பிட்டளவு பங்குகள், பொது விற்பனையின் மூலம் இலங்கையராயுள்ள தனியார் முதலீட்டாளருக்கு விற்பனைக்கு வழங்கப்படுகின்றன. தொழிலாளர்கள் சொந்தமாகப் பங்குகளைக் கொண்டிருத்தல், இத்தகைய பங்கு விற்பனைகள் மூலதன சந்தைக்கு உத்வேகம் அளிப்பது மாத்திரமல்லாமல், அதிக எண்ணிக்கையான மக்களிடம் இருந்து கோரிக்கைகளையும் பெற்றுள்ளன. சிலோன் ஒக்சிஜன் லிமிட்டெட், பூகொட டெக்ஸ்டைல் லங்கா லிமிட்டெட் என்பவற்றின் பங்குகள் பெருமளவு கிராமிய நகர்ப்புறங்களிலிருந்து பலதரப்பட்ட முதலீட்டாளர்களைக் கவர்ந்துள்ளன.`;
+
+    const P4_COMP_QS = [
+      { id: 'cm1', num: 1, text: 'அரசின் நோக்கம் சகல அமைப்புக்களின் உரிமையை மக்கள் மயப்படுத்தலாகும்.', ans: 'இல்லை' },
+      { id: 'cm2', num: 2, text: 'மக்கள் மயப்படுத்தும் அமைப்புக்களின் பங்குகளில் 10 சதவீதம் தொழிலாளர்களுக்கு அன்பளிப்பாக வழங்கப்படுகிறது.', ans: 'ஆம்' },
+      { id: 'cm3', num: 3, text: 'அமைப்புகளின் பங்குதாரர்களான முதலாளிகளுக்கு, உரிமை தொடர்பில் கட்டுப்பாடுகள் விதிக்கப்படுவதில்லை.', ans: 'இல்லை' },
+      { id: 'cm4', num: 4, text: 'அரசின் பிரதான நோக்கம் நிறுவன உரிமையைப் பரவலாக அமைச்சுக்களிடம் கையளிப்பதாகும்.', ans: 'இல்லை' },
+      { id: 'cm5', num: 5, text: 'பங்கிலாபம், மூலதனலாபம் போன்ற நன்மைகளைப் பெறுவது அரசாங்கமாகும்.', ans: 'இல்லை' },
+      { id: 'cm6', num: 6, text: 'பொது விற்பனை மூலம் இந்நாட்டுப் பிரஜையான தனியார் முதலீட்டாளர்க்கு குறித்தளவு பங்குகள் வழங்கப்படுகின்றன.', ans: 'ஆம்' },
+      { id: 'cm7', num: 7, text: 'மூலதனச் சந்தைக்கு உத்வேகம் அளிக்கும் செயற்பாடுகளில் பொதுமக்கள் பங்குகளைப் பெறுவதும் ஒன்றாகும்.', ans: 'ஆம்' },
+      { id: 'cm8', num: 8, text: 'பூகொட உற்பத்திப் பொருட்கள் பலதரப்பட்டவர்களையும் கவர்ந்துள்ளன.', ans: 'இல்லை' }
+    ];
+
+    // =========================================================================
+    // 2. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'ousl_2025_llb_model_paper_state_v1';
+
+    function defaultState() {
+      return {
+        activeTab: 'p1',
+        mode: 'exam', // 'exam' | 'practice'
+        timers: { p1: 3600, p2: 3600, p3: 3600, p4: 3600 },
+        submitted: { p1: false, p2: false, p3: false, p4: false },
+        flagged: { p1: {}, p2: {}, p3: {}, p4: {} },
+        checked: { p1: {}, p2: {}, p3: {}, p4: {} },
+        answers: {
+          p1: {}, // { 1: 0, ... }
+          p2: {}, // { 1: 2, ..., 21: 'S. Jaishankar' }
+          p3: { mcq: {}, cloze: {}, essayTopic: 'A', essayText: '' },
+          p4: { mcq: {}, grammar: {}, comp: {}, precisTitle: '', precisText: '', essayText: '' }
+        }
+      };
+    }
+
+    let state = defaultState();
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...defaultState(), ...parsed };
+          state.answers = { ...defaultState().answers, ...(parsed.answers || {}) };
+          state.answers.p3 = { ...defaultState().answers.p3, ...(parsed.answers?.p3 || {}) };
+          state.answers.p4 = { ...defaultState().answers.p4, ...(parsed.answers?.p4 || {}) };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    function countWords(str) {
+      const cleaned = (str || '').trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function countParagraphs(str) {
+      const cleaned = (str || '').trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    }
+
+    function showConfirm(title, msg, onOk) {
+      $('confirmTitle').textContent = title;
+      $('confirmMessage').textContent = msg;
+      $('confirmModal').classList.remove('hidden');
+      const close = () => {
+        $('confirmModal').classList.add('hidden');
+        $('confirmOkBtn').onclick = null;
+        $('confirmCancelBtn').onclick = null;
+      };
+      $('confirmCancelBtn').onclick = close;
+      $('confirmOkBtn').onclick = () => { close(); onOk(); };
+    }
+
+    // =========================================================================
+    // 3. INDEPENDENT 60-MIN TIMER PER PAPER
+    // =========================================================================
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      const secs = state.timers[state.activeTab];
+      $('timerDisplay').textContent = formatTime(secs);
+      $('timerDisplay').classList.toggle('text-rose-400', secs <= 300);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      $('timerToggleBtn').textContent = 'Start';
+      $('timerToggleBtn').className = 'px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold transition';
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        pauseTimer();
+      } else {
+        timerRunning = true;
+        $('timerToggleBtn').textContent = 'Pause';
+        $('timerToggleBtn').className = 'px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-900 text-xs font-bold transition';
+        timerInterval = setInterval(() => {
+          const tab = state.activeTab;
+          if (state.timers[tab] > 0) {
+            state.timers[tab]--;
+            updateTimerDisplay();
+            if (state.timers[tab] % 5 === 0) saveState();
+          } else {
+            pauseTimer();
+            if (!state.submitted[tab]) submitCurrentPaper();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetCurrentTimer() {
+      pauseTimer();
+      state.timers[state.activeTab] = 3600;
+      updateTimerDisplay();
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. SVG DIAGRAMS (PAPER I: BAR CHART & VENN DIAGRAM)
+    // =========================================================================
+    function buildBarChartSVG() {
+      const years = [2020, 2021, 2022, 2023, 2024, 2025];
+      const subA = [20, 40, 45, 50, 70, 75];
+      const subB = [30, 60, 65, 70, 80, 85];
+      const chartH = 220;
+      const baseY = 250;
+      const startX = 68;
+      const groupW = 86;
+
+      let gridLines = '';
+      for (let v = 0; v <= 100; v += 10) {
+        const y = baseY - (v / 100) * chartH;
+        gridLines += `
+          <line x1="56" y1="${y}" x2="585" y2="${y}" stroke="${v === 0 ? '#334155' : '#cbd5e1'}" stroke-width="${v === 0 ? '2' : '1'}" ${v > 0 ? 'stroke-dasharray="4 3"' : ''}/>
+          <text x="48" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#475569">${v}</text>
+        `;
+      }
+
+      let bars = '';
+      years.forEach((yr, i) => {
+        const gx = startX + i * groupW;
+        const hA = (subA[i] / 100) * chartH;
+        const hB = (subB[i] / 100) * chartH;
+        const yA = baseY - hA;
+        const yB = baseY - hB;
+        bars += `
+          <rect class="svg-bar" data-tip="${yr} — Subject A: ${subA[i]} marks" x="${gx}" y="${yA}" width="26" height="${hA}" rx="3" fill="#1e3a8a" stroke="#0f172a" stroke-width="1"/>
+          <text x="${gx + 13}" y="${yA - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">${subA[i]}</text>
+          <rect class="svg-bar" data-tip="${yr} — Subject B: ${subB[i]} marks" x="${gx + 29}" y="${yB}" width="26" height="${hB}" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1"/>
+          <text x="${gx + 42}" y="${yB - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">${subB[i]}</text>
+          <text x="${gx + 28}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${yr}</text>
+        `;
+      });
+
+      return `
+        <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 relative">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-4 text-xs font-bold">
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-blue-900 inline-block"></span> Subject A</span>
+              <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-600 inline-block"></span> Subject B</span>
+            </div>
+            <span id="barChartTooltip" class="text-xs font-semibold text-navy-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg">
+              Hover over any bar to inspect exact marks
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 600 295" class="w-full max-w-2xl mx-auto h-auto">
+              <text x="16" y="145" transform="rotate(-90 16 145)" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">No. of Marks</text>
+              <line x1="56" y1="25" x2="56" y2="${baseY}" stroke="#334155" stroke-width="2"/>
+              ${gridLines}
+              ${bars}
+              <text x="320" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Years</text>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildVennSVG() {
+      return `
+        <div class="mt-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col md:flex-row items-center justify-center gap-6">
+          <svg viewBox="0 0 420 310" class="w-full max-w-md h-auto">
+            <!-- Circle: Teachers -->
+            <circle cx="170" cy="160" r="128" fill="rgba(56, 189, 248, 0.12)" stroke="#0284c7" stroke-width="2.5"/>
+            <!-- Right Triangle: Lawyers -->
+            <polygon points="75,20 75,225 385,225" fill="rgba(245, 158, 11, 0.12)" stroke="#b45309" stroke-width="2.5"/>
+            <!-- Rectangle: Doctors -->
+            <rect x="215" y="95" width="170" height="130" fill="rgba(16, 185, 129, 0.12)" stroke="#047857" stroke-width="2.5"/>
+            <!-- Exact Numbers matching PDF -->
+            <text x="86" y="54" font-size="22" font-weight="800" fill="#0f172a">1</text>
+            <text x="188" y="80" font-size="22" font-weight="800" fill="#0f172a">3</text>
+            <text x="140" y="160" font-size="22" font-weight="800" fill="#0f172a">5</text>
+            <text x="255" y="132" font-size="22" font-weight="800" fill="#0f172a">4</text>
+            <text x="335" y="155" font-size="22" font-weight="800" fill="#0f172a">7</text>
+            <text x="242" y="196" font-size="22" font-weight="800" fill="#0f172a">6</text>
+            <text x="308" y="213" font-size="22" font-weight="800" fill="#0f172a">2</text>
+            <text x="155" y="266" font-size="22" font-weight="800" fill="#0f172a">8</text>
+          </svg>
+          <div class="bg-white rounded-xl p-4 border border-slate-200 text-xs sm:text-sm space-y-2.5 w-full md:w-64 shrink-0">
+            <h4 class="font-bold text-navy-900 border-b border-slate-100 pb-1.5">Legend / குறியீடுகள்</h4>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-sm bg-amber-100 border-2 border-amber-700 shrink-0"></span>
+              <span><strong>Triangle (முக்கோணம்):</strong> Lawyers (வழக்கறிஞர்கள்)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-sm bg-emerald-100 border-2 border-emerald-700 shrink-0"></span>
+              <span><strong>Rectangle (செவ்வகம்):</strong> Doctors (மருத்துவர்கள்)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full bg-sky-100 border-2 border-sky-600 shrink-0"></span>
+              <span><strong>Circle (வட்டம்):</strong> Teachers (ஆசிரியர்கள்)</span>
+            </div>
+            <div class="pt-1.5 border-t border-slate-100 font-bold text-navy-800">
+              Total Members = 40
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDERING ALL 4 PAPERS
+    // =========================================================================
+    function renderPaperHeader(title, subtitle, timeText) {
+      return `
+        <div class="bg-navy-800 text-white rounded-2xl p-5 shadow-sm border border-navy-700">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">LL.B ENTRANCE 2024/25</div>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">${title}</h2>
+              <p class="text-xs text-slate-300 mt-0.5">${subtitle}</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-amber-400">
+              Time: ${timeText} • Answer All the questions.
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMCQCard({ paper, qKey, label, text, options, selected, flagged, showFeedback, isCorrect, correctIndex }) {
+      const cardId = `card-${paper}-${qKey}`;
+      return `
+        <div id="${cardId}" class="scroll-mt-40 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="px-2.5 py-1 rounded-xl bg-navy-800 text-white font-bold text-xs">${label}</span>
+            <button type="button" data-flag-paper="${paper}" data-flag-key="${qKey}"
+              class="flag-btn text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${flagged ? 'bg-amber-100 text-amber-800 border-amber-400' : 'border-slate-200 text-slate-500 hover:bg-amber-50'}">
+              ⚑ ${flagged ? 'Flagged' : 'Flag'}
+            </button>
+          </div>
+          <div class="text-sm sm:text-base font-semibold text-navy-900 whitespace-pre-line leading-relaxed">${text}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            ${options.map((opt, idx) => {
+              let cls = 'border-slate-200 bg-slate-50/70 hover:bg-navy-50 hover:border-navy-300 text-slate-800';
+              let badge = '';
+              if (showFeedback) {
+                if (idx === correctIndex) {
+                  cls = 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                  badge = '✓';
+                } else if (selected === idx) {
+                  cls = 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                  badge = '✗';
+                }
+              } else if (selected === idx) {
+                cls = 'border-navy-800 bg-navy-800 text-white font-semibold';
+              }
+              return `
+                <button type="button" data-mcq-paper="${paper}" data-mcq-key="${qKey}" data-mcq-opt="${idx}"
+                  class="mcq-opt text-left px-4 py-3 rounded-xl border text-sm transition flex items-center justify-between gap-2 ${cls}">
+                  <span>${opt}</span>
+                  <span class="font-bold">${badge}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${state.mode === 'practice' && !state.submitted[paper] ? `
+            <div class="mt-3">
+              <button type="button" data-check-paper="${paper}" data-check-key="${qKey}" class="practice-check-btn px-3 py-1.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">
+                Check Answer
+              </button>
+            </div>
+          ` : ''}
+          ${showFeedback ? `
+            <div class="mt-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}">
+              ${isCorrect ? '✓ Correct!' : `✗ Incorrect — Correct Answer: ${options[correctIndex]}`}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // --- Render Paper 1 ---
+    function renderPaper1() {
+      const container = $('paper-p1');
+      let html = renderPaperHeader('Paper I — General Intelligence (IQ)', '25 Questions • Bilingual (English & Tamil)', '1 hour');
+
+      P1_SECTIONS.forEach(sec => {
+        html += `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900 mb-1.5">${sec.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${sec.instruction}</p>
+            ${sec.hasBarChart ? buildBarChartSVG() : ''}
+            ${sec.hasVenn ? buildVennSVG() : ''}
+          </div>
+        `;
+        sec.qIds.forEach(id => {
+          const q = P1_QUESTIONS.find(x => x.id === id);
+          const sel = state.answers.p1[id];
+          const showFb = state.submitted.p1 || (state.mode === 'practice' && state.checked.p1[id]);
+          html += renderMCQCard({
+            paper: 'p1', qKey: String(id), label: `Q${id}`, text: q.text, options: q.options,
+            selected: sel, flagged: !!state.flagged.p1[id], showFeedback: showFb,
+            isCorrect: sel === q.ans, correctIndex: q.ans
+          });
+        });
+      });
+
+      container.innerHTML = html;
+
+      // Bar chart hover tooltips
+      container.querySelectorAll('.svg-bar').forEach(bar => {
+        bar.addEventListener('mouseenter', () => {
+          const tip = $('barChartTooltip');
+          if (tip) tip.textContent = bar.dataset.tip;
+        });
+      });
+    }
+
+    // --- Render Paper 2 ---
+    function isP2ShortCorrect(q, userVal) {
+      const v = (userVal || '').trim().toLowerCase();
+      if (!v) return false;
+      return q.keywords.some(kw => v.includes(kw));
+    }
+
+    function renderPaper2() {
+      const container = $('paper-p2');
+      let html = renderPaperHeader('Paper II — General Knowledge', '40 Questions (2.5 marks each) • Part A: 20 MCQs + Part B: 20 Short Answers', '1 hour');
+
+      html += `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm sm:text-base font-bold text-navy-900">Part A: Questions 1 to 20 (2.5 marks for each question)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">For each of the questions from No. 1 to 20, select the correct or the most appropriate answer.</p>
+        </div>
+      `;
+
+      P2_MCQS.forEach(q => {
+        const sel = state.answers.p2[q.id];
+        const showFb = state.submitted.p2 || (state.mode === 'practice' && state.checked.p2[q.id]);
+        html += renderMCQCard({
+          paper: 'p2', qKey: String(q.id), label: `Q${q.id}`, text: q.text, options: q.options,
+          selected: sel, flagged: !!state.flagged.p2[q.id], showFeedback: showFb,
+          isCorrect: sel === q.ans, correctIndex: q.ans
+        });
+      });
+
+      html += `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm sm:text-base font-bold text-navy-900">Part B: Questions 21 to 40 (Short Answer)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Write the answer for each of the questions from No 21 to 40 on the line provided. / 21 முதல் 40 வரையிலான கேள்விகளுக்கான பதில்களை கொடுக்கப்பட்ட வரிகளில் எழுதவும்.</p>
+        </div>
+      `;
+
+      P2_SHORTS.forEach(q => {
+        const val = state.answers.p2[q.id] || '';
+        const showFb = state.submitted.p2 || (state.mode === 'practice' && state.checked.p2[q.id]);
+        const ok = isP2ShortCorrect(q, val);
+        const flagged = !!state.flagged.p2[q.id];
+        html += `
+          <div id="card-p2-${q.id}" class="scroll-mt-40 bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-xl bg-navy-800 text-white font-bold text-xs">Q${q.id}</span>
+              <button type="button" data-flag-paper="p2" data-flag-key="${q.id}"
+                class="flag-btn text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${flagged ? 'bg-amber-100 text-amber-800 border-amber-400' : 'border-slate-200 text-slate-500 hover:bg-amber-50'}">
+                ⚑ ${flagged ? 'Flagged' : 'Flag'}
+              </button>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-navy-900 whitespace-pre-line leading-relaxed">${q.text}</div>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <input type="text" data-p2-short="${q.id}" value="${val.replace(/"/g, '&quot;')}" ${state.submitted.p2 ? 'disabled' : ''}
+                placeholder="Type your answer here..."
+                class="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm font-medium text-navy-900" />
+              ${state.mode === 'practice' && !state.submitted.p2 ? `
+                <button type="button" data-check-paper="p2" data-check-key="${q.id}" class="practice-check-btn px-3.5 py-2.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">
+                  Check Answer
+                </button>
+              ` : ''}
+            </div>
+            ${showFb ? `
+              <div class="mt-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}">
+                <strong>${ok ? '✓ Matched!' : 'Model Answer:'}</strong> ${q.model}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // --- Render Paper 3 (English) ---
+    function renderPaper3() {
+      const container = $('paper-p3');
+      let html = renderPaperHeader('Paper IV — English Language Test', 'Part I: Reading (30 Marks) • Part II: Cloze (30 Marks) • Part III: Essay (40 Marks)', '1 hour');
+
+      // Part I Passage (Collapsible)
+      html += `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-navy-900">I. Reading Comprehension (2 marks × 15 = 30 marks)</h3>
+              <p class="text-xs text-slate-600">Read the following text carefully and select the correct answer for all questions given below.</p>
+            </div>
+            <button type="button" id="toggleP3PassageBtn" class="px-3 py-1.5 rounded-xl bg-navy-800 text-white text-xs font-bold hover:bg-navy-700 transition">
+              Collapse / Expand Passage
+            </button>
+          </div>
+          <div id="p3PassageBody" class="p-5 space-y-3 text-sm text-slate-700 leading-relaxed max-h-[420px] overflow-y-auto">
+            ${P3_PASSAGE.map(p => `<p>${p}</p>`).join('')}
+          </div>
+        </div>
+      `;
+
+      // Part I 15 MCQs
+      P3_MCQS.forEach(q => {
+        const key = `m${q.id}`;
+        const sel = state.answers.p3.mcq[q.id];
+        const showFb = state.submitted.p3 || (state.mode === 'practice' && state.checked.p3[key]);
+        html += renderMCQCard({
+          paper: 'p3', qKey: key, label: `Part I • Q${q.id}`, text: q.text, options: q.options,
+          selected: sel, flagged: !!state.flagged.p3[key], showFeedback: showFb,
+          isCorrect: sel === q.ans, correctIndex: q.ans
+        });
+      });
+
+      // Part II Cloze Passage with 15 Inline Dropdowns
+      const selHtml = (n) => {
+        const item = P3_CLOZE[n - 1];
+        const val = state.answers.p3.cloze[n] || '';
+        const showFb = state.submitted.p3 || (state.mode === 'practice' && state.checked.p3.clozeAll);
+        const ok = val === item.ans;
+        let cls = 'border-slate-300 bg-amber-50/70 text-navy-900';
+        if (showFb) cls = ok ? 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900' : 'border-2 border-rose-500 bg-rose-50 text-rose-900';
+        return `
+          <span class="inline-flex items-center gap-1 mx-0.5 my-0.5">
+            <span class="text-xs font-bold text-navy-700">(${n})</span>
+            <select data-p3-cloze="${n}" ${state.submitted.p3 ? 'disabled' : ''}
+              class="px-2 py-1 rounded-lg border text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-400 ${cls}">
+              <option value="">-- select --</option>
+              ${item.opts.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+            ${showFb && !ok ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">${item.ans}</span>` : ''}
+          </span>
+        `;
+      };
+
+      html += `
+        <div id="card-p3-cloze" class="scroll-mt-40 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-navy-900">II. Fill in the Blanks (2 × 15 = 30 Marks)</h3>
+              <p class="text-xs text-slate-600">Fill in the blanks in the following paragraph by choosing the appropriate word from the dropdown in front of each blank.</p>
+            </div>
+            ${state.mode === 'practice' && !state.submitted.p3 ? `
+              <button type="button" data-check-paper="p3" data-check-key="clozeAll" class="practice-check-btn px-3.5 py-1.5 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">
+                Check All 15 Blanks
+              </button>
+            ` : ''}
+          </div>
+          <div class="text-sm sm:text-base text-slate-800 leading-loose space-y-3">
+            <p>The judicial system of Sri Lanka is ${selHtml(1)} of the oldest legal systems in South Asia, shaped by Roman-Dutch law, English common law, and local customs. The Constitution is the ${selHtml(2)} law of the country, and it guarantees the ${selHtml(3)} of the judiciary. The legal system operates ${selHtml(4)} a framework that ensures justice, fairness, and the rule of law.</p>
+            <p>Sri Lanka's judiciary is divided ${selHtml(5)} several tiers. At the top is the Supreme Court, ${selHtml(6)} has the power to interpret the Constitution and hear fundamental rights cases. Below it is the Court of Appeal, which hears appeals ${selHtml(7)} lower courts. The High Courts, District Courts, Magistrates' Courts, and Primary Courts form the rest ${selHtml(8)} the structure.</p>
+            <p>Judges are appointed ${selHtml(9)} the President of Sri Lanka, often on the recommendation of the Judicial Service Commission. The judiciary is expected to act ${selHtml(10)} without bias or political influence. Courts deal with both civil and criminal cases, and special courts, such as the Commercial High Court, handle matters ${selHtml(11)} to business and commerce.</p>
+            <p>The Attorney General's Department plays a key role in prosecuting criminal cases ${selHtml(12)} behalf of the state. Lawyers in Sri Lanka must be admitted to the Bar and ${selHtml(13)} under the Code of Professional Conduct. Legal education is provided by institutions like the Sri Lanka Law College and several state universities.</p>
+            <p>The judicial system is also responsible ${selHtml(14)} protect human rights and uphold democratic values. In recent years, there have been calls ${selHtml(15)} greater transparency and reforms to improve public confidence in the legal process.</p>
+          </div>
+        </div>
+      `;
+
+      // Part III Essay
+      const topic = state.answers.p3.essayTopic || 'A';
+      const eText = state.answers.p3.essayText || '';
+      const wCount = countWords(eText);
+      const pCount = countParagraphs(eText);
+      const wcColor = wCount > 225 ? 'bg-amber-100 text-amber-800 border-amber-300' : (wCount >= 180 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-700 border-slate-300');
+
+      html += `
+        <div id="card-p3-essay" class="scroll-mt-40 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">III. Essay Writing (40 Marks)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Write two paragraphs of not more than 200–225 words on one of the topics given below. Grammar, spelling, vocabulary and logical presentation of facts will be considered when awarding marks.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="cursor-pointer rounded-2xl p-4 border-2 transition ${topic === 'A' ? 'border-amber-500 bg-amber-50/40' : 'border-slate-200 bg-slate-50/60'}">
+              <div class="flex items-center gap-2 mb-2">
+                <input type="radio" name="p3EssayTopic" value="A" ${topic === 'A' ? 'checked' : ''} class="accent-amber-600 w-4 h-4"/>
+                <span class="font-bold text-navy-900 text-sm">Topic A</span>
+              </div>
+              <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1">
+                <li>A sustainable economic development approach creates space for environmental conservation alongside economic growth.</li>
+                <li>Development projects should be based on thorough feasibility studies to minimize environmental damage.</li>
+                <li>By meeting the needs of the present generation while protecting natural resources for future generations, the benefits of a green economy can be enjoyed by everyone.</li>
+              </ul>
+            </label>
+
+            <label class="cursor-pointer rounded-2xl p-4 border-2 transition ${topic === 'B' ? 'border-amber-500 bg-amber-50/40' : 'border-slate-200 bg-slate-50/60'}">
+              <div class="flex items-center gap-2 mb-2">
+                <input type="radio" name="p3EssayTopic" value="B" ${topic === 'B' ? 'checked' : ''} class="accent-amber-600 w-4 h-4"/>
+                <span class="font-bold text-navy-900 text-sm">Topic B</span>
+              </div>
+              <ul class="list-disc pl-5 text-xs text-slate-700 space-y-1">
+                <li>Due to various reasons, there is a possibility that the current world conflicts will lead to a future nuclear war and there are also past events.</li>
+                <li>The horrendous damage that can happen in the future will affect the entire world.</li>
+                <li>Despite international laws and treaties, nations and organizations must take new steps to prevent a future nuclear war.</li>
+              </ul>
+            </label>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-navy-800">Your Essay (2 Paragraphs • Target: 200–225 words)</span>
+              <div class="flex items-center gap-2">
+                <span id="p3WordCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full border ${wcColor}">Words: ${wCount} / 225</span>
+                <span id="p3ParaCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full border bg-navy-50 text-navy-800 border-navy-200">Paragraphs: ${pCount} / 2</span>
+              </div>
+            </div>
+            <textarea id="p3EssayArea" rows="10" placeholder="Write your two-paragraph essay here..."
+              class="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm leading-relaxed">${eText}</textarea>
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+
+      const toggleBtn = $('toggleP3PassageBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          $('p3PassageBody').classList.toggle('hidden');
+        });
+      }
+    }
+
+    // --- Render Paper 4 (Tamil) ---
+    function renderPaper4() {
+      const container = $('paper-p4');
+      let html = renderPaperHeader('Paper IV — Tamil Language Test (தமிழ் மொழிப் பரீட்சை)', 'எழுத்து வழு • அகர வரிசை • மரபுச்சொற்றொடர் • எதிர்க்கருத்து • ஒத்த கருத்து • இலக்கணம் • சுருக்கம் • வாசிப்பு • கட்டுரை', '1 hour');
+
+      const renderTamilMCQGroup = (title, instruction, items, prefix) => {
+        let s = `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">${title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${instruction}</p>
+          </div>
+        `;
+        items.forEach(item => {
+          const sel = state.answers.p4.mcq[item.id];
+          const showFb = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[item.id]);
+          s += renderMCQCard({
+            paper: 'p4', qKey: item.id, label: `${prefix} ${item.num}`,
+            text: item.prompt || `வினா ${item.num}`, options: item.options,
+            selected: sel, flagged: !!state.flagged.p4[item.id], showFeedback: showFb,
+            isCorrect: sel === item.ans, correctIndex: item.ans
+          });
+        });
+        return s;
+      };
+
+      html += renderTamilMCQGroup('1. எழுத்து வழுவுடைய சொல் (வினாக்கள் 1–5)', 'பின்வரும் ஒவ்வொரு வினாவிலும் தரப்பட்டுள்ள சொற்களுள் ஒரு சொல் மாத்திரம் எழுத்து வழுவுடன் காணப்படுகின்றது. அச்சொல்லை இனங்கண்டு தெரிவு செய்க.', P4_SPELLING, 'எழுத்து');
+      html += renderTamilMCQGroup('2. அகர வரிசை ஒழுங்கு (வினாக்கள் 1–5)', 'பின்வரும் வினாக்களில் தரப்பட்டுள்ள சொற்களின் அகர வரிசை ஒழுங்கைத் திருத்தமாகக் காட்டும் விடையைத் தெரிவு செய்க.', P4_ALPHA, 'அகர வரிசை');
+      html += renderTamilMCQGroup('3. மரபுச்சொற்றொடர்கள் (வினாக்கள் 1–5)', 'பின்வரும் வினாக்களில் தரப்பட்டுள்ள மரபுச்சொற்றொடர்கள் ஒவ்வொன்றும் தரும் சரியான கருத்தை தெரிவு செய்க.', P4_IDIOMS, 'மரபு');
+      html += renderTamilMCQGroup('4. எதிர்க்கருத்துச் சொல் (வினாக்கள் 1–5)', 'பின்வரும் ஒவ்வொரு வினாவுக்குமுரிய எதிர்க்கருத்துச் சொல்லைத் தெரிவுசெய்க.', P4_ANTONYMS, 'எதிர்க்கருத்து');
+      html += renderTamilMCQGroup('5. ஒத்த கருத்துச் சொல் (வினாக்கள் 1–5)', 'பின்வரும் வினாக்களில் தரப்பட்டுள்ள சொற்கள் ஒவ்வொன்றினதும் ஒத்த கருத்தை தெரிவு செய்க.', P4_SYNONYMS, 'ஒத்த கருத்து');
+
+      // 6. Grammar (சரி / பிழை)
+      html += `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm sm:text-base font-bold text-navy-900">6. இலக்கணப் பிழை — சரி / பிழை (வினாக்கள் 1–5)</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">கீழே தரப்பட்டுள்ள வாக்கியங்களில் இலக்கணப் பிழைகள் எவையுமற்று காணப்படும் வாக்கியமாயின் "சரி" எனவும், இலக்கணப் பிழைகள் காணப்படும் வாக்கியமாயின் "பிழை" எனவும் தெரிவு செய்க.</p>
+        </div>
+      `;
+      P4_GRAMMAR.forEach(item => {
+        const sel = state.answers.p4.grammar[item.id];
+        const showFb = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[item.id]);
+        const ok = sel === item.ans;
+        html += `
+          <div id="card-p4-${item.id}" class="scroll-mt-40 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-xl bg-navy-800 text-white font-bold text-xs">இலக்கணம் ${item.num}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-navy-900 leading-relaxed">${item.text}</p>
+            <div class="flex flex-wrap items-center gap-3 mt-3">
+              ${['சரி', 'பிழை'].map(choice => {
+                let cls = 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-navy-50';
+                if (showFb) {
+                  if (choice === item.ans) cls = 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                  else if (sel === choice) cls = 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                } else if (sel === choice) {
+                  cls = 'border-navy-800 bg-navy-800 text-white font-bold';
+                }
+                return `<button type="button" data-p4-gram="${item.id}" data-val="${choice}" class="px-5 py-2 rounded-xl border text-sm transition ${cls}">${choice}</button>`;
+              }).join('')}
+              ${state.mode === 'practice' && !state.submitted.p4 ? `
+                <button type="button" data-check-paper="p4" data-check-key="${item.id}" class="practice-check-btn px-3 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">சரிபார்</button>
+              ` : ''}
+            </div>
+            ${showFb ? `
+              <div class="mt-3 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                <strong>${ok ? '✓ சரி!' : `✗ பிழை — சரியான விடை: ${item.ans}`}</strong> (${item.note})
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      // 7. Précis (சுருக்கம் எழுதுதல்)
+      const origWords = countWords(P4_PRECIS_PASSAGE);
+      const targetPrecis = Math.round(origWords / 3);
+      const pWords = countWords(state.answers.p4.precisText);
+      html += `
+        <div id="card-p4-precis" class="scroll-mt-40 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">7. சுருக்கம் எழுதுதல் (Précis Writing)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">பின்வரும் உரைப்பகுதியை வாசித்து அதன் சாராம்சத்தை மூன்றில் ஒரு பகுதியாகச் சுருக்கி எழுதுக. சுருக்கத்துக்குப் பொருத்தமான தலையங்கம் இடுக. சுருக்கத்தின் இறுதியில் சொற்களின் எண்ணிக்கையைக் குறிப்பிடுக.</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm text-slate-800 leading-relaxed whitespace-pre-line">${P4_PRECIS_PASSAGE}</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300">மூல உரைச் சொற்கள்: ~${origWords}</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">இலக்கு (1/3): ~${targetPrecis} சொற்கள்</span>
+            <span id="p4PrecisWordBadge" class="px-2.5 py-1 rounded-full bg-navy-50 text-navy-800 border border-navy-200">உங்கள் சொற்கள்: ${pWords}</span>
+          </div>
+          <input type="text" id="p4PrecisTitle" value="${(state.answers.p4.precisTitle || '').replace(/"/g, '&quot;')}" placeholder="தலைப்பு (Title)..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm font-bold text-navy-900" />
+          <textarea id="p4PrecisArea" rows="6" placeholder="சுருக்கத்தை இங்கே எழுதுக..."
+            class="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm leading-relaxed">${state.answers.p4.precisText || ''}</textarea>
+        </div>
+      `;
+
+      // 8. Comprehension (ஆம் / இல்லை)
+      html += `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-navy-900">8. வாசிப்புப் பகுதி — ஆம் / இல்லை (வினாக்கள் 1–8)</h3>
+          <p class="text-xs sm:text-sm text-slate-600">பின்வரும் பந்தியை வாசித்து அதன் கீழே தரப்பட்டுள்ள வாக்கியம் ஒவ்வொன்றும் சரியாயின் "ஆம்" என்றும் பிழையாயின் "இல்லை" என்றும் குறிப்பிடுக.</p>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm text-slate-800 leading-relaxed">${P4_COMP_PASSAGE}</div>
+        </div>
+      `;
+      P4_COMP_QS.forEach(item => {
+        const sel = state.answers.p4.comp[item.id];
+        const showFb = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[item.id]);
+        const ok = sel === item.ans;
+        html += `
+          <div id="card-p4-${item.id}" class="scroll-mt-40 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-xl bg-navy-800 text-white font-bold text-xs">வாசிப்பு ${item.num}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-navy-900">${item.text}</p>
+            <div class="flex flex-wrap items-center gap-3 mt-3">
+              ${['ஆம்', 'இல்லை'].map(choice => {
+                let cls = 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-navy-50';
+                if (showFb) {
+                  if (choice === item.ans) cls = 'border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                  else if (sel === choice) cls = 'border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                } else if (sel === choice) {
+                  cls = 'border-navy-800 bg-navy-800 text-white font-bold';
+                }
+                return `<button type="button" data-p4-comp="${item.id}" data-val="${choice}" class="px-5 py-2 rounded-xl border text-sm transition ${cls}">${choice}</button>`;
+              }).join('')}
+              ${state.mode === 'practice' && !state.submitted.p4 ? `
+                <button type="button" data-check-paper="p4" data-check-key="${item.id}" class="practice-check-btn px-3 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 text-white text-xs font-bold transition">சரிபார்</button>
+              ` : ''}
+            </div>
+            ${showFb ? `
+              <div class="mt-3 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold border ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+                ${ok ? '✓ சரி!' : `✗ பிழை — சரியான விடை: ${item.ans}`}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      // 9. Essay (கட்டுரை எழுதுதல்)
+      const eWords = countWords(state.answers.p4.essayText);
+      html += `
+        <div id="card-p4-essay" class="scroll-mt-40 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h3 class="text-sm sm:text-base font-bold text-navy-900">9. கட்டுரை எழுதுதல் (250 சொற்கள்)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">கீழே தரப்பட்டுள்ள தலைப்பில் 250 சொற்களுள் அமையுமாறு பகுப்பாய்வு ரீதியான கட்டுரை ஒன்றை எழுதுக.</p>
+            <div class="mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm sm:text-base font-bold text-navy-900">
+              “வினைத்திறனான நீதிமன்ற நடவடிக்கைகளுக்கு உரிய சட்டத் திருத்தங்களின் அவசியம்”
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-navy-800">உங்கள் கட்டுரை</span>
+            <span id="p4EssayWordBadge" class="px-2.5 py-1 rounded-full border ${eWords > 250 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-navy-50 text-navy-800 border-navy-200'}">சொற்கள்: ${eWords} / 250</span>
+          </div>
+          <textarea id="p4EssayArea" rows="10" placeholder="கட்டுரையை இங்கே எழுதுக..."
+            class="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-400 outline-none text-sm leading-relaxed">${state.answers.p4.essayText || ''}</textarea>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. EVENT DELEGATION FOR ALL INPUTS & BUTTONS
+    // =========================================================================
+    function bindGlobalDelegation() {
+      document.addEventListener('click', (e) => {
+        // MCQ Option Click
+        const optBtn = e.target.closest('.mcq-opt');
+        if (optBtn) {
+          const paper = optBtn.dataset.mcqPaper;
+          if (state.submitted[paper]) return;
+          const key = optBtn.dataset.mcqKey;
+          const opt = Number(optBtn.dataset.mcqOpt);
+          if (paper === 'p1') state.answers.p1[Number(key)] = opt;
+          else if (paper === 'p2') state.answers.p2[Number(key)] = opt;
+          else if (paper === 'p3') state.answers.p3.mcq[Number(key.slice(1))] = opt;
+          else if (paper === 'p4') state.answers.p4.mcq[key] = opt;
+          saveState();
+          renderActivePaper();
+          renderNavigator();
+          return;
+        }
+
+        // Flag Button
+        const flagBtn = e.target.closest('.flag-btn');
+        if (flagBtn) {
+          const p = flagBtn.dataset.flagPaper;
+          const k = flagBtn.dataset.flagKey;
+          state.flagged[p][k] = !state.flagged[p][k];
+          saveState();
+          renderActivePaper();
+          renderNavigator();
+          return;
+        }
+
+        // Practice Check Button
+        const chkBtn = e.target.closest('.practice-check-btn');
+        if (chkBtn) {
+          const p = chkBtn.dataset.checkPaper;
+          const k = chkBtn.dataset.checkKey;
+          state.checked[p][k] = true;
+          saveState();
+          renderActivePaper();
+          renderNavigator();
+          return;
+        }
+
+        // Paper 4 Grammar சரி/பிழை
+        const gBtn = e.target.closest('[data-p4-gram]');
+        if (gBtn) {
+          if (state.submitted.p4) return;
+          state.answers.p4.grammar[gBtn.dataset.p4Gram] = gBtn.dataset.val;
+          saveState();
+          renderPaper4();
+          renderNavigator();
+          return;
+        }
+
+        // Paper 4 Comp ஆம்/இல்லை
+        const cBtn = e.target.closest('[data-p4-comp]');
+        if (cBtn) {
+          if (state.submitted.p4) return;
+          state.answers.p4.comp[cBtn.dataset.p4Comp] = cBtn.dataset.val;
+          saveState();
+          renderPaper4();
+          renderNavigator();
+          return;
+        }
+      });
+
+      // Input / Change Delegation
+      document.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.dataset.p2Short) {
+          state.answers.p2[Number(t.dataset.p2Short)] = t.value;
+          saveState();
+          renderNavigator();
+        } else if (t.id === 'p3EssayArea') {
+          state.answers.p3.essayText = t.value;
+          const wc = countWords(t.value);
+          const pc = countParagraphs(t.value);
+          const wb = $('p3WordCountBadge');
+          const pb = $('p3ParaCountBadge');
+          if (wb) {
+            wb.textContent = `Words: ${wc} / 225`;
+            wb.className = `text-xs font-bold px-2.5 py-1 rounded-full border ${wc > 225 ? 'bg-amber-100 text-amber-800 border-amber-300' : (wc >= 180 ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-100 text-slate-700 border-slate-300')}`;
+          }
+          if (pb) pb.textContent = `Paragraphs: ${pc} / 2`;
+          saveState();
+          renderNavigator();
+        } else if (t.id === 'p4PrecisTitle') {
+          state.answers.p4.precisTitle = t.value;
+          saveState();
+        } else if (t.id === 'p4PrecisArea') {
+          state.answers.p4.precisText = t.value;
+          const wb = $('p4PrecisWordBadge');
+          if (wb) wb.textContent = `உங்கள் சொற்கள்: ${countWords(t.value)}`;
+          saveState();
+          renderNavigator();
+        } else if (t.id === 'p4EssayArea') {
+          state.answers.p4.essayText = t.value;
+          const wc = countWords(t.value);
+          const wb = $('p4EssayWordBadge');
+          if (wb) {
+            wb.textContent = `சொற்கள்: ${wc} / 250`;
+            wb.className = `px-2.5 py-1 rounded-full border ${wc > 250 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-navy-50 text-navy-800 border-navy-200'}`;
+          }
+          saveState();
+          renderNavigator();
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.dataset.p3Cloze) {
+          state.answers.p3.cloze[Number(t.dataset.p3Cloze)] = t.value;
+          saveState();
+          renderNavigator();
+        } else if (t.name === 'p3EssayTopic') {
+          state.answers.p3.essayTopic = t.value;
+          saveState();
+          renderPaper3();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. SIDEBAR NAVIGATOR
+    // =========================================================================
+    function renderNavigator() {
+      const tab = state.activeTab;
+      const grid = $('navigatorGrid');
+      grid.innerHTML = '';
+      let items = [];
+
+      if (tab === 'p1') {
+        $('navPaperTitle').textContent = 'Paper I: IQ (25 Qs)';
+        items = P1_QUESTIONS.map(q => {
+          const ans = state.answers.p1[q.id];
+          const graded = state.submitted.p1 || (state.mode === 'practice' && state.checked.p1[q.id]);
+          return { label: q.id, target: `card-p1-${q.id}`, answered: ans !== undefined, flagged: !!state.flagged.p1[q.id], graded, correct: ans === q.ans };
+        });
+      } else if (tab === 'p2') {
+        $('navPaperTitle').textContent = 'Paper II: GK (40 Qs)';
+        items = [
+          ...P2_MCQS.map(q => {
+            const ans = state.answers.p2[q.id];
+            const graded = state.submitted.p2 || (state.mode === 'practice' && state.checked.p2[q.id]);
+            return { label: q.id, target: `card-p2-${q.id}`, answered: ans !== undefined, flagged: !!state.flagged.p2[q.id], graded, correct: ans === q.ans };
+          }),
+          ...P2_SHORTS.map(q => {
+            const val = (state.answers.p2[q.id] || '').trim();
+            const graded = state.submitted.p2 || (state.mode === 'practice' && state.checked.p2[q.id]);
+            return { label: q.id, target: `card-p2-${q.id}`, answered: val.length > 0, flagged: !!state.flagged.p2[q.id], graded, correct: isP2ShortCorrect(q, val) };
+          })
+        ];
+      } else if (tab === 'p3') {
+        $('navPaperTitle').textContent = 'Paper III: English';
+        items = [
+          ...P3_MCQS.map(q => {
+            const k = `m${q.id}`;
+            const ans = state.answers.p3.mcq[q.id];
+            const graded = state.submitted.p3 || (state.mode === 'practice' && state.checked.p3[k]);
+            return { label: `I.${q.id}`, target: `card-p3-${k}`, answered: ans !== undefined, flagged: !!state.flagged.p3[k], graded, correct: ans === q.ans };
+          }),
+          { label: 'II', target: 'card-p3-cloze', answered: Object.values(state.answers.p3.cloze).filter(Boolean).length === 15, graded: state.submitted.p3, correct: P3_CLOZE.every(c => state.answers.p3.cloze[c.id] === c.ans) },
+          { label: 'III', target: 'card-p3-essay', answered: countWords(state.answers.p3.essayText) > 0, written: true }
+        ];
+      } else {
+        $('navPaperTitle').textContent = 'Paper IV: Tamil';
+        const allMcq = [...P4_SPELLING, ...P4_ALPHA, ...P4_IDIOMS, ...P4_ANTONYMS, ...P4_SYNONYMS];
+        items = [
+          ...allMcq.map((q, i) => {
+            const ans = state.answers.p4.mcq[q.id];
+            const graded = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[q.id]);
+            return { label: i + 1, target: `card-p4-${q.id}`, answered: ans !== undefined, flagged: !!state.flagged.p4[q.id], graded, correct: ans === q.ans };
+          }),
+          ...P4_GRAMMAR.map((q, i) => {
+            const ans = state.answers.p4.grammar[q.id];
+            const graded = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[q.id]);
+            return { label: `G${i + 1}`, target: `card-p4-${q.id}`, answered: !!ans, graded, correct: ans === q.ans };
+          }),
+          { label: 'சுரு', target: 'card-p4-precis', answered: countWords(state.answers.p4.precisText) > 0, written: true },
+          ...P4_COMP_QS.map((q, i) => {
+            const ans = state.answers.p4.comp[q.id];
+            const graded = state.submitted.p4 || (state.mode === 'practice' && state.checked.p4[q.id]);
+            return { label: `C${i + 1}`, target: `card-p4-${q.id}`, answered: !!ans, graded, correct: ans === q.ans };
+          }),
+          { label: 'கட்', target: 'card-p4-essay', answered: countWords(state.answers.p4.essayText) > 0, written: true }
+        ];
+      }
+
+      const answeredCount = items.filter(x => x.answered).length;
+      $('navProgressText').textContent = `${answeredCount} / ${items.length}`;
+      $('navProgressBar').style.width = `${Math.round((answeredCount / items.length) * 100)}%`;
+
+      items.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = item.label;
+        let cls = 'h-8 rounded-lg text-[11px] font-bold border transition flex items-center justify-center ';
+        if (item.written) cls += item.answered ? 'bg-sky-500 text-white border-sky-600' : 'bg-slate-100 text-slate-600 border-slate-300';
+        else if (item.graded) cls += item.correct ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600';
+        else if (item.flagged) cls += 'bg-amber-400 text-navy-900 border-amber-500';
+        else if (item.answered) cls += 'bg-navy-700 text-white border-navy-800';
+        else cls += 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+        b.className = cls;
+        b.onclick = () => {
+          const el = $(item.target);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (window.innerWidth < 1024) $('navigatorSidebar').classList.add('hidden');
+        };
+        grid.appendChild(b);
+      });
+
+      $('viewResultsNavBtn').classList.toggle('hidden', !state.submitted[tab]);
+    }
+
+    // =========================================================================
+    // 8. TAB SWITCHING, MODE TOGGLE, SUBMIT & RESULTS
+    // =========================================================================
+    function renderActivePaper() {
+      if (state.activeTab === 'p1') renderPaper1();
+      else if (state.activeTab === 'p2') renderPaper2();
+      else if (state.activeTab === 'p3') renderPaper3();
+      else renderPaper4();
+    }
+
+    function switchTab(tab) {
+      pauseTimer();
+      state.activeTab = tab;
+      saveState();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${active ? 'bg-amber-500 text-navy-900' : 'bg-navy-800 text-slate-300 hover:bg-navy-700'}`;
+      });
+
+      document.querySelectorAll('.paper-view').forEach(v => v.classList.add('hidden'));
+      $(`paper-${tab}`).classList.remove('hidden');
+
+      renderActivePaper();
+      renderNavigator();
+      updateTimerDisplay();
+      updateSubmitButtons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      const isP = mode === 'practice';
+      $('modeExamBtn').className = isP ? 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition' : 'px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition';
+      $('modePracticeBtn').className = isP ? 'px-2.5 py-1 rounded-lg bg-amber-500 text-navy-900 transition' : 'px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition';
+      $('modeBannerText').innerHTML = isP
+        ? `<strong class="text-emerald-700">Practice Mode:</strong> Click <strong>Check Answer</strong> on any question for instant feedback and model answers.`
+        : `<strong class="text-navy-900">Exam Mode:</strong> Answers are hidden until you click <strong>Submit &amp; Score Paper</strong>.`;
+      renderActivePaper();
+      renderNavigator();
+    }
+
+    function updateSubmitButtons() {
+      const done = state.submitted[state.activeTab];
+      $('submitPaperBtn').textContent = done ? 'View Results' : 'Submit & Score Paper';
+      $('bottomSubmitBtn').textContent = done ? 'View Results Dashboard' : 'Submit & Score Paper';
+    }
+
+    function submitCurrentPaper() {
+      const tab = state.activeTab;
+      pauseTimer();
+      state.submitted[tab] = true;
+      saveState();
+      renderActivePaper();
+      renderNavigator();
+      updateSubmitButtons();
+      openResultsDashboard();
+    }
+
+    function openResultsDashboard() {
+      const tab = state.activeTab;
+      const usedTime = formatTime(3600 - state.timers[tab]);
+      let body = '';
+
+      if (tab === 'p1') {
+        const correct = P1_QUESTIONS.filter(q => state.answers.p1[q.id] === q.ans).length;
+        const pct = Math.round((correct / 25) * 100);
+        $('resModalTitle').textContent = 'Paper I: IQ — Results';
+        body = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Score</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${correct} / 25</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Percentage</div><div class="text-3xl font-extrabold text-emerald-600 mt-1">${pct}%</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Time Used</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${usedTime}</div></div>
+          </div>
+        `;
+      } else if (tab === 'p2') {
+        const mcqOk = P2_MCQS.filter(q => state.answers.p2[q.id] === q.ans).length;
+        const shortOk = P2_SHORTS.filter(q => isP2ShortCorrect(q, state.answers.p2[q.id])).length;
+        const marks = (mcqOk + shortOk) * 2.5;
+        $('resModalTitle').textContent = 'Paper II: General Knowledge — Results';
+        body = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Total Marks</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${marks} / 100</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Part A (MCQ) / Part B (Short)</div><div class="text-xl font-extrabold text-emerald-600 mt-2">${mcqOk}/20 • ${shortOk}/20</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Time Used</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${usedTime}</div></div>
+          </div>
+          <p class="text-xs text-slate-500">All 20 short-answer model answers are now visible on the paper for self-verification.</p>
+        `;
+      } else if (tab === 'p3') {
+        const mOk = P3_MCQS.filter(q => state.answers.p3.mcq[q.id] === q.ans).length;
+        const cOk = P3_CLOZE.filter(c => state.answers.p3.cloze[c.id] === c.ans).length;
+        const autoMarks = (mOk + cOk) * 2;
+        const wc = countWords(state.answers.p3.essayText);
+        const pc = countParagraphs(state.answers.p3.essayText);
+        $('resModalTitle').textContent = 'Paper III: English Language — Results';
+        body = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Auto-Graded (Parts I & II)</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${autoMarks} / 60</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Part III Essay (40 Marks)</div><div class="text-lg font-extrabold text-sky-700 mt-2">${wc} words • ${pc} paras</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Time Used</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${usedTime}</div></div>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>Breakdown:</strong> Reading Comprehension: ${mOk}/15 (${mOk * 2}/30 marks) • Cloze Blanks: ${cOk}/15 (${cOk * 2}/30 marks) • Essay Topic ${state.answers.p3.essayTopic} (Self-assess out of 40 marks).
+          </div>
+        `;
+      } else {
+        const allMcq = [...P4_SPELLING, ...P4_ALPHA, ...P4_IDIOMS, ...P4_ANTONYMS, ...P4_SYNONYMS];
+        const mOk = allMcq.filter(q => state.answers.p4.mcq[q.id] === q.ans).length;
+        const gOk = P4_GRAMMAR.filter(q => state.answers.p4.grammar[q.id] === q.ans).length;
+        const cOk = P4_COMP_QS.filter(q => state.answers.p4.comp[q.id] === q.ans).length;
+        const totalAuto = mOk + gOk + cOk;
+        const pWc = countWords(state.answers.p4.precisText);
+        const eWc = countWords(state.answers.p4.essayText);
+        $('resModalTitle').textContent = 'Paper IV: Tamil Language — Results';
+        body = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Auto-Graded Score</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${totalAuto} / 38</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Written Sections</div><div class="text-sm font-bold text-sky-700 mt-2">சுருக்கம்: ${pWc} சொற்கள்<br>கட்டுரை: ${eWc} சொற்கள்</div></div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-bold uppercase">Time Used</div><div class="text-3xl font-extrabold text-navy-900 mt-1">${usedTime}</div></div>
+          </div>
+          <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <strong>விபரம்:</strong> பல்தேர்வு (1–5): ${mOk}/25 • இலக்கணம் (சரி/பிழை): ${gOk}/5 • வாசிப்பு (ஆம்/இல்லை): ${cOk}/8.
+          </div>
+        `;
+      }
+
+      $('resultsBody').innerHTML = body;
+      $('resultsModal').classList.remove('hidden');
+    }
+
+    function resetCurrentPaper() {
+      const tab = state.activeTab;
+      showConfirm('Reset Current Paper?', 'This will clear all answers, flags, and reset the 60-minute timer for the currently active paper.', () => {
+        pauseTimer();
+        state.timers[tab] = 3600;
+        state.submitted[tab] = false;
+        state.flagged[tab] = {};
+        state.checked[tab] = {};
+        if (tab === 'p1') state.answers.p1 = {};
+        else if (tab === 'p2') state.answers.p2 = {};
+        else if (tab === 'p3') state.answers.p3 = { mcq: {}, cloze: {}, essayTopic: 'A', essayText: '' };
+        else state.answers.p4 = { mcq: {}, grammar: {}, comp: {}, precisTitle: '', precisText: '', essayText: '' };
+        saveState();
+        renderActivePaper();
+        renderNavigator();
+        updateTimerDisplay();
+        updateSubmitButtons();
+      });
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      bindGlobalDelegation();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      $('timerToggleBtn').addEventListener('click', toggleTimer);
+      $('timerResetBtn').addEventListener('click', resetCurrentTimer);
+      $('modeExamBtn').addEventListener('click', () => setMode('exam'));
+      $('modePracticeBtn').addEventListener('click', () => setMode('practice'));
+      $('resetPaperBtn').addEventListener('click', resetCurrentPaper);
+
+      const handleSubmit = () => {
+        if (state.submitted[state.activeTab]) openResultsDashboard();
+        else showConfirm('Submit & Score Paper?', 'Are you ready to submit the current paper and view your score and answers?', submitCurrentPaper);
+      };
+      $('submitPaperBtn').addEventListener('click', handleSubmit);
+      $('bottomSubmitBtn').addEventListener('click', handleSubmit);
+      $('viewResultsNavBtn').addEventListener('click', openResultsDashboard);
+
+      $('closeResultsBtn').addEventListener('click', () => $('resultsModal').classList.add('hidden'));
+      $('reviewPaperBtn').addEventListener('click', () => $('resultsModal').classList.add('hidden'));
+      $('mobileNavBtn').addEventListener('click', () => $('navigatorSidebar').classList.toggle('hidden'));
+
+      setMode(state.mode);
+      switchTab(state.activeTab);
+    });
+  </script>
+</body>
+</html>
