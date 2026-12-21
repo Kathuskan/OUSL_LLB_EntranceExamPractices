@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G.C.E. (O/L) History — 200 MCQ Complete English Handbook</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              50: '#f0f4ff',
+              100: '#e0e9fe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#172554',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom subtle scrollbar for navigator grid */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <button id="nav-home-btn" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white flex items-center justify-center font-extrabold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          200
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">G.C.E. (O/L) History</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Complete English MCQ Handbook • Grades 10 &amp; 11</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="global-mastery-badge" class="hidden sm:flex items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="global-mastery-text">0 / 200 Mastered</span>
+        </div>
+        <button id="reset-progress-btn" class="text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition-colors" title="Reset saved progress">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="dashboard-view" class="space-y-6">
+      <!-- Hero & Mode Selector -->
+      <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-200 border border-blue-400/30">
+              Sri Lanka National Syllabus • 12 Units
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">200 MCQ Complete English Handbook</h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Master Sri Lankan and World History for G.C.E. (O/L) and LL.B. GK prep. Choose Practice Mode for instant explanations or Exam Mode for timed assessment.
+            </p>
+          </div>
+
+          <!-- Mode Selector Card -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 w-full lg:w-80 shrink-0 space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-200">Select Quiz Mode</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="mode-practice-btn" class="mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center">
+                Practice
+                <span class="block text-[11px] font-normal opacity-80">Instant feedback</span>
+              </button>
+              <button id="mode-exam-btn" class="mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center">
+                Exam Mode
+                <span class="block text-[11px] font-normal opacity-80">1 min / question</span>
+              </button>
+            </div>
+            <button id="start-full-mock-btn" class="w-full py-3 px-4 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+              <span>Start Full 200-Question Mock</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Search Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Study by Unit</h3>
+          <p class="text-xs text-slate-500">Select any of the 12 syllabus units below to practice or take a timed unit test.</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input id="dashboard-search" type="text" placeholder="Search units or topics..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- 12 Units Grid -->
+      <div id="units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="quiz-view" class="hidden space-y-5">
+      <!-- Quiz Top Control Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="quiz-mode-pill" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800">Practice</span>
+          <div>
+            <h2 id="quiz-title" class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Full 200-Question Mock</h2>
+            <p id="quiz-progress-text" class="text-xs text-slate-500">Question 1 of 200 • 0 Answered</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Timer -->
+          <div id="timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 font-mono text-sm font-bold">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="timer-display">00:00</span>
+          </div>
+          <!-- Submit Button -->
+          <button id="submit-quiz-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+            Finish &amp; Grade
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Quiz Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card (Left 8 cols) -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+            <!-- Question Meta -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="q-number-badge" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Q1</span>
+                <span id="q-unit-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">Unit 1: Sources</span>
+              </div>
+              <button id="flag-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                <span id="flag-btn-text">Flag for Review</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+              Loading question...
+            </h3>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Explanation Box (Practice Mode) -->
+            <div id="explanation-box" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+              <div class="flex items-start gap-2.5">
+                <span id="explanation-icon" class="mt-0.5 shrink-0"></span>
+                <div>
+                  <p id="explanation-status" class="font-bold mb-1"></p>
+                  <p id="explanation-text" class="text-slate-700"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                Previous
+              </button>
+
+              <span class="hidden sm:inline-block text-xs text-slate-400">
+                Keys: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[11px] font-mono">1-4</kbd> select • <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-200 rounded text-[11px] font-mono">←/→</kbd> navigate
+              </span>
+
+              <button id="next-btn" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition-colors">
+                Next
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar (Right 4 cols) -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-900">Question Navigator</h4>
+            <span id="nav-answered-count" class="text-xs font-semibold text-slate-500">0 / 0</span>
+          </div>
+
+          <!-- Search within quiz -->
+          <div class="relative">
+            <input id="nav-search" type="text" placeholder="Jump to Q# or keyword..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="nav-filters">
+            <button data-filter="all" class="nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
+            <button data-filter="unanswered" class="nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Unanswered</button>
+            <button data-filter="flagged" class="nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Flagged</button>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-300"></span>Unanswered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600"></span>Answered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Correct</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Wrong</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Flagged</span>
+          </div>
+
+          <!-- Grid -->
+          <div id="navigator-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-80 overflow-y-auto custom-scroll pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <section id="results-view" class="hidden space-y-6">
+      <!-- Score & Official Grade Banner -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Handbook Self-Evaluation Result</span>
+            <h2 id="result-quiz-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Quiz Completed</h2>
+            <p id="result-grade-desc" class="text-sm text-slate-600"></p>
+          </div>
+
+          <!-- Grade Circle -->
+          <div id="result-grade-badge" class="flex items-center gap-4 px-6 py-4 rounded-2xl border-2 bg-emerald-50 border-emerald-200 shrink-0">
+            <div class="text-center">
+              <div id="result-grade-letter" class="text-4xl font-black text-emerald-700 leading-none">A</div>
+              <div id="result-grade-label" class="text-xs font-bold text-emerald-700 mt-1">Distinction</div>
+            </div>
+            <div class="h-12 w-px bg-emerald-200"></div>
+            <div>
+              <div id="result-percentage" class="text-3xl font-extrabold text-slate-900 leading-none">95%</div>
+              <div id="result-score-fraction" class="text-xs font-semibold text-slate-600 mt-1">190 / 200 Correct</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Metric Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-100">
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-emerald-700">Correct</p>
+            <p id="stat-correct" class="text-xl font-extrabold text-emerald-800 mt-0.5">0</p>
+          </div>
+          <div class="bg-rose-50/70 border border-rose-100 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-rose-700">Incorrect</p>
+            <p id="stat-incorrect" class="text-xl font-extrabold text-rose-800 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-600">Unanswered</p>
+            <p id="stat-unanswered" class="text-xl font-extrabold text-slate-800 mt-0.5">0</p>
+          </div>
+          <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-blue-700">Time Taken</p>
+            <p id="stat-time" class="text-xl font-extrabold text-blue-900 mt-0.5">00:00</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <button id="retry-missed-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition-colors hidden">
+            Retry Missed Questions (<span id="retry-missed-count">0</span>)
+          </button>
+          <button id="review-missed-scroll-btn" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition-colors">
+            Review Missed Questions
+          </button>
+          <button id="results-home-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+
+      <!-- Unit-by-Unit Breakdown Chart -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-base font-bold text-slate-900">Unit-by-Unit Performance Breakdown</h3>
+        <div id="unit-breakdown-chart" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review -->
+      <div id="review-section" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-slate-900">Detailed Question Review</h3>
+          <div class="flex flex-wrap gap-1.5" id="review-filters">
+            <button data-rfilter="all" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
+            <button data-rfilter="missed" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Missed Only</button>
+            <button data-rfilter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Correct</button>
+            <button data-rfilter="flagged" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Flagged</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Modal (Replaces alert/confirm) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>G.C.E. (O/L) History — 200 MCQ Complete English Handbook (Grades 10 &amp; 11)</p>
+      <p>Progress is saved locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * 12 Syllabus Units Metadata
+     */
+    const UNITS = [
+      { id: 1, title: "Sources for Studying Sri Lankan History", grade: "Grade 10", range: "Q1–14" },
+      { id: 2, title: "State Formation & Anuradhapura Kingdom", grade: "Grade 10", range: "Q15–34" },
+      { id: 3, title: "Ancient Economy & Irrigation", grade: "Grade 10", range: "Q35–52" },
+      { id: 4, title: "Ancient Art, Architecture & Culture", grade: "Grade 10", range: "Q53–64" },
+      { id: 5, title: "Polonnaruwa & Southwest Drift of Kingdoms", grade: "Grade 10", range: "Q65–82" },
+      { id: 6, title: "Jaffna, Kotte, Sitawaka & Kandyan Kingdoms", grade: "Grade 10", range: "Q83–100" },
+      { id: 7, title: "The Portuguese & The Dutch", grade: "Grade 10", range: "Q101–118" },
+      { id: 8, title: "The Rise of the Modern World", grade: "Grade 10", range: "Q119–132" },
+      { id: 9, title: "British Rule & Political Changes", grade: "Grade 11", range: "Q133–150" },
+      { id: 10, title: "Economic & Social Changes under British Rule", grade: "Grade 11", range: "Q151–166" },
+      { id: 11, title: "National Revival & Independence Movement", grade: "Grade 11", range: "Q167–186" },
+      { id: 12, title: "Post-Independence Sri Lanka & Modern World", grade: "Grade 11", range: "Q187–200" }
+    ];
+
+    /**
+     * Complete 200 Questions Dataset
+     * Format: [id, unit, question, [opt0, opt1, opt2, opt3], correctIndex, explanation]
+     */
+    const RAW_QUESTIONS = [
+      [1, 1, "Which is the oldest Pali historical chronicle written in Sri Lanka?", ["Dipavamsa", "Mahavamsa", "Culavamsa", "Pujavaliya"], 0, "Compiled in the 4th century CE, the Dipavamsa is the oldest Pali chronicle of Sri Lanka."],
+      [2, 1, "Who authored the Mahavamsa?", ["Dharmakirti Thero", "Sri Rahula Thero", "Mayurapada Thero", "Mahanama Thero"], 3, "Mahanama Thero wrote the Mahavamsa in the 5th–6th century CE."],
+      [3, 1, "Which chronicle was written as a continuation of the Mahavamsa?", ["Dipavamsa", "Kailayamalai", "Rajavaliya", "Culavamsa"], 3, "The Culavamsa (Lesser Chronicle) continues the history of Sri Lanka after the Mahavamsa."],
+      [4, 1, "In which script are the oldest inscriptions found in Sri Lanka engraved?", ["Devanagari", "Vatteluttu", "Grantha", "Brahmi"], 3, "The earliest inscriptions, including cave inscriptions, are written in Brahmi script."],
+      [5, 1, "What do the earliest inscriptions carved beneath the drip ledges of caves primarily record?", ["Trade treaties", "Donation of caves to Buddhist monks", "War victories", "Tax collections"], 1, "Most early cave inscriptions record the donation of caves to the Sangha (Buddhist monks)."],
+      [6, 1, "Which Greek geographer referred to Sri Lanka as 'Taprobane' and drew a map of it?", ["Herodotus", "Ptolemy", "Pliny", "Megasthenes"], 1, "Claudius Ptolemy included Sri Lanka (Taprobane) in his 2nd-century CE world map."],
+      [7, 1, "Which Chinese pilgrim stayed at Abhayagiri Vihara and wrote accounts of Sri Lanka?", ["Xuanzang", "Marco Polo", "Ibn Battuta", "Fa-Hien"], 3, "Fa-Hien stayed in Anuradhapura for two years in the 5th century CE."],
+      [8, 1, "Which Englishman was held captive in the Kandyan Kingdom for about 19 years and wrote a book about Sri Lanka?", ["James Cordiner", "John D'Oyly", "Robert Knox", "Philippus Baldaeus"], 2, "Robert Knox published 'An Historical Relation of the Island Ceylon' in 1681."],
+      [9, 1, "Which Tamil literary source helps us study the history of the Jaffna Kingdom?", ["Dipavamsa", "Rajavaliya", "Pujavaliya", "Yalppana Vaipava Malai"], 3, "Yalppana Vaipava Malai and Kailayamalai are key Tamil literary sources on the Jaffna Kingdom."],
+      [10, 1, "Which of the following is NOT an archaeological source?", ["Culavamsa", "Coins", "Inscriptions", "Building ruins"], 0, "The Culavamsa is a literary source, whereas coins, inscriptions, and ruins are archaeological sources."],
+      [11, 1, "Which Muslim traveler visited Sri Lanka in the 14th century and wrote about visiting Adam's Peak (Sri Pada)?", ["Ibn Battuta", "Al-Biruni", "Marco Polo", "Fa-Hien"], 0, "The Moroccan traveler Ibn Battuta visited Sri Lanka in 1344 CE."],
+      [12, 1, "What does the discovery of Roman coins in Sri Lanka confirm?", ["Irrigation systems", "Spread of religion", "Royal dynasties", "Foreign trade relations"], 3, "Foreign coins provide strong evidence of ancient international trade links."],
+      [13, 1, "Who wrote the Pujavaliya during the Dambadeniya period?", ["Vidagama Thero", "Weliwita Saranankara Thero", "Mahanama Thero", "Mayurapada Thero"], 3, "Mayurapada Thero wrote the Pujavaliya during the reign of Parakramabahu II."],
+      [14, 1, "Which genre of literature helps us understand the social and economic conditions of the Kotte period?", ["Sandesha (messenger) poems", "Thombo registers", "Vamsa chronicles", "Cave inscriptions"], 0, "Sandesha poems vividly describe towns, routes, and everyday life during the Kotte era."],
+
+      [15, 2, "According to the Mahavamsa, who was the first Aryan prince to arrive in Sri Lanka?", ["Abhaya", "Panduvasudeva", "Vijaya", "Pandukabhaya"], 2, "The Mahavamsa begins Sri Lanka's recorded monarchy with the arrival of Prince Vijaya."],
+      [16, 2, "Who is considered the prehistoric human of Sri Lanka?", ["Anuradhapura Man", "Jaffna Man", "Balangoda Man", "Pomparippu Man"], 2, "The Stone Age human who lived in Sri Lanka is known as Balangoda Man (Homo sapiens balangodensis)."],
+      [17, 2, "Where were Iron Age megalithic urn burials discovered in Sri Lanka?", ["Pomparippu", "Polonnaruwa", "Sigiriya", "Kataragama"], 0, "Megalithic urn burials have been excavated at Pomparippu in the Puttalam district."],
+      [18, 2, "What title was used in Brahmi inscriptions to refer to early regional chieftains?", ["Adigar", "Mudaliyar", "Disawe", "Parumaka"], 3, "'Parumaka' was the title used for early regional leaders and chieftains."],
+      [19, 2, "Which king established Anuradhapura as a well-planned capital city?", ["Pandukabhaya", "Vijaya", "Dutugemunu", "Devanampiyatissa"], 0, "King Pandukabhaya planned the city of Anuradhapura and organized its administration."],
+      [20, 2, "Who was ruling Sri Lanka when Arahat Mahinda introduced Buddhism?", ["Pandukabhaya", "Valagamba", "Elara", "Devanampiyatissa"], 3, "Arahat Mahinda met King Devanampiyatissa at Mihintale in the 3rd century BCE."],
+      [21, 2, "Which Indian emperor sent Arahat Mahinda to Sri Lanka?", ["Harsha", "Kanishka", "Ashoka", "Chandragupta"], 2, "Mauryan Emperor Ashoka sent Buddhist missions to Sri Lanka and neighboring regions."],
+      [22, 2, "Who brought a sapling of the Jaya Sri Maha Bodhi to Sri Lanka?", ["Sumana Samanera", "Sanghamitta Theri", "Mahinda Thero", "Mahanama Thero"], 1, "Sanghamitta Theri brought the Bodhi sapling, which was planted in Anuradhapura."],
+      [23, 2, "Which is the first stupa (dagoba) built in Sri Lanka?", ["Abhayagiri", "Thuparamaya", "Ruwanwelisaya", "Jetavanaramaya"], 1, "Thuparamaya was built during the reign of King Devanampiyatissa."],
+      [24, 2, "Who was the ruler famed for his justice who was defeated by Dutugemunu?", ["Valagamba", "Elara", "Magha", "Guttika"], 1, "According to the Mahavamsa, King Elara ruled justly for 44 years."],
+      [25, 2, "Which king is regarded as the first to unify Sri Lanka under a single rule?", ["Devanampiyatissa", "Dhatusena", "Mahasena", "Dutugemunu"], 3, "After defeating Elara, King Dutugemunu unified the island."],
+      [26, 2, "Who built the Lovamahapaya (Brazen Palace)?", ["Vasabha", "Kashyapa", "Dutugemunu", "Pandukabhaya"], 2, "King Dutugemunu built both Ruwanwelisaya and the nine-story Lovamahapaya."],
+      [27, 2, "Who built the Abhayagiri Vihara?", ["Valagamba", "Devanampiyatissa", "Dutugemunu", "Mahasena"], 0, "King Valagamba (Vattagamani Abhaya) built the Abhayagiri Vihara."],
+      [28, 2, "Who built the Jetavanaramaya Vihara?", ["Mahasena", "Valagamba", "Dhatusena", "Vijayabahu I"], 0, "King Mahasena built Jetavanaramaya, the tallest stupa in ancient Sri Lanka."],
+      [29, 2, "Where was the Buddhist Tripitaka committed to writing for the first time?", ["Aluvihara", "Dambulla", "Mihintale", "Kelaniya"], 0, "The Tripitaka was written down at Aluvihara in Matale during King Valagamba's reign."],
+      [30, 2, "Which king built the palace complex atop the Sigiriya rock fortress?", ["Dhatusena", "Kashyapa I", "Moggallana I", "Mahasena"], 1, "King Kashyapa I made Sigiriya his capital in the 5th century CE."],
+      [31, 2, "During which king's reign was the Sacred Tooth Relic brought to Sri Lanka?", ["Sena", "Parakramabahu VI", "Dutugemunu", "Sri Meghavanna"], 3, "The Sacred Tooth Relic was brought to Sri Lanka in the 4th century CE under King Kirthi Sri Meghavanna."],
+      [32, 2, "Who was referred to as the 'Uparaja' during the Anuradhapura period?", ["Army Commander", "Regional Chieftain", "Royal heir next to the king", "Chief Monk"], 2, "The Uparaja (sub-king) was usually the king's brother or next in line to the throne."],
+      [33, 2, "Which city served as the center of Ruhunu Rata during the Anuradhapura period?", ["Mihintale", "Mathota", "Kelaniya", "Magama"], 3, "Magama was the political and cultural center of the southern kingdom of Ruhuna."],
+      [34, 2, "Which Chola king captured Anuradhapura King Mahinda V and took him to India as a prisoner?", ["Rajaraja Chola", "Kulothunga Chola", "Rajendra Chola", "Karikala Chola"], 2, "In 1017 CE, Rajendra Chola conquered Sri Lanka and captured Mahinda V."],
+
+      [35, 3, "Who built the Abhaya Wewa (Basawakkulama)?", ["Vasabha", "Pandukabhaya", "Dhatusena", "Mahasena"], 1, "King Pandukabhaya built Abhaya Wewa, one of the oldest documented tanks in Anuradhapura."],
+      [36, 3, "Who built the Kala Wewa?", ["Vasabha", "Parakramabahu I", "Mahasena", "Dhatusena"], 3, "King Dhatusena built the massive Kala Wewa in the 5th century CE."],
+      [37, 3, "Who built the Minneriya Tank?", ["Mahasena", "Nissanka Malla", "Pandukabhaya", "Dhatusena"], 0, "King Mahasena built Minneriya Tank along with 15 other major tanks."],
+      [38, 3, "Which canal carried water from Kala Wewa to Anuradhapura?", ["Minipe Canal", "Elahera Canal", "Hamilton Canal", "Yoda Ela (Jaya Ganga)"], 3, "The Yoda Ela (Jaya Ganga) is about 87 km long with a remarkably gentle gradient."],
+      [39, 3, "According to the Mahavamsa, which king built 11 tanks and 12 canals?", ["Kashyapa", "Dhatusena", "Vasabha", "Mahasena"], 2, "King Vasabha was a pioneer of large-scale irrigation works."],
+      [40, 3, "Which ancient hydraulic technology regulated the pressure of water released from a tank?", ["Guardstone", "Bisokotuwa", "Moonstone", "Vatadage"], 1, "The Bisokotuwa (valve pit) is a hallmark of ancient Sri Lankan hydraulic engineering."],
+      [41, 3, "Which king famously declared, 'Not even a single drop of rain water should flow into the sea without benefiting man'?", ["Parakramabahu I", "Vijayabahu I", "Mahasena", "Dhatusena"], 0, "King Parakramabahu I, builder of the Parakrama Samudraya, made this famous statement."],
+      [42, 3, "Which was the main international port of Sri Lanka during the Anuradhapura period?", ["Galle", "Mathota (Mantai)", "Colombo", "Beruwala"], 1, "Mathota (Mantai), near Mannar, was Sri Lanka's premier ancient trade port."],
+      [43, 3, "What tax was levied in ancient times for using irrigation water?", ["Poll tax", "Rajakariya", "Dakapathi", "Customs duty"], 2, "Dakapathi was the water tax paid to the tank owner or state."],
+      [44, 3, "What is the type of shifting cultivation practiced by clearing and burning forests?", ["Plantation agriculture", "Home gardening", "Paddy cultivation", "Chena cultivation"], 3, "Chena (slash-and-burn) cultivation was used to grow grains and vegetables."],
+      [45, 3, "Which of the following was NOT exported from ancient Sri Lanka?", ["Tobacco", "Gems", "Elephants", "Pearls"], 0, "Tobacco was only introduced to Sri Lanka later during the European colonial period."],
+      [46, 3, "What were considered the four basic elements of an ancient Sri Lankan village?", ["Port, warehouse, ship, customs", "Estate, factory, road, railway", "Fort, moat, palace, market", "Tank, paddy field, stupa, temple"], 3, "The tank (wewa), paddy field (ketha), stupa (dagoba), and temple (vihara) formed the core of village life."],
+      [47, 3, "Which coin was used in ancient Sri Lanka?", ["Rupee", "Rixdollar", "Pound", "Kahavanu"], 3, "Kahavanu was an indigenous currency used in ancient Sri Lanka."],
+      [48, 3, "What is the system of connecting small tanks in a chain to conserve water called?", ["Anicut system", "Chena system", "Terraced farming", "Tank cascade (Ellangawa) system"], 3, "In the Ellangawa (cascade) system, surplus water from one tank flows into the next."],
+      [49, 3, "Which major tank was built using water from the Malwathu Oya?", ["Giant's Tank (Yoda Wewa)", "Parakrama Samudraya", "Kala Wewa", "Minneriya"], 0, "Giant's Tank (Kattukarai / Yoda Wewa) in Mannar is fed by the Malwathu Oya."],
+      [50, 3, "Which region has been famous for pearl diving since ancient times?", ["Gulf of Mannar", "Trincomalee", "Galle", "Batticaloa"], 0, "Pearls from the Gulf of Mannar were renowned worldwide in antiquity."],
+      [51, 3, "What was the main reason Sri Lanka became vital in East-West maritime trade?", ["Geographical location in the Indian Ocean", "Large navy", "Huge population", "Industrial growth"], 0, "Its central position on Indian Ocean sea routes made Sri Lanka a major trading hub."],
+      [52, 3, "Where were ancient wind-powered iron-smelting furnaces discovered?", ["Polonnaruwa", "Samanalawewa", "Sigiriya", "Jaffna"], 1, "Ancient furnaces harnessing monsoon winds to smelt iron were found at Samanalawewa."],
+
+      [53, 4, "What are the poems written by visitors on the Sigiriya Mirror Wall called?", ["Vamsa chronicles", "Sigiriya Graffiti", "Jataka tales", "Sandesha poems"], 1, "Written between the 8th and 10th centuries CE, Sigiriya Graffiti are vital evidence of Sinhala language evolution."],
+      [54, 4, "What is the semi-circular carved stone placed at the foot of staircases in ancient buildings?", ["Balustrade", "Moonstone (Sandakada Pahana)", "Guardstone (Muragala)", "Korawakgala"], 1, "The Moonstone features carvings of elephants, horses, lions, bulls, and swans."],
+      [55, 4, "Where is the famous 'Samadhi Buddha Statue' located?", ["Kandy", "Anuradhapura", "Dambulla", "Polonnaruwa"], 1, "The Samadhi Buddha Statue is a masterpiece of Anuradhapura-era sculpture."],
+      [56, 4, "Which tank is located near the Avukana Buddha Statue?", ["Minneriya", "Parakrama Samudraya", "Kala Wewa", "Abhaya Wewa"], 2, "The towering Avukana Buddha statue stands near Kala Wewa."],
+      [57, 4, "What is the circular roofed structure built around a small stupa called?", ["Bodhighara", "Chetiyagiri", "Prasada", "Vatadage"], 3, "The Vatadages at Medirigiriya and Polonnaruwa are famous examples."],
+      [58, 4, "To which king's reign does the Polonnaruwa 'Gal Vihara' belong?", ["Vijayabahu I", "Parakramabahu I", "Mahasena", "Nissanka Malla"], 1, "Gal Vihara, featuring four rock-cut Buddha statues, was created under Parakramabahu I."],
+      [59, 4, "Which temple is an example of Gampola-period architecture?", ["Lovamahapaya", "Gadaladeniya Vihara", "Hatadage", "Ruwanwelisaya"], 1, "Gadaladeniya and Lankatilaka Viharas showcase South Indian architectural influences of the Gampola era."],
+      [60, 4, "Which stone temple in Polonnaruwa was built during the Chola period?", ["Shiva Devalaya No. 2", "Hatadage", "Kiri Vehera", "Thuparamaya"], 0, "Shiva Devalaya No. 2 is a surviving example of Chola Dravidian stone architecture."],
+      [61, 4, "Who was the famous poet-monk who lived during the Kotte period?", ["Mahanama Thero", "Mayurapada Thero", "Migettuwatte Gunananda Thero", "Thotagamuwe Sri Rahula Thero"], 3, "Thotagamuwe Sri Rahula Thero composed classics like the Selalihini Sandeshaya."],
+      [62, 4, "Which Tamil medical treatise was written during the Jaffna Kingdom period?", ["Yalppana Vaipava Malai", "Sarasothimalai", "Segarajasekaram", "Kailayamalai"], 2, "Segarajasekaram and Pararajasekaram are notable Tamil medical texts from the Jaffna Kingdom."],
+      [63, 4, "What was the main center of Theravada Buddhism during the Anuradhapura period?", ["Jetavana Vihara", "Mahavihara", "Abhayagiri Vihara", "Gal Vihara"], 1, "The Mahavihara upheld orthodox Theravada Buddhist teachings."],
+      [64, 4, "What is the Dambulla Cave Temple most famous for?", ["Tank system", "Port facilities", "Fortress walls", "Murals and Buddha statues"], 3, "Dambulla Cave Temple is a UNESCO World Heritage site renowned for its cave paintings and statues."],
+
+      [65, 5, "Which king liberated Sri Lanka from Chola rule and made Polonnaruwa the capital?", ["Nissanka Malla", "Parakramabahu I", "Vijayabahu I", "Mahinda V"], 2, "King Vijayabahu I expelled the Cholas in 1070 CE."],
+      [66, 5, "By what name did the Cholas refer to Polonnaruwa?", ["Vijayarajapuram", "Jayawardenepura", "Jananathamangalam", "Senkadagala"], 2, "The Cholas renamed Polonnaruwa as Jananathamangalam."],
+      [67, 5, "Which king invited monks from Myanmar (Burma) to re-establish Buddhist higher ordination (Upasampada)?", ["Vijayabahu I", "Parakramabahu VI", "Kirthi Sri Rajasinha", "Parakramabahu II"], 0, "Vijayabahu I restored the Sangha after it declined under Chola rule."],
+      [68, 5, "Which Polonnaruwa king sent a military expedition to Myanmar (Ramanna Desha)?", ["Vijayabahu I", "Nissanka Malla", "Magha", "Parakramabahu I"], 3, "Parakramabahu I sent a force to Myanmar due to trade disputes and diplomatic insults."],
+      [69, 5, "Which Polonnaruwa king unified the three Buddhist monastic sects?", ["Vijayabahu I", "Nissanka Malla", "Parakramabahu I", "Dhatusena"], 2, "Parakramabahu I unified the Mahavihara, Abhayagiri, and Jetavana fraternities."],
+      [70, 5, "Which king engraved the famous 'Galpotha' (Stone Book) inscription?", ["Parakramabahu I", "Lilavati", "Nissanka Malla", "Vijayabahu I"], 2, "King Nissanka Malla commissioned the massive book-shaped Galpotha stone slab."],
+      [71, 5, "Who built the 'Hatadage', which served as the Temple of the Tooth Relic in Polonnaruwa?", ["Parakramabahu I", "Vijayabahu I", "Nissanka Malla", "Magha"], 2, "King Nissanka Malla built the Hatadage in Polonnaruwa."],
+      [72, 5, "Who invaded Sri Lanka in 1215 CE and caused the downfall of the Polonnaruwa Kingdom?", ["Rajendra Chola", "Kalinga Magha", "Chandrabhanu", "Aryacakravarti"], 1, "Kalinga Magha's harsh rule forced the population to abandon Rajarata."],
+      [73, 5, "Which king established Dambadeniya as the capital?", ["Vijayabahu III", "Bhuvanekabahu IV", "Bhuvanekabahu I", "Parakramabahu II"], 0, "During Magha's occupation, Vijayabahu III established a Sinhalese kingdom at Dambadeniya."],
+      [74, 5, "Which Dambadeniya king was praised with the title 'Kalikala Sahitya Sarvajna Pandita'?", ["Parakramabahu II", "Vijayabahu III", "Bhuvanekabahu I", "Parakramabahu VI"], 0, "Parakramabahu II was a renowned scholar-king and author of Kawsilumina."],
+      [75, 5, "Which king made Yapahuwa the capital?", ["Vijayabahu III", "Bhuvanekabahu I", "Bhuvanekabahu II", "Bhuvanekabahu IV"], 1, "Bhuvanekabahu I moved the capital to the fortified rock of Yapahuwa."],
+      [76, 5, "Which king is associated with the Kurunegala Kingdom?", ["Vijayabahu I", "Vimaladharmasuriya I", "Bhuvanekabahu II", "Dhatusena"], 2, "Bhuvanekabahu II established his capital at Kurunegala."],
+      [77, 5, "Which king made Gampola the capital?", ["Bhuvanekabahu IV", "Rajasinghe II", "Parakramabahu VI", "Vijayabahu III"], 0, "Bhuvanekabahu IV ruled from Gampola in the 14th century."],
+      [78, 5, "Who built the Kotte fortress to defend against the invasions of the Aryacakravarti?", ["Sapumal Kumaraya", "Alagakkonara", "Mayadunne", "Ehelepola"], 1, "Minister Alagakkonara built the strategic fortress of Jayawardenepura Kotte."],
+      [79, 5, "Who was the last indigenous monarch to unify the entire island of Sri Lanka?", ["Sri Vikrama Rajasinha", "Dharmapala", "Rajasinghe I", "Parakramabahu VI"], 3, "King Parakramabahu VI of Kotte (1412–1467) unified the whole island."],
+      [80, 5, "Which language is NOT included on the Galle Trilingual Inscription?", ["Tamil", "Chinese", "Sinhala", "Persian"], 2, "The 1409 Galle Trilingual Inscription (erected by Zheng He) is in Chinese, Tamil, and Persian."],
+      [81, 5, "Which of the following CANNOT be considered a reason for the southwest drift of kingdoms?", ["Breakdown of irrigation systems", "Diseases like malaria", "Foreign invasions", "Arrival of Europeans"], 3, "Europeans arrived in 1505, long after the kingdoms had already shifted southwest."],
+      [82, 5, "What was an economic consequence of the kingdoms shifting to the southwest?", ["Rise of plantation estates", "Construction of railways", "Building of more giant tanks", "Growth of wet-zone agriculture and cinnamon trade"], 3, "Rain-fed wet-zone farming and maritime spice (cinnamon) trade gained prominence."],
+
+      [83, 6, "Which dynasty ruled the Jaffna Kingdom?", ["Pandya", "Aryacakravarti", "Chola", "Nayakkar"], 1, "The Aryacakravarti dynasty ruled Jaffna from the 13th century until 1619."],
+      [84, 6, "What was the capital of the Jaffna Kingdom?", ["Point Pedro", "Mannar", "Kayts", "Nallur"], 3, "Nallur served as the political and religious capital of the Jaffna Kingdom."],
+      [85, 6, "What was a major source of revenue for the Jaffna Kingdom?", ["Pearl fishing", "Rubber production", "Tea export", "Coffee export"], 0, "Pearl fisheries and elephant trade were key revenue sources for Jaffna."],
+      [86, 6, "Who conquered Jaffna on behalf of King Parakramabahu VI?", ["Mayadunne", "Alagakkonara", "Sapumal Kumaraya (Sembahap Perumal)", "Cankili Kumaran"], 2, "Sapumal Kumaraya conquered Jaffna and later became King Bhuvanekabahu VI of Kotte."],
+      [87, 6, "Who was the last king of Jaffna, captured by the Portuguese in 1619?", ["Cankili I", "Segarajasekaran", "Cankili Kumaran (Cankili II)", "Pararajasekaran"], 2, "Portuguese forces led by Filipe de Oliveira captured Cankili II in 1619."],
+      [88, 6, "Which kingdom was NOT formed as a result of the 1521 'Wijayaba Kollaya' (Spoiling of Vijayabahu)?", ["Kotte", "Raigama", "Kandy", "Sitawaka"], 2, "Kotte split into Kotte, Sitawaka, and Raigama; Kandy already existed independently."],
+      [89, 6, "Which Sitawaka prince defeated the Portuguese at the Battle of Mulleriyawa?", ["Bhuvanekabahu", "Dharmapala", "Tikiri Bandara (Rajasinghe I)", "Mayadunne"], 2, "Prince Tikiri Bandara, later King Rajasinghe I, crushed the Portuguese at Mulleriyawa (1562)."],
+      [90, 6, "Which king bequeathed the Kotte Kingdom to the King of Portugal through a deed of gift (will)?", ["Mayadunne", "Bhuvanekabahu", "Parakramabahu VI", "Dharmapala"], 3, "Don Juan Dharmapala, who converted to Catholicism, signed the deed of gift in 1580."],
+      [91, 6, "Which king founded the city of Kandy (Senkadagala)?", ["Senasammata Vikramabahu", "Rajasinghe II", "Senarat", "Vimaladharmasuriya I"], 0, "Senasammata Vikramabahu established Senkadagala in the late 15th century."],
+      [92, 6, "Which Kandyan king defeated the Portuguese at the Battle of Danture (1594)?", ["Vimaladharmasuriya I", "Rajasinghe II", "Senarat", "Rajasinghe I"], 0, "Vimaladharmasuriya I's victory at Danture secured Kandy's independence."],
+      [93, 6, "Which Kandyan king signed a treaty with the Dutch in 1638?", ["Vimaladharmasuriya I", "Kirthi Sri Rajasinha", "Sri Vijaya Rajasinha", "Rajasinghe II"], 3, "Rajasinghe II sought Dutch military aid to expel the Portuguese."],
+      [94, 6, "Which king defeated the Portuguese at the Battle of Gannoruwa in 1638?", ["Rajasinghe II", "Mayadunne", "Senarat", "Rajasinghe I"], 0, "The Battle of Gannoruwa inflicted a devastating defeat on the Portuguese."],
+      [95, 6, "Who was the first Nayakkar dynasty king to rule Kandy?", ["Sri Vijaya Rajasinha", "Sri Vikrama Rajasinha", "Rajadhi Rajasinha", "Kirthi Sri Rajasinha"], 0, "Nayakkar rule in Kandy began with Sri Vijaya Rajasinha in 1739."],
+      [96, 6, "Which monk led efforts to bring Buddhist Upasampada from Siam (Thailand) during Kirthi Sri Rajasinha's reign?", ["Hikkaduwe Sri Sumangala Thero", "Weliwita Saranankara Thero", "Sri Rahula Thero", "Mahanama Thero"], 1, "Weliwita Sri Saranankara Thero helped establish the Siyam Nikaya in 1753."],
+      [97, 6, "Who was the last king of the Kandyan Kingdom?", ["Kirthi Sri Rajasinha", "Rajadhi Rajasinha", "Sri Vikrama Rajasinha", "Sri Vijaya Rajasinha"], 2, "Sri Vikrama Rajasinha was deposed and captured by the British in 1815."],
+      [98, 6, "Who was the highest-ranking official next to the king in the Kandyan Kingdom?", ["Disawe", "First Adigar (Maha Adikaram)", "Korale", "Rate Mahattaya"], 1, "Of the two Adigars, the First Adigar held the highest administrative authority under the king."],
+      [99, 6, "Who was in charge of administering a 'Disavani' in the Kandyan Kingdom?", ["Captain General", "Disawe", "First Adigar", "Mudaliyar"], 1, "The Kandyan Kingdom was divided into Disavanis (governed by Disawes) and Ratas."],
+      [100, 6, "What was the primary reason the Kandyan Kingdom remained independent for so long?", ["European weapons", "Large navy", "Extensive foreign trade", "Mountainous geography"], 3, "Dense forests and rugged mountains provided a formidable natural defense."],
+
+      [101, 7, "Who was the Portuguese naval commander who arrived in Sri Lanka in 1505?", ["Lourenço de Almeida", "Filipe de Oliveira", "Spilbergen", "Vasco da Gama"], 0, "Lourenço de Almeida landed in Sri Lanka (Galle/Colombo) in 1505."],
+      [102, 7, "What was the main economic motive for the Portuguese coming to Sri Lanka?", ["Spice (cinnamon) trade", "Tea cultivation", "Coal mining", "Rubber production"], 0, "Sri Lankan cinnamon was in huge demand across Europe."],
+      [103, 7, "In which year did the Portuguese build their first fort in Colombo?", ["1518", "1505", "1656", "1597"], 0, "With the permission of the Kotte king, the Portuguese built the Colombo fort in 1518."],
+      [104, 7, "What was the title of the administrative head of Portuguese-controlled territories?", ["Disawe", "Captain General", "Government Agent", "Governor"], 1, "The Captain General administered Portuguese territories from Colombo."],
+      [105, 7, "What land and tax register was introduced by the Portuguese?", ["Galpotha", "Thesawalamai", "Thombo", "Sannas"], 2, "The Thombo register recorded land ownership and taxes, and was later continued by the Dutch."],
+      [106, 7, "Which Jaffna king is recorded as having killed Catholic converts in Mannar in 1544?", ["Cankili I", "Sapumal Kumaraya", "Cankili II", "Pararajasekaran"], 0, "This incident led to Portuguese military intervention in Jaffna."],
+      [107, 7, "Who was the first Dutch envoy to meet the Kandyan king in 1602?", ["Baldaeus", "Frederick North", "Joris van Spilbergen", "Rijcklof van Goens"], 2, "Spilbergen landed at Batticaloa and met King Vimaladharmasuriya I."],
+      [108, 7, "In which year did the Dutch capture Colombo from the Portuguese?", ["1640", "1658", "1638", "1656"], 3, "The Dutch captured Galle in 1640 and Colombo in 1656."],
+      [109, 7, "What was the result of the Dutch capturing Jaffna, the last Portuguese stronghold, in 1658?", ["Fall of the Kandyan Kingdom", "Complete expulsion of the Portuguese from Sri Lanka", "Arrival of the British", "Formation of the Kotte Kingdom"], 1, "Portuguese rule in Sri Lanka ended completely in 1658."],
+      [110, 7, "By what abbreviation is the Dutch East India Company known?", ["WTO", "UNO", "EIC", "VOC"], 3, "VOC stands for Vereenigde Oostindische Compagnie."],
+      [111, 7, "Which general law introduced by the Dutch is still practiced in Sri Lanka today?", ["Muslim Law", "Kandyan Law", "Thesawalamai Law", "Roman-Dutch Law"], 3, "Roman-Dutch Law remains the residuary/common law of Sri Lanka."],
+      [112, 7, "What legal code did the Dutch compile from the customary laws of the Jaffna Tamils?", ["Thesawalamai", "Thombo", "Kandyan Law", "Roman-Dutch Law"], 0, "Thesawalamai was codified by the Dutch in 1707."],
+      [113, 7, "Who started cultivating cinnamon in organized plantations rather than harvesting it wild?", ["Portuguese", "Dutch", "Arabs", "British"], 1, "The Dutch pioneered systematic cinnamon plantations in Sri Lanka."],
+      [114, 7, "Which branch of Christianity did the Dutch promote in Sri Lanka?", ["Catholicism", "Anglicanism", "Methodism", "Protestantism (Dutch Reformed Church)"], 3, "The Dutch actively promoted the Protestant Dutch Reformed Church."],
+      [115, 7, "What is the ethnic group in Sri Lanka descended from European (Portuguese and Dutch) settlers called?", ["Malays", "Moors", "Burghers", "Veddas"], 2, "Descendants of Portuguese and Dutch colonists are known as Burghers."],
+      [116, 7, "Which fort expanded by the Dutch was declared a UNESCO World Heritage Site?", ["Batticaloa Fort", "Trincomalee Fort", "Galle Fort", "Jaffna Fort"], 2, "Galle Fort was inscribed as a UNESCO World Heritage Site in 1988."],
+      [117, 7, "What did the Dutch construct along the coastal areas for inland transport?", ["Railways", "Airports", "Canals", "Highways"], 2, "The Dutch built an extensive coastal canal network to transport cinnamon and goods."],
+      [118, 7, "What was the outcome of the 1766 Dutch-Kandyan Treaty?", ["Kandy ceded the entire coastline to the Dutch", "The Kandyan king was arrested", "Kandy was handed over to the British", "The Dutch left Sri Lanka"], 0, "Signed during Kirthi Sri Rajasinha's reign, this treaty cut Kandy off from the sea."],
+
+      [119, 8, "In which country did the European Renaissance first begin?", ["Italy", "Germany", "France", "England"], 0, "The Renaissance began in Florence, Italy, in the 14th century."],
+      [120, 8, "Who invented the movable-type printing press?", ["James Watt", "Galileo", "Copernicus", "Johannes Gutenberg"], 3, "Gutenberg's printing press revolutionized the rapid spread of knowledge."],
+      [121, 8, "Who painted the 'Mona Lisa'?", ["Raphael", "Shakespeare", "Michelangelo", "Leonardo da Vinci"], 3, "Leonardo da Vinci was a quintessential Renaissance polymath and artist."],
+      [122, 8, "Who initiated the Protestant Reformation?", ["Martin Luther", "Henry VIII", "Ignatius of Loyola", "John Calvin"], 0, "Martin Luther sparked the Reformation in 1517 by criticizing Catholic Church practices."],
+      [123, 8, "What was a major consequence of the Ottoman Turks capturing Constantinople in 1453?", ["Industrial Revolution", "World War I", "French Revolution", "Search for new sea routes to the East"], 3, "Blocked overland trade routes drove Europeans to seek sea passages to Asia."],
+      [124, 8, "Which explorer reached the Americas in 1492?", ["Magellan", "Christopher Columbus", "Vasco da Gama", "Bartolomeu Dias"], 1, "Sponsored by Spain, Columbus landed in the Americas in 1492."],
+      [125, 8, "Who reached India (Calicut) by sea in 1498?", ["Magellan", "Lourenço de Almeida", "Columbus", "Vasco da Gama"], 3, "Vasco da Gama sailed around the Cape of Good Hope to reach India."],
+      [126, 8, "Who led the first expedition to circumnavigate the globe?", ["Columbus", "Vasco da Gama", "Ferdinand Magellan", "James Cook"], 2, "Magellan's expedition proved that the Earth is round."],
+      [127, 8, "In which country did the Industrial Revolution first begin?", ["Britain", "United States", "France", "Japan"], 0, "The Industrial Revolution began in Britain in the 18th century."],
+      [128, 8, "Who improved the steam engine, making it practical for industrial use?", ["James Hargreaves", "James Watt", "Richard Arkwright", "George Stephenson"], 1, "James Watt's improved steam engine powered factories and transport."],
+      [129, 8, "Which of the following was NOT a result of the Industrial Revolution?", ["Emergence of a working class", "Urbanization", "Expansion of agricultural villages", "Colonial expansion"], 2, "People migrated from rural villages into growing industrial cities."],
+      [130, 8, "Why did European nations seek colonies after the Industrial Revolution?", ["Need for raw materials and markets", "Low population", "Only for spreading religion", "Decline of industries"], 0, "Industrial factories needed cheap raw materials and overseas markets for finished goods."],
+      [131, 8, "In which year was the American Declaration of Independence issued?", ["1815", "1776", "1848", "1789"], 1, "The Declaration of Independence was adopted on July 4, 1776."],
+      [132, 8, "Which revolution is associated with the slogan 'Liberty, Equality, Fraternity'?", ["Industrial Revolution", "French Revolution", "Russian Revolution", "American Revolution"], 1, "This iconic motto emerged from the French Revolution of 1789."],
+
+      [133, 9, "In which year did the British capture the coastal areas of Sri Lanka from the Dutch?", ["1796", "1802", "1818", "1815"], 0, "The British took control of the Dutch coastal territories in 1796."],
+      [134, 9, "Who shared power under the 'Dual Administration' from 1798 to 1802?", ["British Crown and East India Company", "Portuguese and Dutch", "Dutch and British", "Kandyan King and British"], 0, "Administration was split between the British Crown and the British East India Company."],
+      [135, 9, "In which year was the Treaty of Amiens signed, making Sri Lanka a British Crown Colony?", ["1815", "1796", "1833", "1802"], 3, "Under the 1802 Treaty of Amiens, Sri Lanka formally became a Crown Colony."],
+      [136, 9, "Who was the first British Governor of Sri Lanka?", ["William Gregory", "Edward Barnes", "Frederick North", "Robert Brownrigg"], 2, "Frederick North was appointed as the first British Governor in 1798."],
+      [137, 9, "Which Vanni chieftain attacked the Mullaitivu fort in 1803 and resisted British rule?", ["Keppetipola", "Pandara Vanniyan", "Puran Appu", "Cankili Kumaran"], 1, "Pandara Vanniyan is remembered as a heroic Vanni resistance leader against the British."],
+      [138, 9, "In which year was the Kandyan Convention signed?", ["1848", "1802", "1815", "1818"], 2, "The Kandyan Convention was signed on March 2, 1815."],
+      [139, 9, "Who was the British Governor when the Kandyan Convention was signed?", ["Torrington", "Frederick North", "Robert Brownrigg", "Colebrooke"], 2, "Governor Robert Brownrigg led the British campaign to annex Kandy."],
+      [140, 9, "Which Kandyan chieftain assisted the British in capturing Kandy?", ["Pandara Vanniyan", "Keppetipola", "Ehelepola", "Gongalegoda Banda"], 2, "Following a bitter conflict with the king, Ehelepola supported the British."],
+      [141, 9, "Where was the captured King Sri Vikrama Rajasinha exiled?", ["Madurai", "Chennai", "Vellore", "Calcutta"], 2, "Sri Vikrama Rajasinha was exiled to Vellore Fort in South India."],
+      [142, 9, "What did the British promise to protect under the Kandyan Convention?", ["Catholicism", "Buddhism", "Cinnamon trade", "Rajakariya"], 1, "Clause 5 of the Kandyan Convention pledged to maintain and protect Buddhism."],
+      [143, 9, "Who led the 1818 Uva-Wellassa Rebellion?", ["Keppetipola Disawe", "Puran Appu", "Ehelepola", "Molligoda"], 0, "Monarawila Keppetipola Disawe led the Great Rebellion of 1818."],
+      [144, 9, "Who were the leaders of the 1848 Matale Rebellion?", ["Anagarika Dharmapala & Olcott", "Gongalegoda Banda & Puran Appu", "Keppetipola & Ehelepola", "D.S. Senanayake & A.E. Goonesinha"], 1, "Gongalegoda Banda and Veera Puran Appu led the 1848 uprising."],
+      [145, 9, "What was the immediate cause of the 1848 Rebellion?", ["Free education", "Universal franchise", "Decline of tea cultivation", "Newly imposed taxes"], 3, "Unpopular taxes imposed by Governor Torrington (on dogs, guns, shops, boats, and roads) sparked the rebellion."],
+      [146, 9, "Which 1833 reform established the Legislative Council and Executive Council?", ["Manning Reforms", "Colebrooke-Cameron Reforms", "Donoughmore Reforms", "Soulbury Reforms"], 1, "The 1833 Colebrooke-Cameron Reforms established both councils and unified the island's administration."],
+      [147, 9, "What was abolished in 1832 on the recommendation of Colebrooke?", ["English education", "Roman-Dutch Law", "Rajakariya", "Legislative Council"], 2, "Compulsory state labor (Rajakariya) was abolished in 1832 to promote free labor."],
+      [148, 9, "Into how many provinces was Sri Lanka divided under the Colebrooke Reforms?", ["Three", "Seven", "Nine", "Five"], 3, "Sri Lanka was unified and divided into five administrative provinces in 1833."],
+      [149, 9, "Who recommended a uniform judicial system and the jury system for all citizens?", ["Charles Cameron", "Manning", "Colebrooke", "Donoughmore"], 0, "Charles Cameron recommended judicial reforms including uniform courts and trial by jury."],
+      [150, 9, "Who was appointed as the administrative head of a province under the Colebrooke Reforms?", ["Disawe", "First Adigar", "Government Agent", "Captain General"], 2, "Each of the five provinces was placed under a Government Agent (GA)."],
+
+      [151, 10, "What was the main reason for the collapse of coffee cultivation in the 19th century?", ["Labor shortage", "Coffee leaf disease", "Severe drought", "Floods"], 1, "The fungal coffee leaf rust (Hemileia vastatrix) wiped out Sri Lanka's coffee estates in the 1870s–1880s."],
+      [152, 10, "Who is considered the pioneer of commercial tea cultivation in Sri Lanka?", ["William Gregory", "Edward Barnes", "James Taylor", "Frederick North"], 2, "James Taylor pioneered commercial tea cultivation at Loolecondera Estate in 1867."],
+      [153, 10, "What was the primary objective of the Waste Lands (Crown Lands) Ordinance of 1840?", ["Restoring tanks", "Giving land to farmers", "Acquiring land for plantations", "Developing paddy farming"], 2, "Uncultivated and undocumented lands were vested in the Crown and sold cheaply to European planters."],
+      [154, 10, "Which laborers were brought by the British to work on plantations?", ["Chinese laborers", "Malay laborers", "African laborers", "South Indian Tamil laborers"], 3, "British planters recruited South Indian Tamil laborers to work on coffee and tea estates."],
+      [155, 10, "Which was the first railway line opened in Sri Lanka?", ["Colombo–Galle", "Colombo–Jaffna", "Colombo–Kandy", "Colombo–Ambepussa"], 3, "The first railway line from Colombo to Ambepussa opened in 1864 (later extended to Kandy in 1867)."],
+      [156, 10, "Which Governor built the Colombo–Kandy road?", ["Edward Barnes", "Frederick North", "Torrington", "William Gregory"], 0, "Governor Sir Edward Barnes oversaw the construction of the Colombo–Kandy highway."],
+      [157, 10, "Where was rubber first planted in Sri Lanka?", ["Peradeniya", "Henarathgoda (Gampaha)", "Nuwara Eliya", "Hakgala"], 1, "Rubber seedlings were first planted at the Henarathgoda Botanical Garden in Gampaha (1876)."],
+      [158, 10, "Which district is NOT part of the Coconut Triangle?", ["Puttalam", "Kurunegala", "Nuwara Eliya", "Gampaha"], 2, "The Coconut Triangle consists of Puttalam, Kurunegala, and Gampaha (Colombo/Chilaw)."],
+      [159, 10, "What is an economy where a modern plantation sector and traditional rural agriculture coexist called?", ["Open economy", "Socialist economy", "Dual economy", "Closed economy"], 2, "British colonial rule created a dual economy split between export plantations and subsistence farming."],
+      [160, 10, "Which Governor created the North Central Province and restored ancient tanks?", ["Robert Brownrigg", "William Gregory", "Edward Barnes", "Frederick North"], 1, "Governor Sir William Gregory created the North Central Province in 1873 and restored major tanks."],
+      [161, 10, "Which economic practice was abolished based on the Colebrooke recommendations?", ["Paddy cultivation", "Plantation sector", "Government trade monopoly", "Port trade"], 2, "The government's cinnamon and trade monopoly was abolished to encourage free enterprise."],
+      [162, 10, "In which year was the Rupee currency introduced in Sri Lanka?", ["1802", "1948", "1872", "1833"], 2, "The Sri Lankan Rupee was introduced in 1872, replacing pounds, shillings, and pence."],
+      [163, 10, "What was the Colombo Academy (founded in 1835) later renamed?", ["Ananda College", "Zahira College", "Jaffna College", "Royal College"], 3, "Colombo Academy became Royal College, Colombo."],
+      [164, 10, "Which higher education institution was founded in Jaffna by American missionaries in 1823?", ["Colombo Academy", "Vidyodaya Pirivena", "Saivaprakasa Vidyasalai", "Batticotta Seminary"], 3, "American missionaries established the prestigious Batticotta Seminary in Vaddukoddai in 1823."],
+      [165, 10, "Who is revered as the 'Father of Free Education' in Sri Lanka?", ["Arumuka Navalar", "Ponnambalam Arunachalam", "D.S. Senanayake", "C.W.W. Kannangara"], 3, "Dr. C.W.W. Kannangara introduced the Free Education Scheme in 1945."],
+      [166, 10, "Which main port was developed during the British period to export plantation produce?", ["Colombo", "Galle", "Mathota", "Trincomalee"], 0, "Colombo Harbor was modernized with breakwaters to become the chief export port."],
+
+      [167, 11, "Who debated on behalf of the Buddhists in the 1873 Panadura Debate?", ["Migettuwatte Gunananda Thero", "Anagarika Dharmapala", "Hikkaduwe Sri Sumangala Thero", "Weliwita Saranankara Thero"], 0, "Ven. Migettuwatte Gunananda Thero led the Buddhist side in the historic Panadura Debate."],
+      [168, 11, "Who arrived in Sri Lanka in 1880 and founded the Buddhist Theosophical Society?", ["Colebrooke", "Frederick North", "James Taylor", "Henry Steel Olcott"], 3, "Colonel Henry Steel Olcott founded the Buddhist Theosophical Society to revive Buddhist education."],
+      [169, 11, "Which prominent Colombo school was founded by the Buddhist Theosophical Society?", ["Royal College", "Ananda College", "S. Thomas' College", "Zahira College"], 1, "Ananda College was established in Colombo in 1886 by the Buddhist Theosophical Society."],
+      [170, 11, "Who founded the Maha Bodhi Society?", ["Anagarika Dharmapala", "Olcott", "Piyadasa Sirisena", "Gunananda Thero"], 0, "Anagarika Dharmapala founded the Maha Bodhi Society in 1891."],
+      [171, 11, "Who established schools and a printing press to champion the Hindu revival?", ["Ponnambalam Ramanathan", "Arumuka Navalar", "G.G. Ponnambalam", "Siddi Lebbe"], 1, "Arumuka Navalar pioneered Hindu education, Tamil prose, and religious revival in Jaffna."],
+      [172, 11, "Who contributed to the Muslim revival and published the newspaper 'Muslim Nesan'?", ["T.B. Jayah", "M.C. Siddi Lebbe", "Arumuka Navalar", "Orabi Pasha"], 1, "M.C. Siddi Lebbe founded 'Muslim Nesan' in 1882 and promoted modern Muslim education."],
+      [173, 11, "Which exiled Egyptian leader helped establish Zahira College?", ["Orabi Pasha", "Anagarika Dharmapala", "Siddi Lebbe", "T.B. Jayah"], 0, "Orabi Pasha, exiled in Ceylon by the British, inspired and supported the founding of Zahira College (1892)."],
+      [174, 11, "Which leaders were prominently involved in the Temperance Movement that intensified in 1912?", ["Olcott & Taylor", "D.S. Senanayake & F.R. Senanayake", "Keppetipola & Ehelepola", "Colebrooke & Cameron"], 1, "D.S. Senanayake and F.R. Senanayake were key leaders of the Temperance Movement."],
+      [175, 11, "Who traveled to England to plead for the release of Sinhalese leaders arrested after the 1915 riots?", ["Sir Ponnambalam Arunachalam", "Arumuka Navalar", "Sir Ponnambalam Ramanathan", "G.G. Ponnambalam"], 2, "Sir Ponnambalam Ramanathan famously sailed to Britain during WWI to campaign for their release."],
+      [176, 11, "Who was elected as the 'Educated Ceylonese' representative under the 1910 Crewe-McCallum Reforms?", ["Marcus Fernando", "D.S. Senanayake", "Sir Ponnambalam Ramanathan", "James Peiris"], 2, "Sir Ponnambalam Ramanathan won the first island-wide Educated Ceylonese seat."],
+      [177, 11, "Who was the first President of the Ceylon National Congress founded in 1919?", ["James Peiris", "S.W.R.D. Bandaranaike", "D.S. Senanayake", "Sir Ponnambalam Arunachalam"], 3, "Sir Ponnambalam Arunachalam served as the founding President of the Ceylon National Congress."],
+      [178, 11, "Which reform first introduced territorial representation to the Legislative Council?", ["Soulbury Reforms", "Manning Reforms (1920)", "Colebrooke Reforms", "Donoughmore Reforms"], 1, "The 1920 Manning Reforms introduced territorial electorates for the first time."],
+      [179, 11, "Which constitution granted universal adult franchise to all citizens over the age of 21?", ["Soulbury Constitution", "Donoughmore Constitution (1931)", "1972 Constitution", "Manning Constitution"], 1, "The 1931 Donoughmore Constitution made Sri Lanka one of the first Asian nations with universal suffrage."],
+      [180, 11, "How many Executive Committees were established under the Donoughmore Constitution?", ["7", "10", "5", "9"], 0, "Seven Executive Committees managed government ministries in the State Council."],
+      [181, 11, "Who is considered the pioneer of the Sri Lankan labor movement?", ["A.E. Goonesinha", "D.S. Senanayake", "James Taylor", "Anagarika Dharmapala"], 0, "A.E. Goonesinha founded the Ceylon Labour Union in 1922."],
+      [182, 11, "Which organization boycotted the 1931 State Council elections demanding full independence (Swaraj)?", ["Ceylon National Congress", "Jaffna Youth Congress", "Maha Bodhi Society", "Lanka Sama Samaja Party"], 1, "The Jaffna Youth Congress led a boycott of the 1931 elections in Jaffna demanding complete independence."],
+      [183, 11, "Which was the first leftist political party founded in Sri Lanka (1935)?", ["Lanka Sama Samaja Party", "Tamil Congress", "Sri Lanka Freedom Party", "United National Party"], 0, "The Lanka Sama Samaja Party (LSSP) was founded in December 1935."],
+      [184, 11, "Who put forward the 'Fifty-Fifty' balanced representation demand?", ["Arumuka Navalar", "G.G. Ponnambalam", "S.J.V. Chelvanayakam", "Ponnambalam Arunachalam"], 1, "G.G. Ponnambalam proposed 50% seats for the majority and 50% for minorities before the Soulbury Commission."],
+      [185, 11, "Which constitution introduced a parliamentary system with a Senate (upper house)?", ["Soulbury Constitution", "1972 Constitution", "1978 Constitution", "Donoughmore Constitution"], 0, "The 1947 Soulbury Constitution established a bicameral Parliament (House of Representatives and Senate)."],
+      [186, 11, "What is the date of Sri Lanka's independence and who was its first Prime Minister?", ["Feb 4, 1948 – S.W.R.D. Bandaranaike", "May 22, 1972 – Sirimavo Bandaranaike", "Feb 4, 1948 – D.S. Senanayake", "Aug 15, 1947 – D.S. Senanayake"], 2, "Sri Lanka gained independence on February 4, 1948, with D.S. Senanayake as its first Prime Minister."],
+
+      [187, 12, "Which was the first multipurpose irrigation project in independent Sri Lanka?", ["Mahaweli Project", "Gal Oya Project", "Uda Walawe Project", "Parakrama Samudraya"], 1, "The Gal Oya Project (Senanayake Samudraya), launched in 1949, was the first multipurpose scheme."],
+      [188, 12, "Which Prime Minister introduced the Official Language Act in 1956?", ["S.W.R.D. Bandaranaike", "D.S. Senanayake", "Dudley Senanayake", "J.R. Jayewardene"], 0, "S.W.R.D. Bandaranaike enacted the Official Language Act (Sinhala Only Act) in 1956."],
+      [189, 12, "Who was the world's first female Prime Minister?", ["Golda Meir", "Indira Gandhi", "Sirimavo Bandaranaike", "Margaret Thatcher"], 2, "Sirimavo Bandaranaike became the world's first female Prime Minister in 1960."],
+      [190, 12, "In which year was Sri Lanka declared a Republic?", ["1948", "1978", "1956", "1972"], 3, "Sri Lanka became a Republic on May 22, 1972, under the First Republican Constitution."],
+      [191, 12, "Which constitution introduced the Executive Presidency in Sri Lanka?", ["1972 Constitution", "Soulbury Constitution", "1978 Constitution", "Donoughmore Constitution"], 2, "The 1978 Second Republican Constitution introduced the Executive Presidential system."],
+      [192, 12, "Which reservoir was constructed under the Accelerated Mahaweli Development Project?", ["Parakrama Samudraya", "Kala Wewa", "Minneriya", "Victoria"], 3, "Victoria Reservoir (along with Kotmale, Randenigala, and Maduru Oya) was built under the Accelerated Mahaweli Project."],
+      [193, 12, "In which year did Sri Lanka become a member of the United Nations?", ["1945", "1955", "1948", "1972"], 1, "Sri Lanka was admitted to the United Nations in December 1955."],
+      [194, 12, "Which major international summit was held in Colombo in 1976?", ["SAARC Summit", "Non-Aligned Movement Summit", "Commonwealth Summit", "UN General Assembly"], 1, "Colombo hosted the 5th Non-Aligned Movement (NAM) Summit in 1976."],
+      [195, 12, "What was the immediate cause of World War I?", ["Germany's invasion of Poland", "French Revolution", "Assassination of Archduke Franz Ferdinand in Sarajevo", "Attack on Pearl Harbor"], 2, "The assassination of Archduke Franz Ferdinand on June 28, 1914 triggered World War I."],
+      [196, 12, "Which organization was formed to maintain world peace after World War I?", ["United Nations", "League of Nations", "Commonwealth", "Non-Aligned Movement"], 1, "The League of Nations was founded in 1920 following the Treaty of Versailles."],
+      [197, 12, "What was the immediate cause of World War II?", ["Atomic bomb attack", "Russian Revolution", "Sarajevo assassination", "Germany's invasion of Poland in 1939"], 3, "Nazi Germany invaded Poland on September 1, 1939, starting World War II."],
+      [198, 12, "In which year did Japanese aircraft bomb Colombo during World War II?", ["1942", "1945", "1939", "1914"], 0, "Japanese forces launched the Easter Sunday Raid on Colombo on April 5, 1942."],
+      [199, 12, "Which was the first city to be hit by an atomic bomb?", ["Berlin", "Hiroshima", "Tokyo", "Nagasaki"], 1, "The United States dropped the first atomic bomb on Hiroshima on August 6, 1945."],
+      [200, 12, "In which year was the United Nations founded, and where is its headquarters located?", ["1920 – Geneva", "1945 – London", "1945 – New York", "1955 – Paris"], 2, "The United Nations was founded in 1945 and is headquartered in New York City."]
+    ];
+
+    // Map raw arrays to structured objects
+    const ALL_QUESTIONS = RAW_QUESTIONS.map(([id, unit, question, options, correct, explanation]) => ({
+      id, unit, question, options, correct, explanation
+    }));
+
+    // LocalStorage Key
+    const STORAGE_KEY = 'gce_ol_history_200_progress_v1';
+
+    // Application State
+    let state = {
+      selectedMode: 'practice', // 'practice' | 'exam'
+      activeView: 'dashboard',  // 'dashboard' | 'quiz' | 'results'
+      quizTitle: '',
+      questions: [],
+      currentIndex: 0,
+      answers: {},              // { questionId: optionIndex }
+      flagged: new Set(),       // Set of questionIds
+      navFilter: 'all',         // 'all' | 'unanswered' | 'flagged'
+      navSearch: '',
+      reviewFilter: 'all',      // 'all' | 'missed' | 'correct' | 'flagged'
+      timerInterval: null,
+      secondsElapsed: 0,
+      secondsRemaining: 0,
+      masteredIds: new Set(),   // Saved in localStorage
+      unitBestScores: {}        // { unitId: bestPercentage }
+    };
+
+    // ==================== PERSISTENCE ====================
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.masteredIds = new Set(parsed.masteredIds || []);
+          state.unitBestScores = parsed.unitBestScores || {};
+        }
+      } catch (e) {
+        console.warn('Could not load saved progress:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredIds: Array.from(state.masteredIds),
+          unitBestScores: state.unitBestScores
+        }));
+      } catch (e) {
+        console.warn('Could not save progress:', e);
+      }
+      updateGlobalMasteryBadge();
+    }
+
+    function updateGlobalMasteryBadge() {
+      const count = state.masteredIds.size;
+      document.getElementById('global-mastery-text').textContent = `${count} / 200 Mastered`;
+    }
+
+    // ==================== CUSTOM MODAL ====================
+    let modalConfirmCallback = null;
+
+    function showModal(title, message, confirmText = 'Confirm', onConfirm = null, showCancel = true) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-confirm-btn').textContent = confirmText;
+      document.getElementById('modal-cancel-btn').style.display = showCancel ? 'inline-block' : 'none';
+      modalConfirmCallback = onConfirm;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modal-cancel-btn').addEventListener('click', hideModal);
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      const cb = modalConfirmCallback;
+      hideModal();
+      if (cb) cb();
+    });
+
+    // ==================== VIEW SWITCHING ====================
+    function switchView(viewName) {
+      state.activeView = viewName;
+      document.getElementById('dashboard-view').classList.toggle('hidden', viewName !== 'dashboard');
+      document.getElementById('quiz-view').classList.toggle('hidden', viewName !== 'quiz');
+      document.getElementById('results-view').classList.toggle('hidden', viewName !== 'results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== DASHBOARD ====================
+    function updateModeButtons() {
+      const pBtn = document.getElementById('mode-practice-btn');
+      const eBtn = document.getElementById('mode-exam-btn');
+      if (state.selectedMode === 'practice') {
+        pBtn.className = 'mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center bg-white text-slate-900 border-white shadow-sm';
+        eBtn.className = 'mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center bg-white/5 text-white border-white/20 hover:bg-white/10';
+      } else {
+        eBtn.className = 'mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center bg-white text-slate-900 border-white shadow-sm';
+        pBtn.className = 'mode-btn px-3 py-2.5 rounded-xl text-sm font-semibold transition-all border text-center bg-white/5 text-white border-white/20 hover:bg-white/10';
+      }
+    }
+
+    function renderUnitsDashboard(filterText = '') {
+      const grid = document.getElementById('units-grid');
+      grid.innerHTML = '';
+      const q = filterText.trim().toLowerCase();
+
+      UNITS.forEach(unit => {
+        const unitQuestions = ALL_QUESTIONS.filter(item => item.unit === unit.id);
+        if (q && !unit.title.toLowerCase().includes(q) && !unit.grade.toLowerCase().includes(q) && !`unit ${unit.id}`.includes(q)) {
+          return;
+        }
+        const masteredCount = unitQuestions.filter(item => state.masteredIds.has(item.id)).length;
+        const pct = Math.round((masteredCount / unitQuestions.length) * 100);
+        const bestScore = state.unitBestScores[unit.id];
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wide ${unit.grade === 'Grade 10' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-indigo-50 text-indigo-700 border border-indigo-100'}">
+                Unit ${String(unit.id).padStart(2, '0')} • ${unit.grade}
+              </span>
+              <span class="text-xs font-semibold text-slate-400">${unit.range} (${unitQuestions.length} Qs)</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${unit.title}</h4>
+          </div>
+
+          <div class="space-y-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-500 font-medium">Mastery: ${masteredCount}/${unitQuestions.length}</span>
+                <span class="font-bold ${pct >= 75 ? 'text-emerald-600' : 'text-slate-700'}">${pct}%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              ${bestScore !== undefined ? `<p class="text-[11px] text-slate-400">Best Session: <strong class="text-slate-600">${bestScore}%</strong></p>` : ''}
+            </div>
+
+            <button data-unit-id="${unit.id}" class="start-unit-btn w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+              Start Unit ${unit.id}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.start-unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const unitId = Number(btn.getAttribute('data-unit-id'));
+          const unit = UNITS.find(u => u.id === unitId);
+          const qs = ALL_QUESTIONS.filter(q => q.unit === unitId);
+          startQuiz(`Unit ${unit.id}: ${unit.title}`, qs);
+        });
+      });
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function startQuiz(title, questionsList) {
+      stopTimer();
+      state.quizTitle = title;
+      state.questions = questionsList;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = new Set();
+      state.navFilter = 'all';
+      state.navSearch = '';
+      state.secondsElapsed = 0;
+      state.secondsRemaining = questionsList.length * 60; // 1 minute per question
+
+      document.getElementById('nav-search').value = '';
+      document.getElementById('quiz-title').textContent = title;
+
+      const modePill = document.getElementById('quiz-mode-pill');
+      if (state.selectedMode === 'practice') {
+        modePill.textContent = 'Practice Mode';
+        modePill.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-blue-100 text-blue-800';
+      } else {
+        modePill.textContent = 'Exam Mode';
+        modePill.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800';
+      }
+
+      updateNavFilterButtons();
+      switchView('quiz');
+      renderCurrentQuestion();
+      renderNavigatorGrid();
+      startTimer();
+    }
+
+    function formatTime(totalSeconds) {
+      const s = Math.max(0, totalSeconds);
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      const display = document.getElementById('timer-display');
+      const timerBox = document.getElementById('timer-box');
+      timerBox.classList.remove('bg-rose-100', 'text-rose-700', 'border-rose-300');
+
+      const tick = () => {
+        if (state.selectedMode === 'exam') {
+          display.textContent = formatTime(state.secondsRemaining);
+          if (state.secondsRemaining <= 60) {
+            timerBox.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-300');
+          }
+          if (state.secondsRemaining <= 0) {
+            stopTimer();
+            finishQuiz();
+            return;
+          }
+          state.secondsRemaining--;
+          state.secondsElapsed++;
+        } else {
+          display.textContent = formatTime(state.secondsElapsed);
+          state.secondsElapsed++;
+        }
+      };
+
+      tick();
+      state.timerInterval = setInterval(tick, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = state.questions[state.currentIndex];
+      const unitObj = UNITS.find(u => u.id === q.unit);
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isFlagged = state.flagged.has(q.id);
+
+      // Header progress
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById('quiz-progress-text').textContent =
+        `Question ${state.currentIndex + 1} of ${state.questions.length} • ${answeredCount} Answered`;
+      document.getElementById('quiz-progress-bar').style.width =
+        `${Math.round((answeredCount / state.questions.length) * 100)}%`;
+
+      // Meta badges
+      document.getElementById('q-number-badge').textContent = `Q${q.id}`;
+      document.getElementById('q-unit-badge').textContent = `Unit ${unitObj.id}: ${unitObj.title}`;
+
+      // Flag button
+      const flagBtn = document.getElementById('flag-btn');
+      const flagText = document.getElementById('flag-btn-text');
+      if (isFlagged) {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors bg-amber-100 text-amber-800 border-amber-300';
+        flagText.textContent = 'Flagged';
+      } else {
+        flagBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300';
+        flagText.textContent = 'Flag for Review';
+      }
+
+      // Question text
+      document.getElementById('question-text').textContent = q.question;
+
+      // Options
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        let btnStyle = 'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+        let badgeStyle = 'bg-slate-100 text-slate-600 border-slate-200';
+
+        if (state.selectedMode === 'practice' && isAnswered) {
+          if (idx === q.correct) {
+            btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-500';
+            badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+          } else if (idx === userAns && idx !== q.correct) {
+            btnStyle = 'border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500';
+            badgeStyle = 'bg-rose-600 text-white border-rose-600';
+          } else {
+            btnStyle = 'border-slate-200 bg-slate-50/60 text-slate-400';
+          }
+        } else if (isAnswered && idx === userAns) {
+          // Exam mode selected state
+          btnStyle = 'border-blue-600 bg-blue-50 text-blue-950 ring-1 ring-blue-600';
+          badgeStyle = 'bg-blue-600 text-white border-blue-600';
+        }
+
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-center gap-3.5 ${btnStyle}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeStyle}">${idx + 1}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Explanation box (Practice Mode only)
+      const expBox = document.getElementById('explanation-box');
+      if (state.selectedMode === 'practice' && isAnswered) {
+        const isCorrect = userAns === q.correct;
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+        expBox.classList.add(isCorrect ? 'bg-emerald-50' : 'bg-rose-50', isCorrect ? 'border-emerald-200' : 'border-rose-200');
+        document.getElementById('explanation-icon').innerHTML = isCorrect
+          ? '<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>'
+          : '<svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>';
+        const statusEl = document.getElementById('explanation-status');
+        statusEl.textContent = isCorrect ? 'Correct!' : `Incorrect — Correct Answer: (${q.correct + 1}) ${q.options[q.correct]}`;
+        statusEl.className = `font-bold mb-1 ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}`;
+        document.getElementById('explanation-text').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      document.getElementById('prev-btn').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      if (state.currentIndex === state.questions.length - 1) {
+        nextBtn.innerHTML = `Finish &amp; Grade <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+      } else {
+        nextBtn.innerHTML = `Next <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+      }
+    }
+
+    function selectOption(optionIdx) {
+      const q = state.questions[state.currentIndex];
+      // In practice mode, lock answer once chosen
+      if (state.selectedMode === 'practice' && state.answers[q.id] !== undefined) {
+        return;
+      }
+      state.answers[q.id] = optionIdx;
+
+      if (state.selectedMode === 'practice' && optionIdx === q.correct) {
+        state.masteredIds.add(q.id);
+        saveProgress();
+      }
+
+      renderCurrentQuestion();
+      renderNavigatorGrid();
+    }
+
+    function renderNavigatorGrid() {
+      const grid = document.getElementById('navigator-grid');
+      grid.innerHTML = '';
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById('nav-answered-count').textContent = `${answeredCount} / ${state.questions.length}`;
+
+      const search = state.navSearch.trim().toLowerCase();
+
+      state.questions.forEach((q, idx) => {
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isFlagged = state.flagged.has(q.id);
+
+        if (state.navFilter === 'unanswered' && isAnswered) return;
+        if (state.navFilter === 'flagged' && !isFlagged) return;
+        if (search && !String(q.id).includes(search) && !q.question.toLowerCase().includes(search)) return;
+
+        const tile = document.createElement('button');
+        let classes = 'h-9 rounded-lg text-xs font-bold transition-all border flex items-center justify-center relative ';
+
+        if (isFlagged) {
+          classes += 'bg-amber-400 text-amber-950 border-amber-500 ';
+        } else if (isAnswered) {
+          if (state.selectedMode === 'practice') {
+            classes += userAns === q.correct
+              ? 'bg-emerald-500 text-white border-emerald-600 '
+              : 'bg-rose-500 text-white border-rose-600 ';
+          } else {
+            classes += 'bg-blue-600 text-white border-blue-700 ';
+          }
+        } else {
+          classes += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ';
+        }
+
+        if (idx === state.currentIndex) {
+          classes += 'ring-2 ring-offset-1 ring-slate-900 scale-105 z-10 ';
+        }
+
+        tile.className = classes;
+        tile.textContent = q.id;
+        tile.title = `Q${q.id}: ${q.question}`;
+        tile.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+          renderNavigatorGrid();
+        });
+        grid.appendChild(tile);
+      });
+    }
+
+    function updateNavFilterButtons() {
+      document.querySelectorAll('.nav-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === state.navFilter;
+        btn.className = active
+          ? 'nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+          : 'nav-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+    }
+
+    // ==================== RESULTS & SELF-EVALUATION ====================
+    function getHandbookGrade(pct) {
+      if (pct >= 90) return { letter: 'A', label: 'Distinction', desc: 'Outstanding mastery! Equivalent to 180–200 / 200 on the official handbook scale.', bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700' };
+      if (pct >= 75) return { letter: 'B', label: 'Very Good', desc: 'Strong command of the syllabus. Equivalent to 150–179 / 200 on the official handbook scale.', bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700' };
+      if (pct >= 65) return { letter: 'C', label: 'Credit', desc: 'Solid foundation. Review your missed questions to push into Distinction (130–149 / 200 scale).', bg: 'bg-indigo-50', border: 'border-indigo-200', text: 'text-indigo-700' };
+      if (pct >= 35) return { letter: 'S', label: 'Ordinary Pass', desc: 'Passing level (70–129 / 200 scale). Focus on weak units and retry missed questions.', bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-700' };
+      return { letter: 'W', label: 'Needs Review', desc: 'Below 35% (0–69 / 200 scale). Use Practice Mode unit by unit to build core recall.', bg: 'bg-rose-50', border: 'border-rose-200', text: 'text-rose-700' };
+    }
+
+    function finishQuiz() {
+      stopTimer();
+
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+      const unitStats = {};
+
+      state.questions.forEach(q => {
+        if (!unitStats[q.unit]) unitStats[q.unit] = { total: 0, correct: 0 };
+        unitStats[q.unit].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.correct) {
+          correct++;
+          unitStats[q.unit].correct++;
+          state.masteredIds.add(q.id);
+        } else {
+          incorrect++;
+        }
+      });
+
+      const total = state.questions.length;
+      const pct = Math.round((correct / total) * 100);
+
+      // Update unit best scores if this was a single-unit session
+      const uniqueUnits = Object.keys(unitStats);
+      if (uniqueUnits.length === 1) {
+        const uId = Number(uniqueUnits[0]);
+        if (state.unitBestScores[uId] === undefined || pct > state.unitBestScores[uId]) {
+          state.unitBestScores[uId] = pct;
+        }
+      }
+      saveProgress();
+
+      // Render Results Summary
+      const grade = getHandbookGrade(pct);
+      document.getElementById('result-quiz-title').textContent = state.quizTitle;
+      document.getElementById('result-grade-desc').textContent = grade.desc;
+
+      const badge = document.getElementById('result-grade-badge');
+      badge.className = `flex items-center gap-4 px-6 py-4 rounded-2xl border-2 shrink-0 ${grade.bg} ${grade.border}`;
+      const letterEl = document.getElementById('result-grade-letter');
+      letterEl.textContent = grade.letter;
+      letterEl.className = `text-4xl font-black leading-none ${grade.text}`;
+      const labelEl = document.getElementById('result-grade-label');
+      labelEl.textContent = grade.label;
+      labelEl.className = `text-xs font-bold mt-1 ${grade.text}`;
+
+      document.getElementById('result-percentage').textContent = `${pct}%`;
+      document.getElementById('result-score-fraction').textContent = `${correct} / ${total} Correct`;
+
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-incorrect').textContent = incorrect;
+      document.getElementById('stat-unanswered').textContent = unanswered;
+      document.getElementById('stat-time').textContent = formatTime(state.secondsElapsed);
+
+      // Retry Missed Button
+      const missedCount = incorrect + unanswered;
+      const retryBtn = document.getElementById('retry-missed-btn');
+      if (missedCount > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('retry-missed-count').textContent = missedCount;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      // Render Unit Breakdown Bar Chart
+      const chart = document.getElementById('unit-breakdown-chart');
+      chart.innerHTML = '';
+      Object.keys(unitStats).map(Number).sort((a, b) => a - b).forEach(uId => {
+        const uObj = UNITS.find(u => u.id === uId);
+        const st = unitStats[uId];
+        const uPct = Math.round((st.correct / st.total) * 100);
+        const barColor = uPct >= 75 ? 'bg-emerald-500' : uPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm">
+            <span class="font-semibold text-slate-800 truncate pr-2">Unit ${uId}: ${uObj.title}</span>
+            <span class="font-bold text-slate-700 shrink-0">${st.correct}/${st.total} (${uPct}%)</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+            <div class="${barColor} h-2.5 rounded-full transition-all duration-500" style="width: ${uPct}%"></div>
+          </div>
+        `;
+        chart.appendChild(row);
+      });
+
+      state.reviewFilter = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+      switchView('results');
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-rfilter') === state.reviewFilter;
+        btn.className = active
+          ? 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+          : 'review-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      const filtered = state.questions.filter(q => {
+        const ans = state.answers[q.id];
+        const isCorrect = ans === q.correct;
+        if (state.reviewFilter === 'missed') return !isCorrect;
+        if (state.reviewFilter === 'correct') return isCorrect;
+        if (state.reviewFilter === 'flagged') return state.flagged.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">No questions match this filter.</p>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const ans = state.answers[q.id];
+        const isCorrect = ans === q.correct;
+        const isUnanswered = ans === undefined;
+        const unitObj = UNITS.find(u => u.id === q.unit);
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl border p-4 sm:p-5 space-y-3 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-900 text-white">Q${q.id}</span>
+              <span class="text-xs font-semibold text-slate-500">Unit ${unitObj.id}</span>
+              ${state.flagged.has(q.id) ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800">Flagged</span>' : ''}
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${isCorrect ? 'Correct' : isUnanswered ? 'Unanswered' : 'Incorrect'}
+            </span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-slate-900">${q.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-lg bg-white border ${isCorrect ? 'border-emerald-300 text-emerald-900' : 'border-rose-300 text-rose-900'}">
+              <span class="font-semibold block text-[11px] uppercase opacity-70">Your Answer</span>
+              ${isUnanswered ? '<em>Not answered</em>' : `(${ans + 1}) ${q.options[ans]}`}
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-emerald-300 text-emerald-900">
+              <span class="font-semibold block text-[11px] uppercase opacity-70">Correct Answer</span>
+              (${q.correct + 1}) ${q.options[q.correct]}
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 bg-white/80 p-3 rounded-lg border border-slate-200/80">
+            <strong class="text-slate-900">Explanation:</strong> ${q.explanation}
+          </p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('mode-practice-btn').addEventListener('click', () => {
+      state.selectedMode = 'practice';
+      updateModeButtons();
+    });
+
+    document.getElementById('mode-exam-btn').addEventListener('click', () => {
+      state.selectedMode = 'exam';
+      updateModeButtons();
+    });
+
+    document.getElementById('start-full-mock-btn').addEventListener('click', () => {
+      startQuiz('Full 200-Question Mock (All 12 Units)', ALL_QUESTIONS);
+    });
+
+    document.getElementById('dashboard-search').addEventListener('input', e => {
+      renderUnitsDashboard(e.target.value);
+    });
+
+    document.getElementById('nav-home-btn').addEventListener('click', () => {
+      if (state.activeView === 'quiz') {
+        showModal(
+          'Leave Current Quiz?',
+          'Your current session progress will be lost if you return to the dashboard without finishing.',
+          'Leave Quiz',
+          () => {
+            stopTimer();
+            renderUnitsDashboard();
+            switchView('dashboard');
+          }
+        );
+      } else {
+        renderUnitsDashboard();
+        switchView('dashboard');
+      }
+    });
+
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      showModal(
+        'Reset All Saved Progress?',
+        'This will clear your mastered questions count and unit best scores from this browser.',
+        'Reset Everything',
+        () => {
+          state.masteredIds.clear();
+          state.unitBestScores = {};
+          saveProgress();
+          renderUnitsDashboard();
+        }
+      );
+    });
+
+    document.getElementById('flag-btn').addEventListener('click', () => {
+      const q = state.questions[state.currentIndex];
+      if (state.flagged.has(q.id)) {
+        state.flagged.delete(q.id);
+      } else {
+        state.flagged.add(q.id);
+      }
+      renderCurrentQuestion();
+      renderNavigatorGrid();
+    });
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderCurrentQuestion();
+        renderNavigatorGrid();
+      }
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderCurrentQuestion();
+        renderNavigatorGrid();
+      } else {
+        confirmFinishQuiz();
+      }
+    });
+
+    document.getElementById('submit-quiz-btn').addEventListener('click', confirmFinishQuiz);
+
+    function confirmFinishQuiz() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = state.questions.length - answeredCount;
+      const msg = unanswered > 0
+        ? `You have ${unanswered} unanswered question(s). Are you sure you want to submit and grade your quiz now?`
+        : 'All questions are answered. Ready to view your Self-Evaluation Results?';
+      showModal('Finish & Grade Quiz?', msg, 'Submit Quiz', finishQuiz);
+    }
+
+    document.getElementById('nav-search').addEventListener('input', e => {
+      state.navSearch = e.target.value;
+      renderNavigatorGrid();
+    });
+
+    document.querySelectorAll('.nav-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.navFilter = btn.getAttribute('data-filter');
+        updateNavFilterButtons();
+        renderNavigatorGrid();
+      });
+    });
+
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.getAttribute('data-rfilter');
+        updateReviewFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    document.getElementById('review-missed-scroll-btn').addEventListener('click', () => {
+      state.reviewFilter = 'missed';
+      updateReviewFilterButtons();
+      renderReviewList();
+      document.getElementById('review-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('retry-missed-btn').addEventListener('click', () => {
+      const missedQuestions = state.questions.filter(q => state.answers[q.id] !== q.correct);
+      if (missedQuestions.length > 0) {
+        startQuiz(`Retry Missed Questions (${missedQuestions.length})`, missedQuestions);
+      }
+    });
+
+    document.getElementById('results-home-btn').addEventListener('click', () => {
+      renderUnitsDashboard();
+      switchView('dashboard');
+    });
+
+    // Keyboard Shortcuts (1-4 to select, Left/Right arrows to navigate)
+    document.addEventListener('keydown', e => {
+      if (state.activeView !== 'quiz') return;
+      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+      if (!document.getElementById('custom-modal').classList.contains('hidden')) return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        selectOption(Number(e.key) - 1);
+      } else if (e.key === 'ArrowRight') {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+          renderNavigatorGrid();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+          renderNavigatorGrid();
+        }
+      }
+    });
+
+    // ==================== INITIALIZE ====================
+    loadProgress();
+    updateGlobalMasteryBadge();
+    updateModeButtons();
+    renderUnitsDashboard();
+  </script>
+</body>
+</html>
