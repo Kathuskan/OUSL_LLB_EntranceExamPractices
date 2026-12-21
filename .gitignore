@@ -1,2 +1,6 @@
 # Ignore entire directories
 meterials/
+
+# Ignore OS-generated files
+.DS_Store
+
