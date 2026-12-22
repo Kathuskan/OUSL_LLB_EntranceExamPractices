@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUSL LL.B. Entrance Examination — General Knowledge Model Paper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              200: '#bcccdc',
+              600: '#2b4c7e',
+              700: '#1e3a5f',
+              800: '#162c49',
+              900: '#0f1f33',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-700 text-white shadow-md border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Metadata -->
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-white/15 text-amber-200 tracking-wide uppercase">
+                Paper II • GK
+              </span>
+              <span id="saveIndicator" class="text-xs text-slate-300 hidden sm:inline">Auto-saved</span>
+            </div>
+            <h1 class="text-base sm:text-lg md:text-xl font-bold tracking-tight leading-snug mt-0.5">
+              OUSL LL.B. Entrance Examination — General Knowledge Model Paper
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200/90 mt-0.5">
+              English Medium | 50 Questions | 100 Marks (2 Marks Each) | Time Allowed: 1 Hour
+            </p>
+          </div>
+          <!-- Mobile Navigator Toggle -->
+          <button
+            id="mobileNavBtn"
+            type="button"
+            class="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition"
+            aria-label="Open Question Navigator"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>Map</span>
+          </button>
+        </div>
+
+        <!-- Controls: Mode Toggle + Timer -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-navy-900/60 p-1 border border-white/10" role="group" aria-label="Exam or Practice Mode">
+            <button
+              id="modeExamBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+            >
+              Exam Mode
+            </button>
+            <button
+              id="modePracticeBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+            >
+              Practice Mode
+            </button>
+          </div>
+
+          <!-- Timer Box -->
+          <div id="timerContainer" class="flex items-center gap-2 bg-navy-900/70 border border-white/15 rounded-xl px-3 py-1.5">
+            <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-bold tracking-wider min-w-[54px]">60:00</span>
+            <div class="flex items-center gap-1 border-l border-white/15 pl-2">
+              <button
+                id="timerStartPauseBtn"
+                type="button"
+                class="px-2 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition"
+              >
+                Start
+              </button>
+              <button
+                id="timerResetBtn"
+                type="button"
+                class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-medium transition"
+                title="Reset Timer to 60:00"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LAYOUT ==================== -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- ==================== MAIN CONTENT AREA ==================== -->
+      <main class="w-full lg:flex-1 min-w-0 space-y-6">
+
+        <!-- Retry Missed Banner (hidden unless active) -->
+        <div id="retryBanner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-amber-900">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-200 text-amber-800 font-bold text-xs">!</span>
+            <div>
+              <p class="text-sm font-bold">Retry Mode: Missed Questions Only</p>
+              <p id="retryBannerSub" class="text-xs text-amber-800">Practicing your previously missed questions.</p>
+            </div>
+          </div>
+          <button
+            id="exitRetryBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition self-start sm:self-auto"
+          >
+            Show All 50 Questions
+          </button>
+        </div>
+
+        <!-- Results & Analytics Dashboard (hidden until submitted) -->
+        <section id="resultsDashboard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-navy-800 to-navy-700 text-white p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Examination Results & Analytics</p>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+                  <span id="resTotalScore">0</span> <span class="text-lg font-medium text-slate-300">/ 100 Marks</span>
+                  <span id="resPercentage" class="ml-2 text-lg sm:text-xl font-bold text-amber-300">(0%)</span>
+                </h2>
+                <p id="resSummaryText" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+              </div>
+              <!-- Benchmark Badges -->
+              <div class="flex flex-col gap-2 items-start sm:items-end">
+                <div id="badgeOuslPass" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border"></div>
+                <div id="badgeTlcTarget" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-6">
+            <!-- Section Breakdown -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Section Breakdown</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-sm font-bold text-slate-800">Part I: Multiple Choice (Q1–30)</span>
+                    <span id="secPart1Score" class="text-sm font-extrabold text-navy-700">0 / 60</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="secPart1Bar" class="h-full bg-navy-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                  <p id="secPart1Meta" class="text-xs text-slate-500 mt-1.5"></p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="text-sm font-bold text-slate-800">Part II: Short Answer (Q31–50)</span>
+                    <span id="secPart2Score" class="text-sm font-extrabold text-navy-700">0 / 40</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="secPart2Bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                  <p id="secPart2Meta" class="text-xs text-slate-500 mt-1.5"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Pillar Breakdown -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Performance by Topic Pillar</h3>
+              <div id="pillarBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Dashboard Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+              <button
+                id="retryMissedBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Retry Missed Questions Only
+              </button>
+              <button
+                id="resetFullExamBtn"
+                type="button"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold border border-slate-200 transition"
+              >
+                Reset Full Exam
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions & Filter Bar -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h2 class="text-sm font-bold text-navy-700" id="modeInfoTitle">Exam Mode Active</h2>
+              <p class="text-xs text-slate-500 mt-0.5" id="modeInfoDesc">
+                Answer all 50 questions under the 60-minute timer, then click "Submit Exam" to grade your paper and view analytics.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+                Answered: <span id="progressCount" class="text-navy-700 font-bold">0</span> / 50
+              </span>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-3" id="filterTabs">
+            <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">All (50)</button>
+            <button type="button" data-filter="part1" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Part I: MCQs (1–30)</button>
+            <button type="button" data-filter="part2" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Part II: Short Answer (31–50)</button>
+            <button type="button" data-filter="unanswered" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Unanswered</button>
+            <button type="button" data-filter="flagged" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Flagged</button>
+            <button type="button" data-filter="missed" id="filterMissedTab" class="filter-tab hidden px-3 py-1.5 rounded-lg text-xs font-semibold transition">Missed</button>
+          </div>
+        </section>
+
+        <!-- Questions List Container -->
+        <div id="questionsContainer" class="space-y-4">
+          <!-- Dynamically rendered questions -->
+        </div>
+
+        <!-- Bottom Submit Bar -->
+        <div id="bottomSubmitBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-slate-800">Ready to grade your paper?</p>
+            <p class="text-xs text-slate-500">You can review flagged or unanswered questions from the navigator before submitting.</p>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-auto">
+            <button
+              id="submitExamBtn"
+              type="button"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-sm font-bold shadow-sm transition"
+            >
+              Submit Exam & Grade
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- ==================== DESKTOP STICKY SIDEBAR NAVIGATOR ==================== -->
+      <aside class="hidden lg:block w-80 shrink-0 sticky top-24">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-navy-700">Question Navigator</h2>
+            <span id="sidebarProgressPct" class="text-xs font-bold text-slate-500">0%</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="sidebarProgressBar" class="h-full bg-navy-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- Part I Grid -->
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Part I: MCQs (1–30)</p>
+            <div id="desktopNavPart1" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+
+          <!-- Part II Grid -->
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Part II: Short Answer (31–50)</p>
+            <div id="desktopNavPart2" class="grid grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Unanswered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy-700"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Flagged</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Incorrect</div>
+          </div>
+
+          <!-- Sidebar Actions -->
+          <div class="pt-2 space-y-2">
+            <button
+              id="sidebarSubmitBtn"
+              type="button"
+              class="w-full py-2.5 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition"
+            >
+              Submit Exam
+            </button>
+            <button
+              id="sidebarResetBtn"
+              type="button"
+              class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+            >
+              Reset All Answers
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE DRAWER NAVIGATOR ==================== -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden lg:hidden">
+    <div class="absolute right-0 top-0 bottom-0 w-80 max-w-[90vw] bg-white shadow-2xl p-5 overflow-y-auto flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <h2 class="text-base font-bold text-navy-700">Question Navigator</h2>
+          <button id="closeMobileNavBtn" type="button" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Part I: MCQs (1–30)</p>
+          <div id="mobileNavPart1" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Part II: Short Answer (31–50)</p>
+          <div id="mobileNavPart2" class="grid grid-cols-5 gap-1.5"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Unanswered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy-700"></span> Answered</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Flagged</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Incorrect</div>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-slate-100 space-y-2">
+        <button id="mobileSubmitBtn" type="button" class="w-full py-2.5 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-xs font-bold">
+          Submit Exam
+        </button>
+        <button id="mobileResetBtn" type="button" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+          Reset All Answers
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MODAL (NO alert/confirm) ==================== -->
+  <div id="customModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4 border border-slate-200">
+      <h3 id="modalTitle" class="text-lg font-bold text-navy-700">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-navy-700 hover:bg-navy-800 text-white text-sm font-semibold transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 50-QUESTION BANK
+    // =========================================================================
+    const PILLARS = {
+      LAW: "Sri Lankan Law & Constitution",
+      HISTORY: "Sri Lankan History & Civics",
+      INTL: "International Affairs & Capitals",
+      SCIENCE: "Science, Culture & Sports"
+    };
+
+    const QUESTIONS = [
+      // -------------------- PART I: MULTIPLE CHOICE (1-30) --------------------
+      // Pillar 1: Sri Lankan Law & Constitution
+      {
+        id: 1, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Which prerogative writ is issued by a superior court to quash an unlawful decision made by a lower court, tribunal, or public authority?",
+        options: { A: "Mandamus", B: "Certiorari", C: "Quo Warranto", D: "Habeas Corpus" },
+        correct: "B",
+        hint: "It literally means \"to be more fully informed\" and reviews/quashes past administrative decisions.",
+        explanation: "A Writ of Certiorari brings the record of an inferior tribunal or public body before a superior court to quash an unlawful or ultra vires decision."
+      },
+      {
+        id: 2, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Which system of law serves as the residuary common law of Sri Lanka?",
+        options: { A: "English Common Law", B: "Roman-Dutch Law", C: "Kandyan Law", D: "Napoleonic Code" },
+        correct: "B",
+        hint: "Introduced during the Dutch colonial period (1656–1796) and retained by the British.",
+        explanation: "Roman-Dutch Law is the general/residuary common law of Sri Lanka, applying whenever statutory law or personal laws do not govern a matter."
+      },
+      {
+        id: 3, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Which amendment to the 1978 Constitution of Sri Lanka introduced the Right to Information (Article 14A) as a Fundamental Right?",
+        options: { A: "13th Amendment", B: "17th Amendment", C: "19th Amendment", D: "21st Amendment" },
+        correct: "C",
+        hint: "Passed in 2015, it also restored the two-term presidential limit.",
+        explanation: "The 19th Amendment (2015) inserted Article 14A, guaranteeing citizens the constitutional right of access to information."
+      },
+      {
+        id: 4, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Under the 13th Amendment to the Sri Lankan Constitution (1987), which language was recognized as the \"link language\"?",
+        options: { A: "Sinhala", B: "Tamil", C: "English", D: "Pali" },
+        correct: "C",
+        hint: "Sinhala and Tamil were made official languages; a third language bridges them.",
+        explanation: "The 13th Amendment made Sinhala and Tamil official languages and designated English as the link language."
+      },
+      {
+        id: 5, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Which court in Sri Lanka has original jurisdiction over most civil cases, including testamentary and matrimonial disputes?",
+        options: { A: "Magistrate's Court", B: "District Court", C: "Primary Court", D: "Labour Tribunal" },
+        correct: "B",
+        hint: "Contrast it with the Magistrate's Court, which handles original criminal jurisdiction.",
+        explanation: "The District Court is the primary court of original civil jurisdiction in Sri Lanka."
+      },
+      {
+        id: 6, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "What does the Latin legal maxim \"Nemo judex in causa sua\" mean?",
+        options: { A: "Ignorance of the law is no excuse", B: "Let the buyer beware", C: "No one should be a judge in their own cause", D: "The thing speaks for itself" },
+        correct: "C",
+        hint: "It is the rule against bias—one of the two pillars of natural justice.",
+        explanation: "\"Nemo judex in causa sua\" establishes the rule against bias, ensuring judicial impartiality."
+      },
+      {
+        id: 7, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Under the 22nd Amendment to the Sri Lankan Constitution (September 2026), what is the revised retirement age for judges of the Court of Appeal?",
+        options: { A: "62 years", B: "63 years", C: "65 years", D: "67 years" },
+        correct: "C",
+        hint: "Supreme Court judges were raised from 65 to 67; Court of Appeal judges were raised by 2 years from 63.",
+        explanation: "The 22nd Amendment (2026) raised the retirement age of Supreme Court judges to 67 and Court of Appeal judges to 65."
+      },
+      {
+        id: 8, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "What is the legal term for the formal surrender of an accused or convicted person by one country to another for prosecution or punishment?",
+        options: { A: "Deportation", B: "Extradition", C: "Asylum", D: "Repatriation" },
+        correct: "B",
+        hint: "Usually governed by bilateral treaties between states.",
+        explanation: "Extradition is the formal legal process by which one sovereign state hands over a fugitive to another state with jurisdiction over the alleged crime."
+      },
+      {
+        id: 9, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "Which constitutional office was first introduced in Sri Lanka by the 1978 Constitution to investigate public complaints against administrative injustice?",
+        options: { A: "Attorney General", B: "Auditor General", C: "Parliamentary Commissioner for Administration (Ombudsman)", D: "Solicitor General" },
+        correct: "C",
+        hint: "Its common Swedish-origin title starts with \"O\".",
+        explanation: "Article 156 of the 1978 Constitution established the Parliamentary Commissioner for Administration, commonly known as the Ombudsman."
+      },
+      {
+        id: 10, type: "mcq", pillar: "LAW", tag: "Law",
+        text: "What does the legal term \"Sub judice\" indicate about a matter?",
+        options: { A: "It has been permanently dismissed", B: "It is currently under judicial consideration and restricted from prejudicial public comment", C: "It is settled out of court", D: "It is governed by international law" },
+        correct: "B",
+        hint: "Literally means \"under a judge\".",
+        explanation: "A matter that is \"sub judice\" is currently pending before a court or judge, so public commentary that could prejudice the proceedings is restricted."
+      },
+
+      // Pillar 2: Sri Lankan History, Civics & Economy
+      {
+        id: 11, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Which colonial reform of 1833 abolished the feudal system of compulsory service (\"Rajakariya\") and unified the administration of Ceylon?",
+        options: { A: "Crewe–McCallum Reforms", B: "Colebrooke–Cameron Reforms", C: "Manning Reforms", D: "Donoughmore Reforms" },
+        correct: "B",
+        hint: "Named after two British commissioners; it also divided the island into 5 provinces.",
+        explanation: "The Colebrooke–Cameron Reforms (1833) unified Upcountry and Low Country administration, abolished Rajakariya, and established Executive and Legislative Councils."
+      },
+      {
+        id: 12, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Who was elected to the \"Educated Ceylonese\" seat in 1912 under the Crewe–McCallum Reforms?",
+        options: { A: "Sir Ponnambalam Ramanathan", B: "D.S. Senanayake", C: "Sir Ponnambalam Arunachalam", D: "James Peiris" },
+        correct: "A",
+        hint: "He defeated Dr. Marcus Fernando in Ceylon's first limited-franchise election.",
+        explanation: "Sir Ponnambalam Ramanathan won the Educated Ceylonese seat in 1912 under the Crewe–McCallum Reforms."
+      },
+      {
+        id: 13, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Who served as the first President of the Republic of Sri Lanka under the First Republican Constitution of 1972?",
+        options: { A: "J.R. Jayewardene", B: "William Gopallawa", C: "Sirimavo Bandaranaike", D: "N.M. Perera" },
+        correct: "B",
+        hint: "He had previously served as the last Governor-General of Ceylon.",
+        explanation: "William Gopallawa became the first (nominal) President when Sri Lanka became a republic on May 22, 1972."
+      },
+      {
+        id: 14, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Which is the oldest political party in Sri Lanka, founded in 1935?",
+        options: { A: "United National Party (UNP)", B: "Sri Lanka Freedom Party (SLFP)", C: "Lanka Sama Samaja Party (LSSP)", D: "Illankai Tamil Arasu Kachchi (ITAK)" },
+        correct: "C",
+        hint: "Founded by Marxist leaders including Dr. N.M. Perera and Dr. Colvin R. de Silva.",
+        explanation: "The Lanka Sama Samaja Party (LSSP), founded on December 18, 1935, is Sri Lanka's oldest political party."
+      },
+      {
+        id: 15, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "In which year was Sri Lanka's only national referendum held to extend the term of Parliament?",
+        options: { A: "1978", B: "1982", C: "1987", D: "1994" },
+        correct: "B",
+        hint: "Held shortly after the 1982 Presidential Election.",
+        explanation: "Sri Lanka's sole national referendum was held on December 22, 1982, extending the 1977 Parliament's life by six years."
+      },
+      {
+        id: 16, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "How many members in total sit in the Parliament of Sri Lanka?",
+        options: { A: "196", B: "200", C: "225", D: "250" },
+        correct: "C",
+        hint: "196 are elected from districts plus 29 from the National List.",
+        explanation: "The Parliament of Sri Lanka consists of 225 members (196 elected via Proportional Representation and 29 National List MPs)."
+      },
+      {
+        id: 17, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Under which faculty does the Department of Legal Studies operate at the Open University of Sri Lanka (OUSL)?",
+        options: { A: "Faculty of Law", B: "Faculty of Management Studies", C: "Faculty of Humanities and Social Sciences", D: "Faculty of Education" },
+        correct: "C",
+        hint: "OUSL does not have a standalone Faculty of Law; it is housed alongside social sciences.",
+        explanation: "At OUSL, the Department of Legal Studies falls under the Faculty of Humanities and Social Sciences (FHSS)."
+      },
+      {
+        id: 18, type: "mcq", pillar: "HISTORY", tag: "History & Civics",
+        text: "Which short-code hotline in Sri Lanka is operated by CIABOC specifically for reporting bribery and corruption?",
+        options: { A: "1912", B: "1954", C: "1919", D: "1990" },
+        correct: "B",
+        hint: "1912 is Tourism, 1919 is Government Information, and 1990 is Suwa Seriya ambulance.",
+        explanation: "1954 is the dedicated hotline of the Commission to Investigate Allegations of Bribery or Corruption (CIABOC)."
+      },
+
+      // Pillar 3: International Affairs, Organizations & Capitals
+      {
+        id: 19, type: "mcq", pillar: "INTL", tag: "International",
+        text: "In which city is the headquarters of INTERPOL (International Criminal Police Organization) located?",
+        options: { A: "Paris", B: "Geneva", C: "Lyon", D: "Vienna" },
+        correct: "C",
+        hint: "Located in France, but NOT the capital city.",
+        explanation: "INTERPOL's General Secretariat is headquartered in Lyon, France (while UNESCO is in Paris)."
+      },
+      {
+        id: 20, type: "mcq", pillar: "INTL", tag: "International",
+        text: "Which international organization is headquartered in Rome, Italy?",
+        options: { A: "World Health Organization (WHO)", B: "Food and Agriculture Organization (FAO)", C: "International Labour Organization (ILO)", D: "International Atomic Energy Agency (IAEA)" },
+        correct: "B",
+        hint: "Remember the \"Rome = Food\" cluster.",
+        explanation: "Both the Food and Agriculture Organization (FAO) and the World Food Programme (WFP) are headquartered in Rome."
+      },
+      {
+        id: 21, type: "mcq", pillar: "INTL", tag: "International",
+        text: "How many permanent members hold veto power on the United Nations Security Council (UNSC)?",
+        options: { A: "3", B: "5", C: "7", D: "10" },
+        correct: "B",
+        hint: "USA, UK, France, Russia, and China.",
+        explanation: "The UNSC has 15 members in total: 5 permanent members (P5) with veto power and 10 non-permanent members elected for 2-year terms."
+      },
+      {
+        id: 22, type: "mcq", pillar: "INTL", tag: "International",
+        text: "On which date was the Universal Declaration of Human Rights (UDHR) adopted by the UN General Assembly?",
+        options: { A: "October 24, 1945", B: "December 10, 1948", C: "June 26, 1945", D: "May 1, 1950" },
+        correct: "B",
+        hint: "Celebrated annually as Human Rights Day.",
+        explanation: "The UN General Assembly adopted the UDHR on December 10, 1948, in Paris."
+      },
+      {
+        id: 23, type: "mcq", pillar: "INTL", tag: "International",
+        text: "Which city is the headquarters of the Asian Development Bank (ADB)?",
+        options: { A: "Jakarta", B: "Bangkok", C: "Manila", D: "Singapore" },
+        correct: "C",
+        hint: "Capital of the Philippines.",
+        explanation: "The Asian Development Bank (ADB) is headquartered in Mandaluyong, Metro Manila, Philippines."
+      },
+      {
+        id: 24, type: "mcq", pillar: "INTL", tag: "International",
+        text: "Which of the following is the legislative capital of South Africa?",
+        options: { A: "Pretoria", B: "Johannesburg", C: "Cape Town", D: "Bloemfontein" },
+        correct: "C",
+        hint: "Pretoria is executive, Bloemfontein is judicial.",
+        explanation: "South Africa has three capitals: Cape Town (Legislative), Pretoria (Executive), and Bloemfontein (Judicial)."
+      },
+      {
+        id: 25, type: "mcq", pillar: "INTL", tag: "International",
+        text: "Where is the headquarters of the International Criminal Court (ICC) located?",
+        options: { A: "New York", B: "Geneva", C: "The Hague", D: "Brussels" },
+        correct: "C",
+        hint: "Same Dutch city as the ICJ.",
+        explanation: "Both the International Court of Justice (ICJ) and the International Criminal Court (ICC) are headquartered in The Hague, Netherlands."
+      },
+
+      // Pillar 4: Science, Culture & Sports
+      {
+        id: 26, type: "mcq", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "Which gas makes up approximately 78% of Earth's atmosphere?",
+        options: { A: "Oxygen", B: "Carbon Dioxide", C: "Nitrogen", D: "Argon" },
+        correct: "C",
+        hint: "Oxygen is only about 21%.",
+        explanation: "Earth's dry atmosphere is roughly 78% nitrogen, 21% oxygen, and 1% other gases."
+      },
+      {
+        id: 27, type: "mcq", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "Who wrote the classic novel \"The Village in the Jungle\" (later adapted into the Sinhala film \"Baddegama\")?",
+        options: { A: "Martin Wickramasinghe", B: "Leonard Woolf", C: "Michael Ondaatje", D: "Arthur C. Clarke" },
+        correct: "B",
+        hint: "A British civil servant who served as Assistant Government Agent in Hambantota.",
+        explanation: "Leonard Woolf published \"The Village in the Jungle\" in 1913 based on his experiences in colonial Hambantota."
+      },
+      {
+        id: 28, type: "mcq", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "Which instrument is used to measure atmospheric pressure?",
+        options: { A: "Hygrometer", B: "Anemometer", C: "Barometer", D: "Seismograph" },
+        correct: "C",
+        hint: "Hygrometer measures humidity; anemometer measures wind speed.",
+        explanation: "A barometer measures atmospheric pressure and is essential for weather forecasting."
+      },
+      {
+        id: 29, type: "mcq", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "Who was the first Sri Lankan athlete to win an Olympic medal?",
+        options: { A: "Susanthika Jayasinghe", B: "Duncan White", C: "Sugath Thilakaratne", D: "Damayanthi Darsha" },
+        correct: "B",
+        hint: "Won Silver in the 400m hurdles at the 1948 London Olympics.",
+        explanation: "Duncan White won Ceylon's first Olympic medal (Silver, 400m hurdles) at the 1948 London Games."
+      },
+      {
+        id: 30, type: "mcq", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "What is the largest organ of the human body by surface area and weight?",
+        options: { A: "Liver", B: "Brain", C: "Skin", D: "Lungs" },
+        correct: "C",
+        hint: "It is an external organ forming the integumentary system.",
+        explanation: "The skin is the largest organ of the human body; the liver is the largest internal organ."
+      },
+
+      // -------------------- PART II: SHORT ANSWER (31-50) --------------------
+      {
+        id: 31, type: "short", pillar: "LAW", tag: "Law",
+        text: "Which prerogative writ literally means \"you may have the body\" and protects citizens against unlawful detention?",
+        modelAnswer: "Habeas Corpus",
+        acceptable: ["habeas corpus", "writ of habeas corpus"],
+        hint: "Two Latin words; the ultimate safeguard of personal liberty.",
+        explanation: "A Writ of Habeas Corpus orders authorities to produce a detained person before a court to determine whether the detention is lawful."
+      },
+      {
+        id: 32, type: "short", pillar: "LAW", tag: "Law",
+        text: "Which court in Sri Lanka is the lower court vested with original criminal jurisdiction?",
+        modelAnswer: "Magistrate's Court",
+        acceptable: ["magistrate court", "magistrate's court", "magistrates court", "magistrate"],
+        hint: "Contrast with District Court (civil).",
+        explanation: "The Magistrate's Court exercises original criminal jurisdiction over summary offences and conducts non-summary inquiries."
+      },
+      {
+        id: 33, type: "short", pillar: "LAW", tag: "Law",
+        text: "What does the Latin legal phrase \"Bona fide\" mean in English?",
+        modelAnswer: "In good faith",
+        acceptable: ["in good faith", "good faith", "genuine", "sincere"],
+        hint: "The opposite of \"mala fide\" (in bad faith).",
+        explanation: "\"Bona fide\" means \"in good faith\" — acting honestly and without intent to deceive."
+      },
+      {
+        id: 34, type: "short", pillar: "LAW", tag: "Law",
+        text: "Which constitutional amendment (2022) restored the Constitutional Council and re-imposed the ban on dual citizens entering Parliament?",
+        modelAnswer: "21st Amendment",
+        acceptable: ["21st", "21", "21st amendment", "twenty first amendment", "twenty-first amendment", "21a"],
+        hint: "Passed after the 20th Amendment.",
+        explanation: "The 21st Amendment (2022) curtailed several executive powers introduced by 20A, restored the Constitutional Council, and barred dual citizens from Parliament and the Presidency."
+      },
+      {
+        id: 35, type: "short", pillar: "LAW", tag: "Law",
+        text: "Under which personal law are the traditional marriage and property matters of Kandyan Sinhalese governed?",
+        modelAnswer: "Kandyan Law",
+        acceptable: ["kandyan law", "kandyan"],
+        hint: "Named after the last independent kingdom of Sri Lanka.",
+        explanation: "Kandyan Law is a personal law applicable to Kandyan Sinhalese in areas such as marriage (binna/diga), adoption, and succession."
+      },
+      {
+        id: 36, type: "short", pillar: "HISTORY", tag: "History & Civics",
+        text: "Who is widely regarded as the \"Father of Free Education\" in Sri Lanka?",
+        modelAnswer: "C.W.W. Kannangara",
+        acceptable: ["kannangara", "c.w.w. kannangara", "c w w kannangara", "cww kannangara", "christopher william wijekoon kannangara"],
+        hint: "Minister of Education during the State Council era (1931–1947).",
+        explanation: "Dr. C.W.W. Kannangara championed the Free Education Bill of 1945, making education free from kindergarten to university."
+      },
+      {
+        id: 37, type: "short", pillar: "HISTORY", tag: "History & Civics",
+        text: "Who became the first Executive President of Sri Lanka in 1978?",
+        modelAnswer: "J.R. Jayewardene",
+        acceptable: ["j.r. jayewardene", "jr jayewardene", "j r jayewardene", "jayewardene", "junius richard jayewardene", "j.r. jayawardene", "jr jayawardene"],
+        hint: "Known as \"JR\".",
+        explanation: "J.R. Jayewardene became Sri Lanka's first Executive President on February 4, 1978, and enacted the 1978 Constitution."
+      },
+      {
+        id: 38, type: "short", pillar: "HISTORY", tag: "History & Civics",
+        text: "What is the official (legislative) capital of Sri Lanka?",
+        modelAnswer: "Sri Jayawardenepura Kotte",
+        acceptable: ["sri jayawardenepura kotte", "kotte", "jayawardenepura kotte", "sri jayewardenepura kotte", "jayawardenepura"],
+        hint: "Not Colombo!",
+        explanation: "Sri Jayawardenepura Kotte is Sri Lanka's official and legislative capital, while Colombo is the commercial, executive, and judicial capital."
+      },
+      {
+        id: 39, type: "short", pillar: "HISTORY", tag: "History & Civics",
+        text: "What is the longest river in Sri Lanka?",
+        modelAnswer: "Mahaweli River",
+        acceptable: ["mahaweli", "mahaweli river", "mahaweli ganga"],
+        hint: "Flows for 335 km and drains into Trincomalee Bay.",
+        explanation: "The Mahaweli River (335 km) is Sri Lanka's longest river."
+      },
+      {
+        id: 40, type: "short", pillar: "HISTORY", tag: "History & Civics",
+        text: "What is the highest mountain in Sri Lanka?",
+        modelAnswer: "Pidurutalagala",
+        acceptable: ["pidurutalagala", "mount pedro", "mt pedro"],
+        hint: "Located near Nuwara Eliya, standing at 2,524 meters.",
+        explanation: "Pidurutalagala (2,524 m) is the highest peak in Sri Lanka."
+      },
+      {
+        id: 41, type: "short", pillar: "INTL", tag: "International",
+        text: "What is the capital of Australia?",
+        modelAnswer: "Canberra",
+        acceptable: ["canberra"],
+        hint: "Classic GK trap—not Sydney or Melbourne!",
+        explanation: "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne."
+      },
+      {
+        id: 42, type: "short", pillar: "INTL", tag: "International",
+        text: "What is the capital of Switzerland?",
+        modelAnswer: "Bern",
+        acceptable: ["bern", "berne"],
+        hint: "Not Geneva or Zurich!",
+        explanation: "Bern is the de facto capital (federal city) of Switzerland."
+      },
+      {
+        id: 43, type: "short", pillar: "INTL", tag: "International",
+        text: "What is the capital of Turkey?",
+        modelAnswer: "Ankara",
+        acceptable: ["ankara"],
+        hint: "Not Istanbul!",
+        explanation: "Ankara replaced Istanbul as the capital of the Republic of Turkey in 1923."
+      },
+      {
+        id: 44, type: "short", pillar: "INTL", tag: "International",
+        text: "What is the capital of Brazil?",
+        modelAnswer: "Brasília",
+        acceptable: ["brasilia", "brasília"],
+        hint: "Not Rio de Janeiro or São Paulo!",
+        explanation: "Brasília became Brazil's planned federal capital in 1960."
+      },
+      {
+        id: 45, type: "short", pillar: "INTL", tag: "International",
+        text: "In which city is the SAARC Secretariat located?",
+        modelAnswer: "Kathmandu",
+        acceptable: ["kathmandu", "kathmandu, nepal"],
+        hint: "Capital of Nepal (don't confuse with the SAARC Cultural Centre in Colombo!).",
+        explanation: "The SAARC Secretariat was established in Kathmandu, Nepal, in 1987."
+      },
+      {
+        id: 46, type: "short", pillar: "INTL", tag: "International",
+        text: "In which city is the headquarters of the World Health Organization (WHO) located?",
+        modelAnswer: "Geneva",
+        acceptable: ["geneva", "geneva, switzerland"],
+        hint: "The \"W\" & Humanitarian Hub in Switzerland.",
+        explanation: "The WHO, WTO, WMO, ILO, and UNHCR are all headquartered in Geneva, Switzerland."
+      },
+      {
+        id: 47, type: "short", pillar: "INTL", tag: "International",
+        text: "What is the current capital of Kazakhstan (restored to its name in 2022)?",
+        modelAnswer: "Astana",
+        acceptable: ["astana"],
+        hint: "It was briefly renamed Nur-Sultan from 2019 to 2022.",
+        explanation: "Kazakhstan reverted its capital's name from Nur-Sultan back to Astana in September 2022."
+      },
+      {
+        id: 48, type: "short", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "What is the chemical symbol for Gold?",
+        modelAnswer: "Au",
+        acceptable: ["au"],
+        hint: "Derived from the Latin word \"Aurum\".",
+        explanation: "Gold's chemical symbol is Au, from the Latin \"aurum\" meaning shining dawn."
+      },
+      {
+        id: 49, type: "short", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "Who wrote the famous philosophical and economic work \"Das Kapital\"?",
+        modelAnswer: "Karl Marx",
+        acceptable: ["karl marx", "marx"],
+        hint: "19th-century German philosopher.",
+        explanation: "Karl Marx published Volume I of \"Das Kapital\" in 1867."
+      },
+      {
+        id: 50, type: "short", pillar: "SCIENCE", tag: "Science & Culture",
+        text: "How many interlocking rings appear on the Olympic flag?",
+        modelAnswer: "5",
+        acceptable: ["5", "five"],
+        hint: "They represent the five inhabited continents.",
+        explanation: "The five interlocking Olympic rings (blue, yellow, black, green, red) represent the union of the five inhabited continents."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ousl_llb_gk_model_paper_v1";
+    const INITIAL_TIME = 3600; // 60 minutes in seconds
+
+    let state = {
+      mode: "exam",           // "exam" | "practice"
+      answers: {},            // { [qId]: "A" | "string" }
+      flags: {},              // { [qId]: true }
+      checked: {},            // { [qId]: true } (for Practice Mode instant check)
+      hintsOpen: {},          // { [qId]: true }
+      overrides: {},          // { [qId]: true } (manual "Mark Correct" for Part II)
+      submitted: false,
+      timeLeft: INITIAL_TIME,
+      filter: "all",          // "all" | "part1" | "part2" | "unanswered" | "flagged" | "missed"
+      retryIds: null          // null or array of question IDs when retrying missed
+    };
+
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ind = document.getElementById("saveIndicator");
+        if (ind) {
+          ind.textContent = "Saved";
+          ind.classList.remove("text-slate-300");
+          ind.classList.add("text-emerald-300");
+          clearTimeout(window._saveFlash);
+          window._saveFlash = setTimeout(() => {
+            ind.textContent = "Auto-saved";
+            ind.classList.remove("text-emerald-300");
+            ind.classList.add("text-slate-300");
+          }, 1200);
+        }
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. SMART GRADING LOGIC
+    // =========================================================================
+    function normalizeText(str) {
+      if (!str) return "";
+      return String(str)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "") // strip accents (e.g., Brasília -> Brasilia)
+        .toLowerCase()
+        .replace(/['’.,\-?!()]/g, " ")   // replace punctuation with space
+        .replace(/\s+/g, " ")            // collapse whitespace
+        .trim();
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      return ans !== undefined && ans !== null && String(ans).trim() !== "";
+    }
+
+    function isQuestionCorrect(q) {
+      if (q.type === "short" && state.overrides[q.id]) return true;
+      const ans = state.answers[q.id];
+      if (!ans || String(ans).trim() === "") return false;
+
+      if (q.type === "mcq") {
+        return ans === q.correct;
+      } else {
+        const normUser = normalizeText(ans);
+        if (!normUser) return false;
+        return q.acceptable.some(acc => normalizeText(acc) === normUser);
+      }
+    }
+
+    function isQuestionGraded(q) {
+      return state.submitted || (state.mode === "practice" && !!state.checked[q.id]);
+    }
+
+    // =========================================================================
+    // 4. TIMER CONTROLS
+    // =========================================================================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const container = document.getElementById("timerContainer");
+      const btn = document.getElementById("timerStartPauseBtn");
+
+      display.textContent = formatTime(state.timeLeft);
+      btn.textContent = timerRunning ? "Pause" : (state.timeLeft < INITIAL_TIME && state.timeLeft > 0 ? "Resume" : "Start");
+      btn.className = timerRunning
+        ? "px-2 py-1 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition"
+        : "px-2 py-1 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition";
+
+      // Warning state under 10 minutes (600 seconds)
+      if (state.timeLeft <= 600 && state.timeLeft > 0) {
+        container.classList.remove("bg-navy-900/70", "border-white/15");
+        container.classList.add("bg-rose-900/80", "border-rose-400", "animate-pulse");
+        display.classList.add("text-rose-200");
+      } else {
+        container.classList.add("bg-navy-900/70", "border-white/15");
+        container.classList.remove("bg-rose-900/80", "border-rose-400", "animate-pulse");
+        display.classList.remove("text-rose-200");
+      }
+    }
+
+    function startTimer() {
+      if (timerRunning || state.timeLeft <= 0) return;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (state.timeLeft > 0) {
+          state.timeLeft--;
+          updateTimerUI();
+          if (state.timeLeft % 5 === 0) saveState();
+        } else {
+          pauseTimer();
+          saveState();
+          if (!state.submitted) {
+            submitExam();
+            showModal("Time's Up!", "Your 60-minute timer has reached 00:00. Your exam has been automatically submitted and graded.", null, true);
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+      saveState();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timeLeft = INITIAL_TIME;
+      updateTimerUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. CUSTOM MODAL HELPER (REPLACES alert/confirm)
+    // =========================================================================
+    let modalConfirmCallback = null;
+
+    function showModal(title, message, onConfirm, infoOnly = false) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      const cancelBtn = document.getElementById("modalCancelBtn");
+      const confirmBtn = document.getElementById("modalConfirmBtn");
+
+      modalConfirmCallback = onConfirm;
+      if (infoOnly) {
+        cancelBtn.classList.add("hidden");
+        confirmBtn.textContent = "OK";
+      } else {
+        cancelBtn.classList.remove("hidden");
+        confirmBtn.textContent = "Confirm";
+      }
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function hideModal() {
+      const modal = document.getElementById("customModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modalConfirmCallback = null;
+    }
+
+    // =========================================================================
+    // 6. RENDERING: QUESTIONS, NAVIGATOR, ANALYTICS
+    // =========================================================================
+    function getFilteredQuestions() {
+      let list = QUESTIONS;
+      if (state.retryIds && Array.isArray(state.retryIds)) {
+        list = list.filter(q => state.retryIds.includes(q.id));
+      }
+      switch (state.filter) {
+        case "part1": return list.filter(q => q.type === "mcq");
+        case "part2": return list.filter(q => q.type === "short");
+        case "unanswered": return list.filter(q => !isQuestionAnswered(q));
+        case "flagged": return list.filter(q => !!state.flags[q.id]);
+        case "missed": return list.filter(q => isQuestionGraded(q) && !isQuestionCorrect(q));
+        default: return list;
+      }
+    }
+
+    function renderModeUI() {
+      const examBtn = document.getElementById("modeExamBtn");
+      const pracBtn = document.getElementById("modePracticeBtn");
+      const title = document.getElementById("modeInfoTitle");
+      const desc = document.getElementById("modeInfoDesc");
+
+      if (state.mode === "exam") {
+        examBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-navy-800 shadow-xs transition";
+        pracBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
+        title.textContent = "Exam Mode Active";
+        desc.textContent = "Answer all 50 questions under the 60-minute timer, then click \"Submit Exam\" to grade everything at once.";
+      } else {
+        pracBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-white shadow-xs transition";
+        examBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
+        title.textContent = "Practice Mode Active";
+        desc.textContent = "Use \"Show Hint\" or click \"Check Answer\" on any question for instant feedback and explanations.";
+      }
+    }
+
+    function renderFilterTabs() {
+      const missedTab = document.getElementById("filterMissedTab");
+      if (state.submitted) {
+        missedTab.classList.remove("hidden");
+      } else {
+        missedTab.classList.add("hidden");
+        if (state.filter === "missed") state.filter = "all";
+      }
+
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? "filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-700 text-white shadow-xs transition"
+          : "filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+        if (btn.dataset.filter === "missed" && !state.submitted) btn.classList.add("hidden");
+      });
+    }
+
+    function renderNavigator() {
+      const answeredCount = QUESTIONS.filter(isQuestionAnswered).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("progressCount").textContent = answeredCount;
+      document.getElementById("sidebarProgressPct").textContent = `${pct}%`;
+      document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
+
+      const buildGrid = (containerId, questionsSlice) => {
+        const el = document.getElementById(containerId);
+        el.innerHTML = questionsSlice.map(q => {
+          const graded = isQuestionGraded(q);
+          const correct = graded ? isQuestionCorrect(q) : false;
+          const flagged = !!state.flags[q.id];
+          const answered = isQuestionAnswered(q);
+
+          let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+          if (graded) {
+            cls = correct
+              ? "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600"
+              : "bg-rose-500 text-white border-rose-600 hover:bg-rose-600";
+          } else if (flagged) {
+            cls = "bg-amber-400 text-amber-950 border-amber-500 hover:bg-amber-500";
+          } else if (answered) {
+            cls = "bg-navy-700 text-white border-navy-800 hover:bg-navy-800";
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="jumpToQuestion(${q.id})"
+              class="h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center relative ${cls}"
+              title="Question ${q.id}${flagged ? ' (Flagged)' : ''}"
+            >
+              ${q.id}
+              ${flagged && graded ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>' : ''}
+            </button>
+          `;
+        }).join("");
+      };
+
+      const p1 = QUESTIONS.slice(0, 30);
+      const p2 = QUESTIONS.slice(30, 50);
+      buildGrid("desktopNavPart1", p1);
+      buildGrid("desktopNavPart2", p2);
+      buildGrid("mobileNavPart1", p1);
+      buildGrid("mobileNavPart2", p2);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = getFilteredQuestions();
+
+      // Retry Banner visibility
+      const retryBanner = document.getElementById("retryBanner");
+      if (state.retryIds) {
+        retryBanner.classList.remove("hidden");
+        document.getElementById("retryBannerSub").textContent = `Showing ${state.retryIds.length} previously missed question(s).`;
+      } else {
+        retryBanner.classList.add("hidden");
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-semibold">No questions match this filter.</p>
+            <button type="button" onclick="setFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-navy-700 text-white text-xs font-semibold">
+              Show All Questions
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      let shownPart1Header = false;
+      let shownPart2Header = false;
+
+      list.forEach(q => {
+        if (q.type === "mcq" && !shownPart1Header) {
+          shownPart1Header = true;
+          html += `
+            <div class="pt-2">
+              <div class="flex items-center justify-between border-b-2 border-navy-700 pb-2">
+                <h2 class="text-base sm:text-lg font-extrabold text-navy-800">PART I: MULTIPLE CHOICE QUESTIONS (Q1–30)</h2>
+                <span class="text-xs font-bold text-slate-500">2 Marks Each • 60 Marks</span>
+              </div>
+            </div>
+          `;
+        }
+        if (q.type === "short" && !shownPart2Header) {
+          shownPart2Header = true;
+          html += `
+            <div class="pt-4">
+              <div class="flex items-center justify-between border-b-2 border-navy-700 pb-2">
+                <h2 class="text-base sm:text-lg font-extrabold text-navy-800">PART II: SHORT ANSWER / ONE-WORD QUESTIONS (Q31–50)</h2>
+                <span class="text-xs font-bold text-slate-500">2 Marks Each • 40 Marks</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const graded = isQuestionGraded(q);
+        const correct = graded ? isQuestionCorrect(q) : false;
+        const flagged = !!state.flags[q.id];
+        const hintOpen = !!state.hintsOpen[q.id];
+        const userAns = state.answers[q.id] || "";
+
+        let cardBorder = "border-slate-200";
+        if (graded) {
+          cardBorder = correct ? "border-emerald-300 ring-1 ring-emerald-100" : "border-rose-300 ring-1 ring-rose-100";
+        } else if (flagged) {
+          cardBorder = "border-amber-300";
+        }
+
+        // Question Body (MCQ vs Short Answer)
+        let bodyHtml = "";
+        if (q.type === "mcq") {
+          bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
+          Object.entries(q.options).forEach(([key, label]) => {
+            const selected = userAns === key;
+            let optCls = "border-slate-200 bg-white hover:bg-slate-50 text-slate-700";
+            let badgeCls = "bg-slate-100 text-slate-600";
+
+            if (graded) {
+              if (key === q.correct) {
+                optCls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                badgeCls = "bg-emerald-600 text-white";
+              } else if (selected && key !== q.correct) {
+                optCls = "border-rose-400 bg-rose-50 text-rose-900";
+                badgeCls = "bg-rose-600 text-white";
+              } else {
+                optCls = "border-slate-200 bg-slate-50/50 text-slate-500";
+              }
+            } else if (selected) {
+              optCls = "border-navy-700 bg-navy-50 text-navy-900 font-semibold ring-1 ring-navy-700";
+              badgeCls = "bg-navy-700 text-white";
+            }
+
+            const disabledAttr = state.submitted ? "disabled" : "";
+            bodyHtml += `
+              <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${optCls} ${state.submitted ? 'cursor-default' : ''}">
+                <input
+                  type="radio"
+                  name="q_${q.id}"
+                  value="${key}"
+                  ${selected ? "checked" : ""}
+                  ${disabledAttr}
+                  onchange="handleMcqChange(${q.id}, '${key}')"
+                  class="sr-only"
+                />
+                <span class="w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">
+                  ${key}
+                </span>
+                <span class="text-sm leading-snug">${label}</span>
+              </label>
+            `;
+          });
+          bodyHtml += `</div>`;
+        } else {
+          // Short Answer Input
+          const inputBorder = graded
+            ? (correct ? "border-emerald-500 bg-emerald-50/50 text-emerald-900" : "border-rose-400 bg-rose-50/50 text-rose-900")
+            : "border-slate-300 focus:border-navy-700 focus:ring-2 focus:ring-navy-100";
+
+          bodyHtml = `
+            <div class="mt-4">
+              <label for="short_${q.id}" class="sr-only">Your answer for Question ${q.id}</label>
+              <input
+                id="short_${q.id}"
+                type="text"
+                value="${escapeHtml(userAns)}"
+                ${state.submitted ? "readonly" : ""}
+                oninput="handleShortInput(${q.id}, this.value)"
+                placeholder="Type your one-word or short answer here..."
+                class="w-full px-4 py-3 rounded-xl border text-sm font-medium outline-none transition ${inputBorder}"
+              />
+            </div>
+          `;
+        }
+
+        // Practice Mode / Hint / Check Controls
+        const showHintBtn = (state.mode === "practice" || q.type === "short") && !state.submitted;
+        const showCheckBtn = state.mode === "practice" && !state.submitted;
+
+        let feedbackHtml = "";
+        if (graded) {
+          const isOverridden = !!state.overrides[q.id];
+          feedbackHtml = `
+            <div class="mt-4 p-4 rounded-xl border ${correct ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${correct ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                    ${correct ? (isOverridden ? '✓ Marked Correct (Override)' : '✓ Correct (+2 Marks)') : '✕ Incorrect (0 Marks)'}
+                  </span>
+                  ${q.type === "short" ? `<span class="text-xs font-bold text-slate-700">Model Answer: <span class="text-navy-800 underline decoration-navy-300">${q.modelAnswer}</span></span>` : `<span class="text-xs font-bold text-slate-700">Correct Option: ${q.correct}</span>`}
+                </div>
+                ${q.type === "short" ? `
+                  <button
+                    type="button"
+                    onclick="toggleOverride(${q.id})"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${isOverridden ? 'bg-slate-700 text-white border-slate-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}"
+                  >
+                    ${isOverridden ? 'Undo Override' : 'Override: Mark Correct'}
+                  </button>
+                ` : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong class="font-semibold text-slate-900">Explanation:</strong> ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="bg-white rounded-2xl shadow-xs border ${cardBorder} p-5 transition scroll-mt-28">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-navy-700 text-white text-xs font-extrabold">
+                  Q${q.id}
+                </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">
+                  ${q.tag}
+                </span>
+                <span class="text-xs text-slate-400 font-medium">2 Marks</span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleFlag(${q.id})"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${flagged ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}"
+                title="Flag for review"
+              >
+                <svg class="w-3.5 h-3.5" fill="${flagged ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2z" />
+                </svg>
+                <span>${flagged ? 'Flagged' : 'Flag'}</span>
+              </button>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-semibold text-slate-900 mt-3 leading-relaxed">
+              ${q.text}
+            </h3>
+
+            ${bodyHtml}
+
+            <!-- Hint & Practice Check Row -->
+            ${(showHintBtn || showCheckBtn) ? `
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                ${showHintBtn ? `
+                  <button
+                    type="button"
+                    onclick="toggleHint(${q.id})"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+                  >
+                    <span>${hintOpen ? 'Hide Hint' : 'Show Hint'}</span>
+                  </button>
+                ` : ''}
+                ${showCheckBtn ? `
+                  <button
+                    type="button"
+                    onclick="checkSingleQuestion(${q.id})"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
+                  >
+                    <span>Check Answer</span>
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+
+            ${hintOpen ? `
+              <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <strong>Hint:</strong> ${q.hint}
+              </div>
+            ` : ''}
+
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderResultsDashboard() {
+      const dash = document.getElementById("resultsDashboard");
+      const bottomSubmit = document.getElementById("bottomSubmitBar");
+
+      if (!state.submitted) {
+        dash.classList.add("hidden");
+        bottomSubmit.classList.remove("hidden");
+        return;
+      }
+
+      dash.classList.remove("hidden");
+      bottomSubmit.classList.add("hidden");
+
+      let p1Correct = 0, p2Correct = 0;
+      const pillarStats = {
+        LAW: { correct: 0, total: 0 },
+        HISTORY: { correct: 0, total: 0 },
+        INTL: { correct: 0, total: 0 },
+        SCIENCE: { correct: 0, total: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        const ok = isQuestionCorrect(q);
+        pillarStats[q.pillar].total++;
+        if (ok) {
+          pillarStats[q.pillar].correct++;
+          if (q.type === "mcq") p1Correct++;
+          else p2Correct++;
+        }
+      });
+
+      const totalCorrect = p1Correct + p2Correct;
+      const totalMarks = totalCorrect * 2;
+      const pct = totalMarks; // out of 100
+
+      document.getElementById("resTotalScore").textContent = totalMarks;
+      document.getElementById("resPercentage").textContent = `(${pct}%)`;
+      document.getElementById("resSummaryText").textContent =
+        `You answered ${totalCorrect} out of 50 questions correctly (${50 - totalCorrect} missed).`;
+
+      // Benchmark Badges
+      const ouslBadge = document.getElementById("badgeOuslPass");
+      if (totalMarks >= 10) {
+        ouslBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+        ouslBadge.textContent = "✓ OUSL Minimum Pass (10/100): Met";
+      } else {
+        ouslBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/40";
+        ouslBadge.textContent = "✕ OUSL Minimum Pass (10/100): Below";
+      }
+
+      const tlcBadge = document.getElementById("badgeTlcTarget");
+      if (totalMarks >= 70) {
+        tlcBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/50";
+        tlcBadge.textContent = "★ TLC Competitive Target (70+/100): Achieved";
+      } else {
+        tlcBadge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-slate-200 border border-white/20";
+        tlcBadge.textContent = `Target: ${70 - totalMarks} more marks for TLC 70+ Target`;
+      }
+
+      // Section Breakdown
+      const p1Marks = p1Correct * 2;
+      const p2Marks = p2Correct * 2;
+      document.getElementById("secPart1Score").textContent = `${p1Marks} / 60`;
+      document.getElementById("secPart1Bar").style.width = `${Math.round((p1Marks / 60) * 100)}%`;
+      document.getElementById("secPart1Meta").textContent = `${p1Correct} of 30 MCQs correct (${Math.round((p1Correct / 30) * 100)}%)`;
+
+      document.getElementById("secPart2Score").textContent = `${p2Marks} / 40`;
+      document.getElementById("secPart2Bar").style.width = `${Math.round((p2Marks / 40) * 100)}%`;
+      document.getElementById("secPart2Meta").textContent = `${p2Correct} of 20 Short Answers correct (${Math.round((p2Correct / 20) * 100)}%)`;
+
+      // Topic Pillar Breakdown
+      const pillarGrid = document.getElementById("pillarBreakdownGrid");
+      pillarGrid.innerHTML = Object.entries(pillarStats).map(([key, stat]) => {
+        const pPct = Math.round((stat.correct / stat.total) * 100);
+        const barColor = pPct >= 70 ? "bg-emerald-500" : (pPct >= 40 ? "bg-amber-500" : "bg-rose-500");
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-700 mb-1.5">
+              <span>${PILLARS[key]}</span>
+              <span>${stat.correct}/${stat.total} (${pPct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Disable Retry Missed button if 100% score
+      const retryBtn = document.getElementById("retryMissedBtn");
+      retryBtn.disabled = totalCorrect === 50;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderModeUI();
+      renderFilterTabs();
+      renderNavigator();
+      renderResultsDashboard();
+      renderQuestions();
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 7. USER INTERACTION HANDLERS
+    // =========================================================================
+    window.handleMcqChange = function(qId, val) {
+      state.answers[qId] = val;
+      if (state.mode === "practice" && state.checked[qId]) {
+        // Keep checked state updated
+      }
+      saveState();
+      renderNavigator();
+      // Update card styling without losing scroll
+      renderQuestions();
+    };
+
+    window.handleShortInput = function(qId, val) {
+      state.answers[qId] = val;
+      saveState();
+      renderNavigator();
+    };
+
+    window.toggleFlag = function(qId) {
+      if (state.flags[qId]) delete state.flags[qId];
+      else state.flags[qId] = true;
+      saveState();
+      renderNavigator();
+      renderQuestions();
+    };
+
+    window.toggleHint = function(qId) {
+      if (state.hintsOpen[qId]) delete state.hintsOpen[qId];
+      else state.hintsOpen[qId] = true;
+      saveState();
+      renderQuestions();
+    };
+
+    window.checkSingleQuestion = function(qId) {
+      state.checked[qId] = true;
+      saveState();
+      renderNavigator();
+      renderQuestions();
+    };
+
+    window.toggleOverride = function(qId) {
+      if (state.overrides[qId]) delete state.overrides[qId];
+      else state.overrides[qId] = true;
+      saveState();
+      renderNavigator();
+      renderResultsDashboard();
+      renderQuestions();
+    };
+
+    window.setFilter = function(filterName) {
+      state.filter = filterName;
+      saveState();
+      renderFilterTabs();
+      renderQuestions();
+    };
+
+    window.jumpToQuestion = function(qId) {
+      // Close mobile drawer if open
+      document.getElementById("mobileDrawerBackdrop").classList.add("hidden");
+
+      // If current filter hides this question, reset filter to all
+      const visible = getFilteredQuestions().some(q => q.id === qId);
+      if (!visible) {
+        state.filter = "all";
+        state.retryIds = null;
+        renderFilterTabs();
+        renderQuestions();
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${qId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 30);
+    };
+
+    function submitExam() {
+      pauseTimer();
+      state.submitted = true;
+      state.retryIds = null;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function confirmSubmitExam() {
+      if (state.submitted) return;
+      const unanswered = QUESTIONS.length - QUESTIONS.filter(isQuestionAnswered).length;
+      const msg = unanswered > 0
+        ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit and grade your exam now?`
+        : "All 50 questions are answered. Ready to submit and grade your exam?";
+      showModal("Submit Examination?", msg, submitExam);
+    }
+
+    function resetFullExam() {
+      pauseTimer();
+      state = {
+        mode: state.mode,
+        answers: {},
+        flags: {},
+        checked: {},
+        hintsOpen: {},
+        overrides: {},
+        submitted: false,
+        timeLeft: INITIAL_TIME,
+        filter: "all",
+        retryIds: null
+      };
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function confirmResetExam() {
+      showModal(
+        "Reset Full Exam?",
+        "This will clear all your answers, flags, overrides, and reset the timer to 60:00. This cannot be undone.",
+        resetFullExam
+      );
+    }
+
+    function retryMissedQuestions() {
+      const missedIds = QUESTIONS.filter(q => !isQuestionCorrect(q)).map(q => q.id);
+      if (missedIds.length === 0) return;
+
+      // Clear answers/checked/overrides for missed questions only and switch to Practice Mode
+      missedIds.forEach(id => {
+        delete state.answers[id];
+        delete state.checked[id];
+        delete state.overrides[id];
+      });
+      state.submitted = false;
+      state.mode = "practice";
+      state.filter = "all";
+      state.retryIds = missedIds;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.getElementById("modeExamBtn").addEventListener("click", () => {
+      state.mode = "exam";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("modePracticeBtn").addEventListener("click", () => {
+      state.mode = "practice";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("timerStartPauseBtn").addEventListener("click", () => {
+      if (timerRunning) pauseTimer();
+      else startTimer();
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      showModal("Reset Timer?", "Reset the countdown timer back to 60:00?", resetTimer);
+    });
+
+    document.querySelectorAll(".filter-tab").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+
+    document.getElementById("submitExamBtn").addEventListener("click", confirmSubmitExam);
+    document.getElementById("sidebarSubmitBtn").addEventListener("click", confirmSubmitExam);
+    document.getElementById("mobileSubmitBtn").addEventListener("click", () => {
+      document.getElementById("mobileDrawerBackdrop").classList.add("hidden");
+      confirmSubmitExam();
+    });
+
+    document.getElementById("resetFullExamBtn").addEventListener("click", confirmResetExam);
+    document.getElementById("sidebarResetBtn").addEventListener("click", confirmResetExam);
+    document.getElementById("mobileResetBtn").addEventListener("click", () => {
+      document.getElementById("mobileDrawerBackdrop").classList.add("hidden");
+      confirmResetExam();
+    });
+
+    document.getElementById("retryMissedBtn").addEventListener("click", retryMissedQuestions);
+    document.getElementById("exitRetryBtn").addEventListener("click", () => {
+      state.retryIds = null;
+      saveState();
+      renderAll();
+    });
+
+    // Mobile Drawer
+    document.getElementById("mobileNavBtn").addEventListener("click", () => {
+      document.getElementById("mobileDrawerBackdrop").classList.remove("hidden");
+    });
+    document.getElementById("closeMobileNavBtn").addEventListener("click", () => {
+      document.getElementById("mobileDrawerBackdrop").classList.add("hidden");
+    });
+    document.getElementById("mobileDrawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "mobileDrawerBackdrop") {
+        document.getElementById("mobileDrawerBackdrop").classList.add("hidden");
+      }
+    });
+
+    // Modal Buttons
+    document.getElementById("modalCancelBtn").addEventListener("click", hideModal);
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalConfirmCallback;
+      hideModal();
+      if (typeof cb === "function") cb();
+    });
+
+    // Initialize Application
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>

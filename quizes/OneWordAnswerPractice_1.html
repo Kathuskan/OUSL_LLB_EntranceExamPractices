@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUSL LL.B. Entrance Exam 2026 — GK Paper 02 (TLC)</title>
+
+  <!-- Google Fonts: Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              700: '#1b3a63',
+              800: '#152f54',
+              900: '#0f2544',
+              950: '#09182e'
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#d97706',
+              600: '#b45309',
+              700: '#92400e'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+            tamil: ['Noto Sans Tamil', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+    }
+    .tamil-text {
+      font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
+      line-height: 1.65;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900 antialiased">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Badge -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-600/20 border border-gold-500/40 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">OUSL LL.B. Entrance 2026 — GK Paper 02</h1>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">TLC • 2026.12.15</span>
+              </div>
+              <p class="text-xs text-slate-300 hidden sm:block">50 Questions • General Knowledge Interactive Practice & Exam Simulator</p>
+            </div>
+          </div>
+
+          <!-- Mobile Navigator Drawer Button -->
+          <button id="mobileNavBtn" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 border border-navy-700 text-xs font-semibold text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <span>1–50</span>
+          </button>
+        </div>
+
+        <!-- Controls Row: Timer, Language, Question Mode, Grading Mode -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Timer Widget -->
+          <div class="flex items-center gap-1.5 bg-navy-950/70 border border-navy-700 rounded-xl px-2.5 py-1.5">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono text-sm font-bold tracking-wider text-white w-12 text-center">60:00</span>
+            <button id="timerToggleBtn" title="Start / Pause Timer" class="px-2 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition">Start</button>
+            <button id="timerResetBtn" title="Reset Timer" class="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Language Toggle -->
+          <div class="inline-flex rounded-xl bg-navy-950/70 p-0.5 border border-navy-700" role="group" aria-label="Language">
+            <button data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">English</button>
+            <button data-lang="ta" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition tamil-text">தமிழ்</button>
+            <button data-lang="both" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Both</button>
+          </div>
+
+          <!-- Question Mode Switcher -->
+          <div class="inline-flex rounded-xl bg-navy-950/70 p-0.5 border border-navy-700" role="group" aria-label="Question Mode">
+            <button data-qmode="short" class="qmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Short Answer</button>
+            <button data-qmode="mcq" class="qmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">MCQ Drill</button>
+          </div>
+
+          <!-- Exam vs Practice Toggle -->
+          <div class="inline-flex rounded-xl bg-navy-950/70 p-0.5 border border-navy-700" role="group" aria-label="Grading Mode">
+            <button data-gmode="exam" class="gmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Exam</button>
+            <button data-gmode="practice" class="gmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition">Practice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Dashboard, Filters, Questions -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-5">
+
+        <!-- Retry Missed Banner (Hidden by default) -->
+        <div id="retryBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <p class="text-sm font-semibold text-amber-900">Retry Mode: Practicing missed questions only (<span id="retryCount">0</span> questions)</p>
+          </div>
+          <button id="exitRetryBtn" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition">Show All 50 Questions</button>
+        </div>
+
+        <!-- RESULTS DASHBOARD (Hidden until submitted) -->
+        <section id="resultsDashboard" class="hidden rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-navy-900 px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold">Examination Results Summary</h2>
+              <p class="text-xs text-slate-300">OUSL LL.B. Entrance 2026 — General Knowledge Paper 02</p>
+            </div>
+            <span id="passBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide"></span>
+          </div>
+
+          <div class="p-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-500">Total Score</div>
+                <div class="text-2xl font-extrabold text-navy-900 mt-1"><span id="resScore">0</span><span class="text-sm font-semibold text-slate-400"> / 50</span></div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-500">Percentage</div>
+                <div id="resPercent" class="text-2xl font-extrabold text-navy-900 mt-1">0%</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-500">OUSL Pass Mark</div>
+                <div class="text-lg font-bold text-emerald-700 mt-1.5">≥ 10% <span class="text-xs font-normal text-slate-500">(5/50)</span></div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-center">
+                <div class="text-xs font-medium text-slate-500">Time Taken</div>
+                <div id="resTime" class="text-xl font-bold text-slate-800 mt-1 font-mono">00:00</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+              <p id="resMessage" class="text-sm text-slate-600"></p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="retryMissedBtn" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                  Retry Missed Questions Only
+                </button>
+                <button id="resetFromResultsBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                  Reset Paper
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOLBAR: Sets & Filters -->
+        <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Set Pagination -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-500 mr-1">Set:</span>
+              <button data-set="all" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">All 50</button>
+              <button data-set="1" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Q1–10</button>
+              <button data-set="2" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Q11–20</button>
+              <button data-set="3" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Q21–30</button>
+              <button data-set="4" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Q31–40</button>
+              <button data-set="5" class="set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Q41–50</button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-500 mr-1">Filter:</span>
+              <button data-filter="all" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+              <button data-filter="unanswered" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Unanswered</button>
+              <button data-filter="flagged" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Flagged</button>
+              <button data-filter="missed" class="filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">Missed</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUESTIONS CONTAINER -->
+        <div id="questionsContainer" class="space-y-4"></div>
+
+        <!-- BOTTOM ACTION BAR -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-slate-600">
+            <span class="font-semibold text-navy-900" id="bottomAnsweredCount">0</span> of 50 answered
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-amber-700 font-medium" id="bottomFlaggedCount">0 flagged</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="resetPaperBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+              Reset Paper
+            </button>
+            <button id="submitPaperBtn" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition">
+              Submit &amp; Grade Paper
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Sticky Question Navigator (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-navy-900">Question Navigator</h2>
+            <span id="navProgressText" class="text-xs font-semibold text-slate-500">0 / 50</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="navProgressBar" class="h-full bg-navy-900 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- 1–50 Grid -->
+          <div id="desktopNavGrid" class="grid grid-cols-5 gap-1.5"></div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Unanswered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-navy-900"></span> Answered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-100 border-2 border-amber-500"></span> Flagged
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-600"></span> Correct
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-600"></span> Incorrect
+            </div>
+          </div>
+
+          <!-- Quick Submit -->
+          <button id="sidebarSubmitBtn" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold tracking-wide uppercase transition">
+            Submit &amp; Grade All
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== MOBILE NAVIGATOR DRAWER ==================== -->
+  <div id="mobileDrawerOverlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden lg:hidden">
+    <div class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white shadow-2xl p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <h2 class="text-base font-bold text-navy-900">Question Navigator (1–50)</h2>
+        <button id="closeMobileDrawerBtn" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="my-3 flex items-center justify-between text-xs text-slate-600">
+        <span>Progress</span>
+        <span id="mobileNavProgressText" class="font-bold text-navy-900">0 / 50</span>
+      </div>
+      <div id="mobileNavGrid" class="grid grid-cols-5 gap-2 overflow-y-auto flex-1 py-1"></div>
+      <div class="pt-3 border-t border-slate-200 mt-3">
+        <button id="mobileSubmitBtn" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+          Submit &amp; Grade All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <h3 id="modalTitle" class="text-lg font-bold text-navy-900">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-8 border-t border-slate-200 bg-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Source: TLC — OUSL LL.B. Entrance Exam 2026 GK Paper 02 (2026.12.15)</span>
+      <span>Progress auto-saved locally in your browser</span>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 50-QUESTION DATASET
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: "Global Affairs",
+        en: "Where was the 2026 G20 Leaders' Summit held?",
+        ta: "ஜி 20 நாடுகள் அமைப்பின் 2026 ம் ஆண்டுக்கான உச்சி மாநாடு எங்கு நடைபெற்றது?",
+        model: "Miami, Florida, USA (Doral)",
+        keywords: ["miami", "florida", "doral", "usa", "united states", "america"],
+        mcq: ["Miami, USA", "Johannesburg, South Africa", "Rio de Janeiro, Brazil", "New Delhi, India"],
+        exp: "Held on December 14–15, 2026, at Trump National Doral in Miami, Florida, United States."
+      },
+      {
+        id: 2,
+        cat: "SL Governance",
+        en: "What is the name of the online system introduced in Sri Lanka to report bribery, corruption, and fraud complaints?",
+        ta: "இலஞ்ச ஊழல் மற்றும் மோசடி தொடர்பான முறைப்பாடுகளை ஒன்லைன் முறைமையில் தெரிவிப்பதற்காக அறிமுகப்படுத்திய திட்டம் எது?",
+        model: "Tell CIABOC",
+        keywords: ["tell ciaboc", "ciaboc"],
+        mcq: ["Tell CIABOC", "e-Justice Portal", "SL-Integrity", "Clean Lanka Online"],
+        exp: "Launched by the Commission to Investigate Allegations of Bribery or Corruption (tell.ciaboc.gov.lk) alongside the 1954 hotline."
+      },
+      {
+        id: 3,
+        cat: "Foreign Affairs",
+        en: "Who is invited as the Chief Guest for India's 78th Republic Day celebrations (2027)?",
+        ta: "இந்தியாவின் 78 ஆவது குடியரசு தின நிகழ்வில் பிரதம விருந்தினராக கலந்துகொள்ளவுள்ளவர் யார்?",
+        model: "Anura Kumara Dissanayake (President of Sri Lanka)",
+        keywords: ["anura", "dissanayake", "akd", "sri lanka president", "sri lankan president"],
+        mcq: ["Anura Kumara Dissanayake", "Prabowo Subianto", "Emmanuel Macron", "Sheikh Hasina"],
+        exp: "Sri Lankan President Anura Kumara Dissanayake was invited as Chief Guest for January 26, 2027—the third Sri Lankan leader after Sirimavo Bandaranaike (1974) and J.R. Jayewardene (1988)."
+      },
+      {
+        id: 4,
+        cat: "SL Law & Tax",
+        en: "When was the Gazette published revoking the mandatory blanket TIN registration requirement?",
+        ta: "18 வயதுக்கு உட்பட்ட அனைவரும் கட்டாயம் TIN பெறவேண்டும் என்ற நடைமுறையை இரத்து செய்த வர்த்தமானி எப்போது வெளியானது?",
+        model: "December 11, 2026",
+        keywords: ["december 11", "dec 11", "11 december", "11 dec", "2026.12.11", "11/12/2026", "11-12-2026", "december 2026"],
+        mcq: ["December 11, 2026", "January 1, 2026", "November 15, 2026", "October 1, 2026"],
+        exp: "Effective December 11, 2026, the blanket adult TIN registration rule was revoked and replaced with a targeted list of categories."
+      },
+      {
+        id: 5,
+        cat: "Acronyms",
+        en: "What does RCMS stand for?",
+        ta: "RCMS என்பதால் கருதப்படுவது யாது?",
+        model: "Regional Centre for Maritime Studies",
+        keywords: ["regional centre for maritime studies", "regional center for maritime studies", "maritime studies"],
+        mcq: ["Regional Centre for Maritime Studies", "Regional Council for Marine Security", "Regulatory Commission for Maritime Services", "Research Centre for Marine Science"],
+        exp: "Established at General Sir John Kotelawala Defence University (KDU), Ratmalana, under a Sri Lanka–France agreement."
+      },
+      {
+        id: 6,
+        cat: "SL Geography",
+        en: "Where is Kumana National Park located?",
+        ta: "குமண தேசிய பூங்கா எங்கு அமையப்பெற்றுள்ளது?",
+        model: "Ampara District (Eastern Province)",
+        keywords: ["ampara", "eastern province", "eastern"],
+        mcq: ["Ampara District", "Kurunegala District", "Hambantota District", "Monaragala District"],
+        exp: "Kumana National Park (famous for its bird sanctuary) is located in the Ampara District on Sri Lanka's southeast coast."
+      },
+      {
+        id: 7,
+        cat: "Global Economy",
+        en: "Which organization introduced the Digital Euro?",
+        ta: "Digital Euro என்பதை அறிமுகப்படுத்திய அமைப்பு எது?",
+        model: "European Central Bank (ECB)",
+        keywords: ["ecb", "european central bank"],
+        mcq: ["European Central Bank (ECB)", "International Monetary Fund (IMF)", "World Bank", "European Parliament"],
+        exp: "The European Central Bank (headquartered in Frankfurt, Germany) leads the Digital Euro project."
+      },
+      {
+        id: 8,
+        cat: "SL Hotlines",
+        en: "For what purpose was the 1912 short-code hotline introduced in Sri Lanka?",
+        ta: "1912 எனும் குறுந்தொலைபேசி இலக்கமானது எந்த நோக்கத்துக்காக அறிமுகப்படுத்தியது?",
+        model: "Tourism emergency and information hotline",
+        keywords: ["tourism", "tourist", "tourists"],
+        mcq: ["Tourism emergency & information", "Reporting bribery & corruption", "Child protection helpline", "Emergency ambulance service"],
+        exp: "1912 is the 24/7 tourism hotline operated by the Sri Lanka Tourism Development Authority (SLTDA). Note: 1954 is the bribery hotline."
+      },
+      {
+        id: 9,
+        cat: "Foreign Affairs",
+        en: "Which country is assisting Sri Lanka in upgrading its digital infrastructure (Dec 2026 grant)?",
+        ta: "இலங்கையில் டிஜிட்டல் கட்டமைப்புக்களை மேம்படுத்த உதவி செய்யும் நாடு எது?",
+        model: "United States (USA)",
+        keywords: ["usa", "us", "united states", "america"],
+        mcq: ["United States (USA)", "Japan", "China", "United Kingdom"],
+        exp: "In December 2026, the United States announced a $15 million grant to strengthen Sri Lanka's digital infrastructure."
+      },
+      {
+        id: 10,
+        cat: "SL Economy",
+        en: "Which anniversary did the State Mortgage and Investment Bank (SMIB) recently celebrate?",
+        ta: "அரச ஈட்டு முதலீட்டு வங்கி எத்தனையாவது ஆண்டு நிறைவைக் கொண்டாடியது?",
+        model: "95th anniversary",
+        keywords: ["95", "95th", "ninety five", "ninety-five"],
+        mcq: ["95th anniversary", "75th anniversary", "50th anniversary", "100th anniversary"],
+        exp: "SMIB marked its 95th anniversary in December 2026 with the release of a commemorative stamp."
+      },
+      {
+        id: 11,
+        cat: "Global Affairs",
+        en: "Who is the Chief (Head) of the UK's MI6 intelligence service?",
+        ta: "M16 புலனாய்வுப் பிரிவின் பிரதானி யார்?",
+        model: "Blaise Metreweli",
+        keywords: ["blaise metreweli", "metreweli", "blaise"],
+        mcq: ["Blaise Metreweli", "Richard Moore", "Ken McCallum", "Anne Keast-Butler"],
+        exp: "Blaise Metreweli became the first female Chief of the Secret Intelligence Service (MI6) in late 2025."
+      },
+      {
+        id: 12,
+        cat: "SL Environment",
+        en: "Which districts in Sri Lanka were most affected by air quality pollution spikes?",
+        ta: "காற்றின் தரம் மாசடைதலால் அதிகமான பாதிப்புக்களை சந்தித்த இலங்கையின் மாவட்டங்கள் எவை?",
+        model: "Jaffna, Puttalam, and Anuradhapura",
+        keywords: ["jaffna", "puttalam", "anuradhapura"],
+        mcq: ["Jaffna, Puttalam & Anuradhapura", "Batticaloa, Ampara & Trincomalee", "Galle, Matara & Hambantota", "Kandy, Matale & Nuwara Eliya"],
+        exp: "Northern and North-Western districts—especially Jaffna, Puttalam, and Anuradhapura—recorded the highest AQI levels during late-2026 transboundary air pollution spikes."
+      },
+      {
+        id: 13,
+        cat: "SL Economy",
+        en: "When was the first regional branch of the Central Bank of Sri Lanka opened?",
+        ta: "இலங்கை மத்திய வங்கியின் முதலாவது பிராந்திய கிளை எப்போது திறந்து வைக்கப்பட்டது?",
+        model: "March 1981 (in Matara)",
+        keywords: ["1981", "march 1981"],
+        mcq: ["March 1981", "August 1950", "January 1972", "May 1990"],
+        exp: "The Central Bank's first regional office was opened in Matara in March 1981."
+      },
+      {
+        id: 14,
+        cat: "SL History",
+        en: "In which year was Sri Lanka's first parliamentary election held?",
+        ta: "இலங்கையின் முதலாவது பாராளுமன்றத் தேர்தல் எத்தனையாம் ஆண்டு நடைபெற்றது?",
+        model: "1947",
+        keywords: ["1947"],
+        mcq: ["1947", "1948", "1931", "1956"],
+        exp: "Held between August and September 1947 under the Soulbury Constitution, just ahead of Independence in February 1948."
+      },
+      {
+        id: 15,
+        cat: "SL Economy",
+        en: "Who ranked first on Sri Lanka's richest people list?",
+        ta: "இலங்கையின் பணக்காரர்கள் பட்டியலில் முதலாம் இடத்தைப் பிடித்துக்கொண்டவர்?",
+        model: "Ishara Nanayakkara",
+        keywords: ["ishara nanayakkara", "ishara", "nanayakkara"],
+        mcq: ["Ishara Nanayakkara", "Dhammika Perera", "Harry Jayawardena", "Merrill J. Fernando"],
+        exp: "Ishara Nanayakkara, Deputy Chairman/Chairman of LOLC Holdings, topped Sri Lanka's wealthiest list."
+      },
+      {
+        id: 16,
+        cat: "Science & Space",
+        en: "Which country launched the world's first artificial satellite into space?",
+        ta: "உலகின் முதலாவது செயற்கைகோளை விண்ணில் செலுத்திய நாடு எது?",
+        model: "Soviet Union (USSR)",
+        keywords: ["soviet union", "ussr", "russia", "soviet"],
+        mcq: ["Soviet Union (USSR)", "United States (USA)", "China", "France"],
+        exp: "The Soviet Union launched Sputnik 1 on October 4, 1957."
+      },
+      {
+        id: 17,
+        cat: "South Asia",
+        en: "Which Indian state recently changed its official name?",
+        ta: "புதிதாக தமது மாநிலத்தின் பெயரை மாற்றிக்கொண்ட இந்தியாவின் மாநிலம் எது?",
+        model: "Kerala (renamed Keralam)",
+        keywords: ["kerala", "keralam"],
+        mcq: ["Kerala (to Keralam)", "West Bengal (to Bangla)", "Tamil Nadu", "Karnataka"],
+        exp: "Kerala officially changed its name to Keralam in August 2026."
+      },
+      {
+        id: 18,
+        cat: "SL History",
+        en: "Which was the first country in South Asia to conduct a modern population census?",
+        ta: "தெற்காசியாவில் முதலில் சனத்தொகை கணிப்பீட்டு வேலைத்திட்டத்தை அமுல்படுத்திய நாடு?",
+        model: "Sri Lanka (Ceylon, 1871)",
+        keywords: ["sri lanka", "ceylon"],
+        mcq: ["Sri Lanka (Ceylon)", "India", "Pakistan", "Nepal"],
+        exp: "Ceylon (Sri Lanka) conducted the first modern scientific population census in South Asia in 1871."
+      },
+      {
+        id: 19,
+        cat: "Sports",
+        en: "How many players play on a standard Rugby (Rugby Union) team?",
+        ta: "ரக்பி விளையாட்டுப் போட்டியில் எத்தனை வீரர்கள் ஒரு அணியில் விளையாடுகின்றனர்?",
+        model: "15 players",
+        keywords: ["15", "fifteen"],
+        mcq: ["15", "11", "13", "7"],
+        exp: "A standard Rugby Union team fields 15 players on the pitch (compared to 11 in cricket or football)."
+      },
+      {
+        id: 20,
+        cat: "World Capitals",
+        en: "What is the capital of Mongolia?",
+        ta: "மொங்கோலியா நாட்டின் தலைநகரம் எது?",
+        model: "Ulaanbaatar",
+        keywords: ["ulaanbaatar", "ulan bator", "ulaanbator"],
+        mcq: ["Ulaanbaatar", "Astana", "Bishkek", "Tashkent"],
+        exp: "Ulaanbaatar is the capital and largest city of Mongolia."
+      },
+      {
+        id: 21,
+        cat: "SL Law",
+        en: "In which year was the Right to Information (RTI) Commission established in Sri Lanka?",
+        ta: "இலங்கையில் தகவலறியும் ஆணையகம் உருவாக்கப்பட்ட ஆண்டு எது?",
+        model: "2016",
+        keywords: ["2016"],
+        mcq: ["2016", "2015", "2017", "2019"],
+        exp: "Established under the Right to Information Act No. 12 of 2016 (following the 19th Amendment introducing Article 14A)."
+      },
+      {
+        id: 22,
+        cat: "World Capitals",
+        en: "What is the capital of Myanmar?",
+        ta: "மியன்மாரின் தலைநகர் யாது?",
+        model: "Naypyidaw",
+        keywords: ["naypyidaw", "nay pyi taw", "naypyitaw", "naypeidaw"],
+        mcq: ["Naypyidaw", "Yangon", "Mandalay", "Vientiane"],
+        exp: "Naypyidaw replaced Yangon (Rangoon) as Myanmar's official capital in 2005."
+      },
+      {
+        id: 23,
+        cat: "General Science",
+        en: "What is the boiling point of water in degrees Celsius?",
+        ta: "நீரின் கொதிநிலை எத்தனை பாகை செல்சியஸ்?",
+        model: "100°C",
+        keywords: ["100", "100c", "100°c", "hundred"],
+        mcq: ["100°C", "90°C", "212°C", "0°C"],
+        exp: "At standard atmospheric pressure (1 atm), pure water boils at 100°C (212°F)."
+      },
+      {
+        id: 24,
+        cat: "World History",
+        en: "Which US President authorized the dropping of atomic bombs on Japan?",
+        ta: "ஜப்பானில் அணுகுண்டுகளை வீசுவதற்கு அனுமதியளித்த அமெரிக்காவின் ஜனாதிபதி?",
+        model: "Harry S. Truman",
+        keywords: ["truman", "harry truman", "harry s truman", "harry s. truman"],
+        mcq: ["Harry S. Truman", "Franklin D. Roosevelt", "Dwight D. Eisenhower", "John F. Kennedy"],
+        exp: "President Harry S. Truman authorized the atomic bombings of Hiroshima and Nagasaki in August 1945."
+      },
+      {
+        id: 25,
+        cat: "World Geography",
+        en: "What was the former name of Taiwan?",
+        ta: "தாய்வானின் முன்னைய பெயர் யாது?",
+        model: "Formosa",
+        keywords: ["formosa"],
+        mcq: ["Formosa", "Burma", "Siam", "Batavia"],
+        exp: "Portuguese sailors named the island Ilha Formosa ('Beautiful Island'). Note: Burma was Myanmar's former name."
+      },
+      {
+        id: 26,
+        cat: "SL History",
+        en: "To which dynasty did the last king who ruled Sri Lanka belong?",
+        ta: "இலங்கையை இறுதியாக ஆட்சி செய்த மன்னன் எந்த பரம்பரையைச் சேர்ந்தவர்?",
+        model: "Nayakkar Dynasty",
+        keywords: ["nayakkar", "nayak", "nayakka"],
+        mcq: ["Nayakkar Dynasty", "Lambakanna Dynasty", "Moriya Dynasty", "Aryacakravarti Dynasty"],
+        exp: "Sri Vikrama Rajasinha (1798–1815), the last king of Sri Lanka, belonged to the South Indian Nayakkar Dynasty of Kandy."
+      },
+      {
+        id: 27,
+        cat: "World History",
+        en: "Which country was Fidel Castro from?",
+        ta: "பெடல் கெஸ்ட்ரோ எந்த நாட்டைச் சேர்ந்தவர்?",
+        model: "Cuba",
+        keywords: ["cuba"],
+        mcq: ["Cuba", "Venezuela", "Argentina", "Mexico"],
+        exp: "Fidel Castro was the revolutionary leader and longtime ruler of Cuba."
+      },
+      {
+        id: 28,
+        cat: "World Geography",
+        en: "What is the highest mountain in Africa?",
+        ta: "ஆபிரிக்காவின் உயரமான மலை எது?",
+        model: "Mount Kilimanjaro",
+        keywords: ["kilimanjaro", "mount kilimanjaro", "mt kilimanjaro"],
+        mcq: ["Mount Kilimanjaro", "Mount Kenya", "Mount Meru", "Atlas Mountains"],
+        exp: "Mount Kilimanjaro (5,895 m) in Tanzania is Africa's highest peak."
+      },
+      {
+        id: 29,
+        cat: "Literature & History",
+        en: "Who wrote the ancient treatise 'Arthashastra'?",
+        ta: "அர்த்த சாஸ்திரம் எனும் நூலை எழுதியவர் யார்?",
+        model: "Kautilya (Chanakya)",
+        keywords: ["kautilya", "chanakya", "vishnugupta"],
+        mcq: ["Kautilya (Chanakya)", "Kalidasa", "Valmiki", "Patanjali"],
+        exp: "Written by Kautilya (also known as Chanakya or Vishnugupta), chief advisor to Emperor Chandragupta Maurya."
+      },
+      {
+        id: 30,
+        cat: "Global Affairs",
+        en: "Which militant group operates in Lebanon?",
+        ta: "லெபனானில் செயற்படும் கிளர்ச்சிக்குழு எது?",
+        model: "Hezbollah",
+        keywords: ["hezbollah", "hizbollah", "hizbullah"],
+        mcq: ["Hezbollah", "Hamas", "Houthis", "Taliban"],
+        exp: "Hezbollah is the Shia Islamist political party and militant group based in Lebanon."
+      },
+      {
+        id: 31,
+        cat: "World History",
+        en: "Which country was Christopher Columbus from?",
+        ta: "கிறிஸ்தோபர் கொலம்பஸ் எந்த நாட்டைச் சேர்ந்தவர்?",
+        model: "Italy",
+        keywords: ["italy", "italian", "genoa"],
+        mcq: ["Italy", "Portugal", "Spain", "England"],
+        exp: "Born in Genoa, Italy—though his 1492 voyage was funded by Spain (a classic GK trap!)."
+      },
+      {
+        id: 32,
+        cat: "SL Constitution",
+        en: "Who made a major contribution to drafting the Soulbury Constitution?",
+        ta: "சோல்பரி அரசியலமைப்பு உருவாக்கத்தில் முக்கிய பங்களிப்பை வழங்கியிருந்தவர்?",
+        model: "Sir Ivor Jennings",
+        keywords: ["ivor jennings", "jennings", "sir ivor jennings"],
+        mcq: ["Sir Ivor Jennings", "Dr. Colvin R. de Silva", "Lord Donoughmore", "Sir William Colebrooke"],
+        exp: "Constitutional scholar Sir Ivor Jennings drafted the framework of the Soulbury Constitution alongside D.S. Senanayake."
+      },
+      {
+        id: 33,
+        cat: "SL Judiciary",
+        en: "Which is the lower court with original criminal jurisdiction in Sri Lanka?",
+        ta: "இலங்கையில் குற்றவியல் நியாயாதிக்கத்தைக் கொண்ட கீழ் நிலை நீதிமன்றம் எது?",
+        model: "Magistrate's Court",
+        keywords: ["magistrate", "magistrates court", "magistrate's court", "magistrate court"],
+        mcq: ["Magistrate's Court", "District Court", "Primary Court", "Court of Appeal"],
+        exp: "High-yield LL.B. trap: Magistrate's Court = original criminal jurisdiction; District Court = original civil jurisdiction."
+      },
+      {
+        id: 34,
+        cat: "SL Politics",
+        en: "By how many majority votes was Sri Lanka's 2027 Budget passed?",
+        ta: "2027 ம் ஆண்டுக்கான வரவு செலவுத் திட்டம் எத்தனை மேலதிக வாக்குகளால் நிறைவேற்றப்பட்டது?",
+        model: "99 votes",
+        keywords: ["99", "ninety nine", "ninety-nine"],
+        mcq: ["99 votes", "160 votes", "61 votes", "112 votes"],
+        exp: "Passed on December 14, 2026, with 160 votes in favour and 61 against (majority of 99)."
+      },
+      {
+        id: 35,
+        cat: "Intl. Organizations",
+        en: "Where is the SAARC Cultural Centre located?",
+        ta: "சார்க் கலாசார மத்திய நிலையம் எங்கு அமைந்துள்ளது?",
+        model: "Colombo, Sri Lanka",
+        keywords: ["colombo", "sri lanka"],
+        mcq: ["Colombo, Sri Lanka", "Kathmandu, Nepal", "New Delhi, India", "Dhaka, Bangladesh"],
+        exp: "Classic trap: The SAARC Secretariat is in Kathmandu, Nepal, but the SAARC Cultural Centre is in Colombo, Sri Lanka."
+      },
+      {
+        id: 36,
+        cat: "World Capitals",
+        en: "What is the capital of the Netherlands?",
+        ta: "நெதர்லாந்தின் தலைநகரம் எது?",
+        model: "Amsterdam",
+        keywords: ["amsterdam"],
+        mcq: ["Amsterdam", "The Hague", "Rotterdam", "Utrecht"],
+        exp: "Amsterdam is the official constitutional capital; The Hague is the seat of government and home to the ICJ/ICC."
+      },
+      {
+        id: 37,
+        cat: "Foreign Affairs",
+        en: "With which country did Sri Lanka sign an agreement on an anti-corruption / governance cooperation program?",
+        ta: "ஊழல் ஒழிப்பு தொடர்பான வேலைத்திட்டம் குறித்து இலங்கை எந்த நாட்டுடன் ஒப்பந்தம் ஒன்றில் கைச்சாத்திட்டது?",
+        model: "Azerbaijan",
+        keywords: ["azerbaijan"],
+        mcq: ["Azerbaijan", "Singapore", "Switzerland", "Norway"],
+        exp: "Sri Lanka signed governance and anti-corruption cooperation agreements with Azerbaijan in late 2026."
+      },
+      {
+        id: 38,
+        cat: "Literature",
+        en: "Who wrote '2001: A Space Odyssey' (the famous science fiction writer who lived in Sri Lanka)?",
+        ta: "இலங்கையின் A Space Oddyssey எனும் நுாலை எழுதியவர்?",
+        model: "Arthur C. Clarke",
+        keywords: ["arthur c clarke", "arthur clarke", "clarke", "arthur c. clarke"],
+        mcq: ["Arthur C. Clarke", "Michael Ondaatje", "Shehan Karunatilaka", "Martin Wickramasinghe"],
+        exp: "Sir Arthur C. Clarke lived in Sri Lanka from 1956 until his death in 2008 and authored '2001: A Space Odyssey'."
+      },
+      {
+        id: 39,
+        cat: "SL Science & ICT",
+        en: "Who is called the Father of ICT (Information and Communication Technology) in Sri Lanka?",
+        ta: "இலங்கையின் தகவல் தொடர்பாடல் தொழில்நுட்பத்தின் தந்தை என அழைக்கப்படுகின்றவர்?",
+        model: "Prof. V. K. Samaranayake",
+        keywords: ["samaranayake", "v k samaranayake", "v. k. samaranayake", "vk samaranayake"],
+        mcq: ["Prof. V. K. Samaranayake", "Dr. C. W. W. Kannangara", "Dr. Sarath Gunapala", "Prof. Cyril Ponnamperuma"],
+        exp: "Vidya Jyothi Prof. V. K. Samaranayake founded UCSC and pioneered computing and internet development in Sri Lanka."
+      },
+      {
+        id: 40,
+        cat: "Global Health",
+        en: "Which country is projected to soon become the first country with a human life expectancy of 90 years?",
+        ta: "90 ஆண்டுகள் வாழ்நாள் ஆயுள் எதிர்பார்க்கையை கொண்ட மனிதர்கள் வாழக்கூடிய முதல் நாடாக விரைவில் மாறவுள்ள நாடு எது?",
+        model: "South Korea",
+        keywords: ["south korea", "korea"],
+        mcq: ["South Korea", "Japan", "Switzerland", "Singapore"],
+        exp: "Demographic studies (including The Lancet) project South Korea to be the first nation to cross a 90-year life expectancy."
+      },
+      {
+        id: 41,
+        cat: "SL Current Affairs",
+        en: "Who is the Sri Lankan who won the 'Oscar of Diplomacy' award in 2026?",
+        ta: "2026 ம் ஆண்டில் Oscar of Diplomacy எனும் விருதை வென்ற இலங்கையர்?",
+        model: "Mohan Pieris (Mohan Maithri Pieris, PC)",
+        keywords: ["mohan pieris", "mohan peiris", "pieris", "peiris"],
+        mcq: ["Mohan Pieris", "Jayantha Dhanapala", "Palitha Kohona", "Navi Pillay"],
+        exp: "Former Chief Justice and UN Permanent Representative Mohan Pieris received 'The Power of One Award' (known as the Oscar of Diplomacy) in December 2026."
+      },
+      {
+        id: 42,
+        cat: "World Capitals",
+        en: "What is the capital of Ukraine?",
+        ta: "உக்ரேய்ன் நாட்டின் தலைநகரம் யாது?",
+        model: "Kyiv",
+        keywords: ["kyiv", "kiev"],
+        mcq: ["Kyiv", "Warsaw", "Minsk", "Odessa"],
+        exp: "Kyiv is the capital and most populous city of Ukraine."
+      },
+      {
+        id: 43,
+        cat: "Sports",
+        en: "Where is the Under-19 Women's Asia Cup Cricket tournament being held (Dec 2026)?",
+        ta: "19 வயதுக்கு உட்பட்டவர்களுக்கான ஆசிய மகளிர் கிரிக்கெட் போட்டி எங்கு நடைபெறுகின்றது?",
+        model: "United Arab Emirates (UAE / Dubai)",
+        keywords: ["uae", "united arab emirates", "dubai"],
+        mcq: ["United Arab Emirates (UAE)", "Malaysia", "Sri Lanka", "India"],
+        exp: "Held in Dubai, United Arab Emirates (December 11–20, 2026)."
+      },
+      {
+        id: 44,
+        cat: "World Capitals",
+        en: "What is the capital of Colombia?",
+        ta: "கொலம்பியா நாட்டின் தலைநகரம் எது?",
+        model: "Bogotá",
+        keywords: ["bogota", "bogotá"],
+        mcq: ["Bogotá", "Lima", "Caracas", "Quito"],
+        exp: "Bogotá is the capital of Colombia in South America."
+      },
+      {
+        id: 45,
+        cat: "OUSL Specific",
+        en: "Under which faculty does the Department of Legal Studies at the Open University of Sri Lanka (OUSL) fall?",
+        ta: "இலங்கை திறந்த பல்கலைக்கழகத்தின் சட்ட துறை எந்த பீடத்தின் கீழ் காணப்படுகின்றது?",
+        model: "Faculty of Humanities and Social Sciences",
+        keywords: ["humanities and social sciences", "humanities", "social sciences", "hss"],
+        mcq: ["Faculty of Humanities and Social Sciences", "Faculty of Law", "Faculty of Management Studies", "Faculty of Education"],
+        exp: "High-yield OUSL-specific fact: The Department of Legal Studies operates under the Faculty of Humanities and Social Sciences (FHSS)."
+      },
+      {
+        id: 46,
+        cat: "SL Judiciary",
+        en: "Who is responsible for the proceedings of a Quazi Court?",
+        ta: "காதீ நீதிமன்றத்தின் நடவடிக்கைகளுக்குப் பொறுப்பாகவிருப்பவர் யார்?",
+        model: "Quazi (Qazi)",
+        keywords: ["quazi", "qazi", "kazi", "kathi"],
+        mcq: ["Quazi (Qazi)", "Magistrate", "District Judge", "Justice of the Peace"],
+        exp: "A Quazi presides over a Quazi Court, which handles Muslim personal law matters such as marriage, divorce, and maintenance."
+      },
+      {
+        id: 47,
+        cat: "Intl. Organizations",
+        en: "Which bank was established by the BRICS nations?",
+        ta: "Brics நாடுகள் அமைப்பினால் உருவாக்கப்பட்ட வங்கி எது?",
+        model: "New Development Bank (NDB)",
+        keywords: ["new development bank", "ndb", "brics bank", "brics development bank"],
+        mcq: ["New Development Bank (NDB)", "Asian Infrastructure Investment Bank (AIIB)", "Asian Development Bank (ADB)", "World Bank"],
+        exp: "The New Development Bank (NDB), headquartered in Shanghai, China, was established by the BRICS states."
+      },
+      {
+        id: 48,
+        cat: "Literature",
+        en: "Which book by J.K. Rowling was published free online?",
+        ta: "ஒன்லைனில் வெளியிடப்பட்ட ஜே.கே. ரவ்ளிங் எழுதிய புத்தகம் எது?",
+        model: "The Ickabog",
+        keywords: ["ickabog", "the ickabog"],
+        mcq: ["The Ickabog", "The Christmas Pig", "The Casual Vacancy", "Harry Potter and the Cursed Child"],
+        exp: "J.K. Rowling released 'The Ickabog' free online in daily installments during the 2020 lockdown."
+      },
+      {
+        id: 49,
+        cat: "Sports",
+        en: "Which sport has the most fans in the world?",
+        ta: "உலகில் அதிக ரசிகர்களைக் கொண்ட விளையாட்டு எது?",
+        model: "Football (Soccer)",
+        keywords: ["football", "soccer"],
+        mcq: ["Football (Soccer)", "Cricket", "Basketball", "Tennis"],
+        exp: "Association football (soccer) is the world's most popular sport by global fanbase."
+      },
+      {
+        id: 50,
+        cat: "Acronyms",
+        en: "What does MEPA stand for?",
+        ta: "MEPA என்பதால் கருதப்படுவது யாது?",
+        model: "Marine Environment Protection Authority",
+        keywords: ["marine environment protection authority", "marine environment"],
+        mcq: ["Marine Environment Protection Authority", "Maritime Enforcement and Port Authority", "Ministry of Environmental Planning Affairs", "Marine Ecology Preservation Agency"],
+        exp: "MEPA is Sri Lanka's statutory body responsible for preventing, controlling, and managing marine pollution."
+      }
+    ];
+
+    // Deterministically shuffle MCQ options per question so the correct answer isn't always index 0,
+    // while keeping the exact correct answer text tracked for 100% accurate grading.
+    function getShuffledOptions(q) {
+      const correctText = q.mcq[0];
+      const arr = [...q.mcq];
+      // Deterministic Fisher-Yates seeded by question id
+      let seed = q.id * 9301 + 49297;
+      for (let i = arr.length - 1; i > 0; i--) {
+        seed = (seed * 9301 + 49297) % 233280;
+        const j = seed % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return { options: arr, correctText };
+    }
+
+    const PREPARED_QUESTIONS = QUESTIONS.map(q => {
+      const { options, correctText } = getShuffledOptions(q);
+      return { ...q, shuffledMcq: options, correctMcqText: correctText };
+    });
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ousl_llb_gk_paper_02_tlc_2026_v1";
+    const INITIAL_SECONDS = 3600; // 60 minutes
+
+    let state = {
+      lang: "en",          // 'en' | 'ta' | 'both'
+      qMode: "short",      // 'short' | 'mcq'
+      gMode: "exam",       // 'exam' | 'practice'
+      activeSet: "all",    // 'all' | '1' | '2' | '3' | '4' | '5'
+      activeFilter: "all", // 'all' | 'unanswered' | 'flagged' | 'missed'
+      shortAnswers: {},    // { [id]: string }
+      mcqAnswers: {},      // { [id]: string } (stores selected option text)
+      checked: {},         // { [id]: boolean } (used in Practice mode)
+      overrides: {},       // { [id]: boolean } (manual override to mark correct)
+      flags: {},           // { [id]: boolean }
+      hintsShown: {},      // { [id]: boolean }
+      submitted: false,
+      timeLeft: INITIAL_SECONDS,
+      timerRunning: false,
+      retryMissedIds: null // array of ids when in Retry Missed mode, else null
+    };
+
+    let timerInterval = null;
+    let pendingModalAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed, timerRunning: false };
+        }
+      } catch (e) {
+        console.warn("Could not load saved state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = { ...state, timerRunning: false };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. SMART GRADING LOGIC
+    // =========================================================================
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "") // strip accents (e.g. Bogotá -> bogota)
+        .replace(/[^a-z0-9\s]/g, " ")    // remove punctuation
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isShortAnswerCorrect(q, userInput) {
+      if (state.overrides[q.id]) return true;
+      const normInput = normalizeText(userInput);
+      if (!normInput) return false;
+
+      for (const kw of q.keywords) {
+        const normKw = normalizeText(kw);
+        if (!normKw) continue;
+        // For very short keywords (<= 3 chars like 'us', '99', '15'), require word boundary match
+        if (normKw.length <= 3) {
+          const regex = new RegExp(`(^|\\s)${normKw}($|\\s)`);
+          if (regex.test(normInput)) return true;
+        } else {
+          if (normInput.includes(normKw)) return true;
+        }
+      }
+      return false;
+    }
+
+    function isQuestionAnswered(id) {
+      if (state.qMode === "short") {
+        return !!(state.shortAnswers[id] && state.shortAnswers[id].trim().length > 0);
+      } else {
+        return !!state.mcqAnswers[id];
+      }
+    }
+
+    function isQuestionGraded(id) {
+      return state.submitted || (state.gMode === "practice" && !!state.checked[id]);
+    }
+
+    function isQuestionCorrect(q) {
+      if (state.qMode === "short") {
+        return isShortAnswerCorrect(q, state.shortAnswers[q.id]);
+      } else {
+        return state.mcqAnswers[q.id] === q.correctMcqText;
+      }
+    }
+
+    // =========================================================================
+    // 4. TIMER LOGIC
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const btn = document.getElementById("timerToggleBtn");
+      display.textContent = formatTime(state.timeLeft);
+
+      if (state.timeLeft <= 300) {
+        display.classList.remove("text-white");
+        display.classList.add("text-rose-400");
+      } else {
+        display.classList.remove("text-rose-400");
+        display.classList.add("text-white");
+      }
+
+      btn.textContent = state.timerRunning ? "Pause" : "Start";
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(timerInterval);
+        state.timerRunning = false;
+      } else {
+        if (state.timeLeft <= 0) state.timeLeft = INITIAL_SECONDS;
+        state.timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (state.timeLeft > 0) {
+            state.timeLeft--;
+            updateTimerUI();
+            if (state.timeLeft % 5 === 0) saveState();
+          } else {
+            clearInterval(timerInterval);
+            state.timerRunning = false;
+            updateTimerUI();
+            if (!state.submitted) {
+              submitPaper();
+            }
+          }
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      state.timerRunning = false;
+      state.timeLeft = INITIAL_SECONDS;
+      updateTimerUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function updateHeaderButtons() {
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-white text-navy-900 shadow-xs" : "text-slate-300 hover:text-white"
+        } ${btn.dataset.lang === "ta" ? "tamil-text" : ""}`;
+      });
+
+      document.querySelectorAll(".qmode-btn").forEach(btn => {
+        const active = btn.dataset.qmode === state.qMode;
+        btn.className = `qmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-amber-500 text-navy-950 shadow-xs" : "text-slate-300 hover:text-white"
+        }`;
+      });
+
+      document.querySelectorAll(".gmode-btn").forEach(btn => {
+        const active = btn.dataset.gmode === state.gMode;
+        btn.className = `gmode-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-emerald-500 text-navy-950 shadow-xs" : "text-slate-300 hover:text-white"
+        }`;
+      });
+
+      document.querySelectorAll(".set-btn").forEach(btn => {
+        const active = btn.dataset.set === state.activeSet;
+        btn.className = `set-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-navy-900 text-white shadow-xs" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+        }`;
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === state.activeFilter;
+        btn.className = `filter-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          active ? "bg-amber-600 text-white shadow-xs" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+        }`;
+      });
+    }
+
+    function getFilteredQuestions() {
+      return PREPARED_QUESTIONS.filter(q => {
+        // Retry Missed Mode
+        if (state.retryMissedIds && !state.retryMissedIds.includes(q.id)) {
+          return false;
+        }
+        // Set Filter
+        if (state.activeSet !== "all") {
+          const setNum = parseInt(state.activeSet, 10);
+          const min = (setNum - 1) * 10 + 1;
+          const max = setNum * 10;
+          if (q.id < min || q.id > max) return false;
+        }
+        // Status Filter
+        if (state.activeFilter === "unanswered") {
+          return !isQuestionAnswered(q.id);
+        }
+        if (state.activeFilter === "flagged") {
+          return !!state.flags[q.id];
+        }
+        if (state.activeFilter === "missed") {
+          return isQuestionGraded(q.id) && !isQuestionCorrect(q);
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      const list = getFilteredQuestions();
+
+      // Update Retry Banner
+      const retryBanner = document.getElementById("retryBanner");
+      if (state.retryMissedIds) {
+        retryBanner.classList.remove("hidden");
+        document.getElementById("retryCount").textContent = state.retryMissedIds.length;
+      } else {
+        retryBanner.classList.add("hidden");
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-10 text-center">
+            <p class="text-slate-600 font-semibold">No questions match the current filter.</p>
+            <button onclick="clearFilters()" class="mt-3 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">Show All Questions</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(q => buildQuestionCardHTML(q)).join("");
+    }
+
+    function buildQuestionCardHTML(q) {
+      const graded = isQuestionGraded(q.id);
+      const correct = graded ? isQuestionCorrect(q) : false;
+      const flagged = !!state.flags[q.id];
+      const hintShown = !!state.hintsShown[q.id];
+
+      let borderClass = "border-slate-200";
+      if (graded) {
+        borderClass = correct ? "border-emerald-300 ring-1 ring-emerald-200" : "border-rose-300 ring-1 ring-rose-200";
+      } else if (flagged) {
+        borderClass = "border-amber-300 ring-1 ring-amber-200";
+      }
+
+      // Question text by language
+      let questionTextHTML = "";
+      if (state.lang === "en") {
+        questionTextHTML = `<p class="text-base font-semibold text-slate-900 leading-relaxed">${q.en}</p>`;
+      } else if (state.lang === "ta") {
+        questionTextHTML = `<p class="text-base font-semibold text-slate-900 tamil-text">${q.ta}</p>`;
+      } else {
+        questionTextHTML = `
+          <p class="text-base font-semibold text-slate-900 leading-relaxed">${q.en}</p>
+          <p class="text-sm font-medium text-slate-600 tamil-text mt-1.5">${q.ta}</p>
+        `;
+      }
+
+      // Input Area (Short Answer vs MCQ)
+      let inputAreaHTML = "";
+      if (state.qMode === "short") {
+        const val = (state.shortAnswers[q.id] || "").replace(/"/g, "&quot;");
+        const firstLetter = q.model.trim().charAt(0).toUpperCase();
+        inputAreaHTML = `
+          <div class="mt-4 space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="input-${q.id}"
+                value="${val}"
+                placeholder="Type your short answer here..."
+                oninput="handleShortInput(${q.id}, this.value)"
+                onkeydown="if(event.key==='Enter' && state.gMode==='practice'){ checkSingleQuestion(${q.id}); }"
+                class="flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-navy-900 focus:ring-2 focus:ring-navy-900/15 focus:outline-none transition"
+              />
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleHint(${q.id})"
+                  class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition shrink-0"
+                >
+                  ${hintShown ? "Hide Hint" : "Show Hint"}
+                </button>
+                ${state.gMode === "practice" ? `
+                  <button
+                    type="button"
+                    onclick="checkSingleQuestion(${q.id})"
+                    class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition shrink-0"
+                  >
+                    Check
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+            ${hintShown ? `
+              <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                <span class="font-semibold">Hint:</span> Category is <strong>${q.cat}</strong> • Starts with <strong>"${firstLetter}..."</strong>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        const selected = state.mcqAnswers[q.id] || "";
+        const letters = ["A", "B", "C", "D"];
+        inputAreaHTML = `
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.shuffledMcq.map((opt, idx) => {
+              const isSelected = selected === opt;
+              const isCorrectOpt = opt === q.correctMcqText;
+              let optClass = "border-slate-200 bg-white hover:border-navy-700 hover:bg-slate-50 text-slate-800";
+
+              if (graded) {
+                if (isCorrectOpt) {
+                  optClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                } else if (isSelected && !isCorrectOpt) {
+                  optClass = "border-rose-500 bg-rose-50 text-rose-900 font-semibold";
+                } else {
+                  optClass = "border-slate-200 bg-slate-50/50 text-slate-500";
+                }
+              } else if (isSelected) {
+                optClass = "border-navy-900 bg-navy-900 text-white font-semibold shadow-xs";
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="handleMcqSelect(${q.id}, ${idx})"
+                  class="flex items-center gap-3 text-left px-3.5 py-3 rounded-xl border text-sm transition ${optClass}"
+                >
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                    isSelected && !graded ? "bg-white/20 text-white" : "bg-slate-100 text-slate-700"
+                  }">${letters[idx]}</span>
+                  <span class="leading-snug">${opt}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${state.gMode === "practice" && !graded ? `
+            <div class="mt-3 flex justify-end">
+              <button
+                type="button"
+                onclick="checkSingleQuestion(${q.id})"
+                class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition"
+              >
+                Check Answer
+              </button>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      // Feedback Panel
+      let feedbackHTML = "";
+      if (graded) {
+        feedbackHTML = `
+          <div class="mt-4 rounded-xl p-3.5 border ${
+            correct ? "bg-emerald-50/80 border-emerald-200" : "bg-rose-50/80 border-rose-200"
+          }">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  correct ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+                }">
+                  ${correct ? "✓ Correct" : "✗ Incorrect"}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-slate-900">Model Answer: ${q.model}</span>
+              </div>
+              ${state.qMode === "short" && (!correct || state.overrides[q.id]) ? `
+                <button
+                  type="button"
+                  onclick="toggleOverride(${q.id})"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${
+                    state.overrides[q.id]
+                      ? "bg-emerald-100 border-emerald-300 text-emerald-800 hover:bg-emerald-200"
+                      : "bg-white border-slate-300 text-slate-700 hover:bg-slate-100"
+                  }"
+                >
+                  ${state.overrides[q.id] ? "✓ Overridden as Correct (Undo)" : "Override: Mark Correct"}
+                </button>
+              ` : ""}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${q.exp}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <article id="q-card-${q.id}" class="rounded-2xl bg-white border ${borderClass} shadow-xs p-5 transition scroll-mt-28">
+          <div class="flex items-start justify-between gap-3 mb-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold">Q${q.id}</span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${q.cat}</span>
+            </div>
+            <button
+              type="button"
+              onclick="toggleFlag(${q.id})"
+              title="Flag for review"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                flagged
+                  ? "bg-amber-50 border-amber-300 text-amber-700"
+                  : "bg-white border-slate-200 text-slate-500 hover:text-amber-700 hover:border-amber-300"
+              }"
+            >
+              <svg class="w-3.5 h-3.5" fill="${flagged ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+              </svg>
+              <span>${flagged ? "Flagged" : "Flag"}</span>
+            </button>
+          </div>
+          ${questionTextHTML}
+          ${inputAreaHTML}
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    function renderNavigator() {
+      let answeredCount = 0;
+      let flaggedCount = 0;
+
+      const buttonsHTML = PREPARED_QUESTIONS.map(q => {
+        const answered = isQuestionAnswered(q.id);
+        const flagged = !!state.flags[q.id];
+        const graded = isQuestionGraded(q.id);
+        const correct = graded ? isQuestionCorrect(q) : false;
+
+        if (answered) answeredCount++;
+        if (flagged) flaggedCount++;
+
+        let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:border-navy-700";
+        if (graded) {
+          cls = correct
+            ? "bg-emerald-600 text-white border-emerald-600"
+            : "bg-rose-600 text-white border-rose-600";
+        } else if (flagged) {
+          cls = answered
+            ? "bg-navy-900 text-white border-2 border-amber-400"
+            : "bg-amber-100 text-amber-900 border-2 border-amber-500";
+        } else if (answered) {
+          cls = "bg-navy-900 text-white border-navy-900";
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${q.id})"
+            class="h-9 rounded-lg border text-xs font-bold flex items-center justify-center transition ${cls}"
+          >
+            ${q.id}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("desktopNavGrid").innerHTML = buttonsHTML;
+      document.getElementById("mobileNavGrid").innerHTML = buttonsHTML;
+
+      const pct = Math.round((answeredCount / 50) * 100);
+      document.getElementById("navProgressText").textContent = `${answeredCount} / 50`;
+      document.getElementById("mobileNavProgressText").textContent = `${answeredCount} / 50`;
+      document.getElementById("navProgressBar").style.width = `${pct}%`;
+      document.getElementById("bottomAnsweredCount").textContent = answeredCount;
+      document.getElementById("bottomFlaggedCount").textContent = `${flaggedCount} flagged`;
+    }
+
+    function renderResultsDashboard() {
+      const dash = document.getElementById("resultsDashboard");
+      if (!state.submitted) {
+        dash.classList.add("hidden");
+        return;
+      }
+      dash.classList.remove("hidden");
+
+      let score = 0;
+      let missedCount = 0;
+      PREPARED_QUESTIONS.forEach(q => {
+        if (isQuestionCorrect(q)) score++;
+        else missedCount++;
+      });
+
+      const percent = Math.round((score / 50) * 100);
+      const elapsed = INITIAL_SECONDS - state.timeLeft;
+
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resPercent").textContent = `${percent}%`;
+      document.getElementById("resTime").textContent = formatTime(elapsed);
+
+      const badge = document.getElementById("passBadge");
+      const msg = document.getElementById("resMessage");
+
+      if (percent >= 70) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-500 text-white";
+        badge.textContent = "Competitive Merit";
+        msg.textContent = "Excellent performance! Well above the OUSL GK minimum pass mark (10%) and highly competitive for LL.B. selection.";
+      } else if (percent >= 40) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-500 text-navy-950";
+        badge.textContent = "Passed • Keep Drilling";
+        msg.textContent = "You cleared the OUSL minimum pass mark (10%). Review the missed questions below to push into the 70%+ merit zone.";
+      } else if (percent >= 10) {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-400 text-navy-950";
+        badge.textContent = "Minimum Pass";
+        msg.textContent = "You met the 10% minimum threshold, but competitive selection requires a higher GK score. Use 'Retry Missed' to lock in these facts.";
+      } else {
+        badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-500 text-white";
+        badge.textContent = "Below Pass Mark";
+        msg.textContent = "Below the 10% minimum threshold. Review the explanations carefully and retry the missed questions.";
+      }
+
+      const retryBtn = document.getElementById("retryMissedBtn");
+      retryBtn.disabled = missedCount === 0;
+      retryBtn.textContent = missedCount > 0 ? `Retry Missed Questions (${missedCount})` : "All 50 Correct!";
+    }
+
+    function renderAll() {
+      updateHeaderButtons();
+      renderResultsDashboard();
+      renderQuestions();
+      renderNavigator();
+      updateTimerUI();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE HANDLERS
+    // =========================================================================
+    window.handleShortInput = function(id, value) {
+      state.shortAnswers[id] = value;
+      saveState();
+      renderNavigator();
+    };
+
+    window.handleMcqSelect = function(id, optionIdx) {
+      const q = PREPARED_QUESTIONS.find(item => item.id === id);
+      if (!q) return;
+      state.mcqAnswers[id] = q.shuffledMcq[optionIdx];
+      saveState();
+      renderQuestions();
+      renderNavigator();
+    };
+
+    window.toggleFlag = function(id) {
+      state.flags[id] = !state.flags[id];
+      saveState();
+      renderQuestions();
+      renderNavigator();
+    };
+
+    window.toggleHint = function(id) {
+      state.hintsShown[id] = !state.hintsShown[id];
+      renderQuestions();
+    };
+
+    window.checkSingleQuestion = function(id) {
+      state.checked[id] = true;
+      saveState();
+      renderQuestions();
+      renderNavigator();
+    };
+
+    window.toggleOverride = function(id) {
+      state.overrides[id] = !state.overrides[id];
+      saveState();
+      renderResultsDashboard();
+      renderQuestions();
+      renderNavigator();
+    };
+
+    window.jumpToQuestion = function(id) {
+      // Close mobile drawer if open
+      document.getElementById("mobileDrawerOverlay").classList.add("hidden");
+
+      // If the question is hidden by current set/filter, reset to show it
+      const visible = getFilteredQuestions().some(q => q.id === id);
+      if (!visible) {
+        state.activeSet = "all";
+        state.activeFilter = "all";
+        state.retryMissedIds = null;
+        renderAll();
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 30);
+    };
+
+    window.clearFilters = function() {
+      state.activeSet = "all";
+      state.activeFilter = "all";
+      state.retryMissedIds = null;
+      renderAll();
+    };
+
+    function submitPaper() {
+      if (state.timerRunning) {
+        clearInterval(timerInterval);
+        state.timerRunning = false;
+      }
+      state.submitted = true;
+      state.retryMissedIds = null;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function requestSubmitPaper() {
+      const answeredCount = PREPARED_QUESTIONS.filter(q => isQuestionAnswered(q.id)).length;
+      const unanswered = 50 - answeredCount;
+      if (unanswered > 0 && !state.submitted) {
+        openModal(
+          "Submit & Grade Paper?",
+          `You have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Do you want to submit now and view your score and explanations?`,
+          submitPaper
+        );
+      } else {
+        submitPaper();
+      }
+    }
+
+    function resetPaper() {
+      clearInterval(timerInterval);
+      state = {
+        ...state,
+        shortAnswers: {},
+        mcqAnswers: {},
+        checked: {},
+        overrides: {},
+        flags: {},
+        hintsShown: {},
+        submitted: false,
+        timeLeft: INITIAL_SECONDS,
+        timerRunning: false,
+        activeSet: "all",
+        activeFilter: "all",
+        retryMissedIds: null
+      };
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startRetryMissed() {
+      const missedIds = PREPARED_QUESTIONS.filter(q => !isQuestionCorrect(q)).map(q => q.id);
+      if (missedIds.length === 0) return;
+
+      // Clear previous answers & checks for missed questions so the student can re-attempt cleanly
+      missedIds.forEach(id => {
+        delete state.shortAnswers[id];
+        delete state.mcqAnswers[id];
+        delete state.checked[id];
+        delete state.overrides[id];
+        delete state.hintsShown[id];
+      });
+
+      state.submitted = false;
+      state.gMode = "practice"; // Practice mode is ideal for targeted retry
+      state.activeSet = "all";
+      state.activeFilter = "all";
+      state.retryMissedIds = missedIds;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. CUSTOM MODAL
+    // =========================================================================
+    function openModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      pendingModalAction = onConfirm;
+      const modal = document.getElementById("confirmModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("confirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingModalAction = null;
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+
+      // Timer controls
+      document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
+      document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+
+      // Language toggle
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Question Mode toggle
+      document.querySelectorAll(".qmode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.qMode = btn.dataset.qmode;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Grading Mode toggle
+      document.querySelectorAll(".gmode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.gMode = btn.dataset.gmode;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Set pagination
+      document.querySelectorAll(".set-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSet = btn.dataset.set;
+          renderAll();
+        });
+      });
+
+      // Filter pills
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+
+      // Submit & Reset buttons
+      document.getElementById("submitPaperBtn").addEventListener("click", requestSubmitPaper);
+      document.getElementById("sidebarSubmitBtn").addEventListener("click", requestSubmitPaper);
+      document.getElementById("mobileSubmitBtn").addEventListener("click", () => {
+        document.getElementById("mobileDrawerOverlay").classList.add("hidden");
+        requestSubmitPaper();
+      });
+
+      const confirmReset = () => openModal(
+        "Reset Entire Paper?",
+        "This will clear all your answers, flags, and reset the 60-minute timer. Are you sure?",
+        resetPaper
+      );
+      document.getElementById("resetPaperBtn").addEventListener("click", confirmReset);
+      document.getElementById("resetFromResultsBtn").addEventListener("click", confirmReset);
+
+      // Retry Missed
+      document.getElementById("retryMissedBtn").addEventListener("click", startRetryMissed);
+      document.getElementById("exitRetryBtn").addEventListener("click", () => {
+        state.retryMissedIds = null;
+        saveState();
+        renderAll();
+      });
+
+      // Mobile Drawer
+      document.getElementById("mobileNavBtn").addEventListener("click", () => {
+        document.getElementById("mobileDrawerOverlay").classList.remove("hidden");
+      });
+      document.getElementById("closeMobileDrawerBtn").addEventListener("click", () => {
+        document.getElementById("mobileDrawerOverlay").classList.add("hidden");
+      });
+      document.getElementById("mobileDrawerOverlay").addEventListener("click", e => {
+        if (e.target.id === "mobileDrawerOverlay") {
+          document.getElementById("mobileDrawerOverlay").classList.add("hidden");
+        }
+      });
+
+      // Modal controls
+      document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+      document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+        const fn = pendingModalAction;
+        closeModal();
+        if (fn) fn();
+      });
+    });
+  </script>
+</body>
+</html>
