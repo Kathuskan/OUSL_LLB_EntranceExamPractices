@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulaga Valam 2025 — Interactive GK Quiz (English Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 1.1s ease-in-out infinite;
+    }
+    /* Custom subtle scrollbar for navigator */
+    .nav-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Academic Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Attribution -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                LL.B. Entrance GK Prep
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                100 Curated Questions • Jan–May 2025
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">
+              Ulaga Valam 2025 — Interactive GK Quiz
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              English Edition translated from <em>“உலக வலம் (பொது அறிவு தகவல்கள்) 2024–2025”</em> by E. Eeswaran
+            </p>
+          </div>
+
+          <!-- Theme Toggle (Mobile right) -->
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Dark Mode"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span id="themeIconMobile">🌙</span>
+          </button>
+        </div>
+
+        <!-- Mode, Format & Timer Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Practice / Exam Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnModePractice" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Practice Mode
+            </button>
+            <button id="btnModeExam" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Exam Mode
+            </button>
+          </div>
+
+          <!-- MCQ / Short-Answer Format Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnFormatMcq" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              MCQ (4 Options)
+            </button>
+            <button id="btnFormatShort" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Short-Answer Recall
+            </button>
+          </div>
+
+          <!-- Exam Timer Pill (visible in Exam Mode) -->
+          <div id="examTimerBar" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+            <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">⏱</span>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-indigo-900 dark:text-indigo-100">60:00</span>
+            <button id="btnTimerToggle" type="button"
+              class="ml-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+              Start
+            </button>
+            <button id="btnTimerReset" type="button"
+              class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Desktop Theme Toggle -->
+          <button id="themeToggleDesktop" type="button" aria-label="Toggle Dark Mode"
+            class="hidden lg:inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span id="themeIconDesktop">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Month & Status Filter Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+        <!-- Month Filter Pills -->
+        <div id="monthPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Status Filter & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="statusPills" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Populated by JS -->
+          </div>
+          <button id="btnSubmitExamTop" type="button"
+            class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Submit All
+          </button>
+          <button id="btnResetProgress" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-900 transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Analytics Dashboard Card -->
+    <section id="analyticsSection" class="mb-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>📊</span> Performance & Month-by-Month Analytics
+          </h2>
+          <p id="analyticsSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Live progress saved automatically to your browser.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnRetryMissed" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            🎯 Retry Missed Questions Only
+          </button>
+          <button id="btnExitRetryMissed" type="button"
+            class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition">
+            ← Show All Questions
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards + Month Bar Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- KPI Summary -->
+        <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 p-3 text-center">
+            <div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300">Score</div>
+            <div id="kpiScore" class="text-xl sm:text-2xl font-extrabold text-indigo-900 dark:text-indigo-100 mt-0.5">0 / 100</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/60 p-3 text-center">
+            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-300">Accuracy</div>
+            <div id="kpiPercent" class="text-xl sm:text-2xl font-extrabold text-emerald-900 dark:text-emerald-100 mt-0.5">0%</div>
+          </div>
+          <div class="rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">Answered</div>
+            <div id="kpiAnswered" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">0 / 100</div>
+          </div>
+        </div>
+
+        <!-- Month-by-Month Accuracy Bar Chart -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2.5 flex justify-between">
+            <span>Month-by-Month Accuracy (Jan–May 2025)</span>
+            <span id="kpiMissedCount" class="text-rose-600 dark:text-rose-400 font-bold">0 Missed</span>
+          </div>
+          <div id="monthChart" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retry Missed Banner -->
+    <div id="retryBanner" class="hidden mb-5 px-4 py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 flex items-center justify-between gap-3">
+      <div class="text-sm font-semibold text-amber-900 dark:text-amber-200">
+        🎯 <strong>Drill Mode Active:</strong> Showing only your missed questions. Correct them to clear your mistake log!
+      </div>
+      <button id="btnBannerExitRetry" type="button" class="text-xs font-bold underline text-amber-800 dark:text-amber-300 shrink-0">
+        Exit Drill
+      </button>
+    </div>
+
+    <!-- Workspace Grid: Sidebar Navigator + Question Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Sticky / Collapsible Question Navigator -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-36">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <button id="navCollapseBtn" type="button"
+            class="w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-sm font-bold text-slate-800 dark:text-slate-100">
+              🧭 Question Navigator
+            </span>
+            <span id="navCollapseIcon" class="text-xs font-bold text-slate-500">▼</span>
+          </button>
+
+          <div id="navBody" class="p-3.5">
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Correct</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Wrong</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>Answered</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Flagged</span>
+            </div>
+
+            <!-- 1-100 Grid -->
+            <div id="navigatorGrid" class="grid grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-64 lg:max-h-[420px] overflow-y-auto nav-scroll pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Questions List -->
+      <section class="lg:col-span-9 space-y-4">
+        <div class="flex items-center justify-between px-1">
+          <p id="visibleCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Showing 100 of 100 questions
+          </p>
+          <span id="modeHintLabel" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+            Practice Mode: Instant feedback enabled
+          </span>
+        </div>
+
+        <div id="questionsContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Bottom Submit Button for Exam Mode -->
+        <div id="examBottomBar" class="hidden pt-4 pb-8 flex justify-center">
+          <button id="btnSubmitExamBottom" type="button"
+            class="px-8 py-3.5 rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20 transition">
+            ✅ Submit Exam & View Full Analytics
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal (No native alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold shadow-xl transition">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 100-QUESTION DATASET (JAN–MAY 2025, HANDBOOK NUMBERS PRESERVED)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- JANUARY 2025 (20 Questions) ---
+      { id: 1, hb: 1, month: 'Jan', q: 'According to the population census completed in Sri Lanka in 2025, which district recorded the highest population?', a: 'Gampaha', d: ['Colombo', 'Kandy', 'Kurunegala'] },
+      { id: 2, hb: 2, month: 'Jan', q: 'Which SAARC country conducted the first population census?', a: 'Sri Lanka (1871)', d: ['India (1881)', 'Pakistan (1951)', 'Nepal (1911)'], keys: ['sri lanka', 'ceylon', '1871'] },
+      { id: 3, hb: 4, month: 'Jan', q: 'Who is the author of the book "Memories of 33 Years in Parliament" about the Parliament of Sri Lanka?', a: 'Nihal Seneviratne', d: ['Bradman Weerakoon', 'Austin Fernando', 'Nandasiri Jasentuliyana'], keys: ['nihal seneviratne', 'seneviratne'] },
+      { id: 4, hb: 5, month: 'Jan', q: 'Where will the 2034 FIFA World Cup be held?', a: 'Saudi Arabia', d: ['Qatar', 'Spain', 'Australia'] },
+      { id: 5, hb: 7, month: 'Jan', q: "According to Sri Lanka's 15th population census, which district has the highest population density?", a: 'Colombo', d: ['Gampaha', 'Kalutara', 'Kandy'] },
+      { id: 6, hb: 13, month: 'Jan', q: 'According to the 2024 Central Bank of Sri Lanka Annual Report, what is the total area of Sri Lanka in square kilometers?', a: '67,240 sq. km', d: ['65,610 sq. km', '62,705 sq. km', '71,400 sq. km'], keys: ['67240', '67,240'] },
+      { id: 7, hb: 15, month: 'Jan', q: 'Which South American country withdrew from the World Health Organization (WHO) in 2025?', a: 'Argentina', d: ['Brazil', 'Chile', 'Peru'] },
+      { id: 8, hb: 18, month: 'Jan', q: 'What is the name of the poverty alleviation program recently proposed by the Sri Lankan government?', a: 'Praja Shakthi', d: ['Aswesuma', 'Samurdhi', 'Janasaviya'], keys: ['praja shakthi', 'prajashakthi'] },
+      { id: 9, hb: 21, month: 'Jan', q: 'According to World Bank data, which Asian country has the lowest government expenditure on education as a percentage of GDP?', a: 'Sri Lanka (1.6% of GDP)', d: ['Bangladesh (2.1% of GDP)', 'Nepal (3.5% of GDP)', 'Pakistan (2.4% of GDP)'], keys: ['sri lanka'] },
+      { id: 10, hb: 26, month: 'Jan', q: 'Which date was recently declared by the United Nations as World Meditation Day?', a: 'December 21', d: ['June 21', 'October 10', 'March 21'], keys: ['december 21', 'dec 21', '21 december', '21 dec'] },
+      { id: 11, hb: 27, month: 'Jan', q: 'Where will the 2025 UN Climate Change Conference (COP30) be held?', a: 'Brazil', d: ['Azerbaijan', 'United Arab Emirates', 'Germany'], keys: ['brazil', 'belem'] },
+      { id: 12, hb: 31, month: 'Jan', q: "Which city was declared UNESCO's World Book Capital for 2025?", a: 'Rio de Janeiro', d: ['Strasbourg', 'Accra', 'Guadalajara'], keys: ['rio de janeiro', 'rio'] },
+      { id: 13, hb: 34, month: 'Jan', q: 'Which Indian state was the first to implement a Uniform Civil Code (UCC)?', a: 'Uttarakhand', d: ['Gujarat', 'Uttar Pradesh', 'Maharashtra'] },
+      { id: 14, hb: 48, month: 'Jan', q: "Who was appointed as the 48th Chief Justice of Sri Lanka (and the country's second female Chief Justice)?", a: 'Murdu Nirupa Fernando', d: ['Shirani Bandaranayake', 'Eva Wanasundera', 'Rohini Marasinghe'], keys: ['murdu fernando', 'murdu nirupa fernando'] },
+      { id: 15, hb: 52, month: 'Jan', q: "Who was elected as the Speaker of Sri Lanka's 10th Parliament?", a: 'Dr. Jagath Wickramaratne', d: ['Asoka Ranwala', 'Mahinda Yapa Abeywardena', 'Dr. Rizvie Salih'], keys: ['jagath wickramaratne', 'wickramaratne'] },
+      { id: 16, hb: 55, month: 'Jan', q: 'Who was appointed as the Commander of the Sri Lanka Army in 2025?', a: 'Lieutenant General Lasantha Rodrigo', d: ['General Shavendra Silva', 'Lieutenant General Vikum Liyanage', 'Major General Crishanthe De Silva'], keys: ['lasantha rodrigo', 'rodrigo'] },
+      { id: 17, hb: 64, month: 'Jan', q: "How many female members were elected to Sri Lanka's 10th Parliament?", a: '22 (9.3%)', d: ['12 (5.3%)', '18 (8.0%)', '28 (12.4%)'], keys: ['22'] },
+      { id: 18, hb: 65, month: 'Jan', q: "Which Sri Lankan cricketer won the ICC Emerging Men's Cricketer of the Year 2024 award?", a: 'Kamindu Mendis', d: ['Pathum Nissanka', 'Dunith Wellalage', 'Wanindu Hasaranga'], keys: ['kamindu mendis', 'kamindu'] },
+      { id: 19, hb: 73, month: 'Jan', q: 'What is the name of the national program launched in Sri Lanka in 2025 to uplift society, the economy, and governance?', a: 'Clean Sri Lanka', d: ['Green Sri Lanka', 'Smart Sri Lanka', 'Vision 2030'], keys: ['clean sri lanka', 'clean srilanka'] },
+      { id: 20, hb: 89, month: 'Jan', q: "What is the name of the Chinese AI model recently launched as a competitor to OpenAI's ChatGPT?", a: 'DeepSeek', d: ['Ernie Bot', 'Qwen', 'SenseChat'], keys: ['deepseek', 'deep seek'] },
+
+      // --- FEBRUARY 2025 (20 Questions) ---
+      { id: 21, hb: 176, month: 'Feb', q: "What was the theme of Sri Lanka's 77th Independence Day celebrated in 2025?", a: "Let's Rally for National Renaissance", d: ["Let's Build a New Country", 'Namo Namo Matha', 'Unity in Diversity'], keys: ['national renaissance', 'rally for national renaissance'] },
+      { id: 22, hb: 179, month: 'Feb', q: 'Where was the 2025 Artificial Intelligence (AI) Summit held?', a: 'France', d: ['United Kingdom', 'South Korea', 'United States'], keys: ['france', 'paris'] },
+      { id: 23, hb: 184, month: 'Feb', q: 'Which Sri Lankan athlete won a gold medal in javelin throw at the 2025 World Para Athletics Grand Prix?', a: 'Samitha Dulan', d: ['Dinesh Priyantha', 'Yupun Abeykoon', 'Sumedha Ranasinghe'], keys: ['samitha dulan', 'dulan'] },
+      { id: 24, hb: 187, month: 'Feb', q: 'Which country enacted a ban prohibiting children under 16 from using social media?', a: 'Australia', d: ['Norway', 'United Kingdom', 'Canada'] },
+      { id: 25, hb: 189, month: 'Feb', q: 'Which three countries will co-host the 2030 FIFA World Cup?', a: 'Spain, Portugal, and Morocco', d: ['USA, Canada, and Mexico', 'Argentina, Uruguay, and Paraguay', 'Italy, Greece, and Egypt'], keys: ['spain portugal morocco'] },
+      { id: 26, hb: 192, month: 'Feb', q: "Who served as Sri Lanka's first female Attorney General?", a: 'Eva Wanasundera', d: ['Murdu Fernando', 'Shirani Bandaranayake', 'Shanthi de Silva'], keys: ['eva wanasundera', 'wanasundera'] },
+      { id: 27, hb: 205, month: 'Feb', q: 'Where was the 2025 Indian Ocean Conference held?', a: 'Muscat, Oman', d: ['Colombo, Sri Lanka', 'Perth, Australia', 'Dhaka, Bangladesh'], keys: ['muscat', 'oman'] },
+      { id: 28, hb: 206, month: 'Feb', q: "Sri Lanka's current Prime Minister (2025, Dr. Harini Amarasuriya) is the country's ___ female Prime Minister.", a: '3rd', d: ['2nd', '4th', '5th'], keys: ['3rd', 'third', '3'] },
+      { id: 29, hb: 211, month: 'Feb', q: 'Who founded the Ceylon University Association in 1906?', a: 'Sir Ponnambalam Arunachalam', d: ['Sir Ponnambalam Ramanathan', 'C.W.W. Kannangara', 'Sir Ivor Jennings'], keys: ['ponnambalam arunachalam', 'arunachalam'] },
+      { id: 30, hb: 220, month: 'Feb', q: 'Which former Prime Minister of Sri Lanka wrote the autobiography "An Asian Prime Minister\'s Story"?', a: 'Sir John Kotelawala', d: ['D.S. Senanayake', 'S.W.R.D. Bandaranaike', 'Dudley Senanayake'], keys: ['john kotelawala', 'kotelawala'] },
+      { id: 31, hb: 221, month: 'Feb', q: 'Which country ranked first as the least corrupt nation in the 2025 international corruption index?', a: 'Denmark', d: ['Finland', 'Singapore', 'New Zealand'] },
+      { id: 32, hb: 223, month: 'Feb', q: 'Which major elephant orphanage in Sri Lanka celebrated its 50th anniversary in 2025?', a: 'Pinnawala', d: ['Udawalawe', 'Minneriya', 'Ridiyagama'] },
+      { id: 33, hb: 234, month: 'Feb', q: 'Where was the 6th BIMSTEC Summit held in 2025?', a: 'Thailand', d: ['Sri Lanka', 'Bangladesh', 'India'], keys: ['thailand', 'bangkok'] },
+      { id: 34, hb: 244, month: 'Feb', q: 'Which three countries held the top three spots in the World Happiness Index 2024?', a: 'Finland, Denmark, and Iceland', d: ['Norway, Sweden, and Switzerland', 'Finland, Norway, and Netherlands', 'Denmark, Iceland, and Canada'], keys: ['finland denmark iceland'] },
+      { id: 35, hb: 268, month: 'Feb', q: 'Who is the Chairman of the Indian Space Research Organisation (ISRO) in 2025?', a: 'V. Narayanan', d: ['S. Somanath', 'K. Sivan', 'A.S. Kiran Kumar'], keys: ['narayanan', 'v narayanan'] },
+      { id: 36, hb: 270, month: 'Feb', q: 'At which reservoir was Sri Lanka\'s first "Water Battery" project introduced?', a: 'Maha Oya', d: ['Victoria', 'Randenigala', 'Uma Oya'] },
+      { id: 37, hb: 276, month: 'Feb', q: 'Which three countries will co-host the 2026 FIFA World Cup?', a: 'United States, Canada, and Mexico', d: ['Spain, Portugal, and Morocco', 'England, Scotland, and Ireland', 'Japan, South Korea, and China'], keys: ['usa canada mexico', 'united states canada mexico'] },
+      { id: 38, hb: 299, month: 'Feb', q: 'Who is the Prime Minister of the United Kingdom elected from the Labour Party (2025)?', a: 'Keir Starmer', d: ['Rishi Sunak', 'Boris Johnson', 'Angela Rayner'], keys: ['keir starmer', 'starmer'] },
+      { id: 39, hb: 300, month: 'Feb', q: 'Which video communication app was recently discontinued by Microsoft?', a: 'Skype', d: ['Microsoft Teams', 'Zoom', 'Viber'] },
+      { id: 40, hb: 347, month: 'Feb', q: 'Which film won four awards at the 97th Academy Awards (Oscars 2025) in Los Angeles?', a: 'Anora', d: ['Oppenheimer', 'The Brutalist', 'Conclave'] },
+
+      // --- MARCH 2025 (20 Questions) ---
+      { id: 41, hb: 376, month: 'Mar', q: 'What is the name of the lunar lander successfully landed on the Moon by US private aerospace firm Firefly Aerospace?', a: 'Blue Ghost', d: ['Odysseus', 'Chandrayaan-3', 'Peregrine'] },
+      { id: 42, hb: 379, month: 'Mar', q: 'Which anniversary of the signing of the Kandyan Convention was commemorated in 2025?', a: '210th anniversary', d: ['200th anniversary', '215th anniversary', '225th anniversary'], keys: ['210', '210th'] },
+      { id: 43, hb: 380, month: 'Mar', q: 'What is the name of the digital government payment platform recently launched by the Sri Lankan government?', a: 'GovPay', d: ['LankaPay', 'SLPay', 'eGovLK'], keys: ['govpay', 'gov pay'] },
+      { id: 44, hb: 385, month: 'Mar', q: 'Which Sri Lankan provinces make the highest and lowest contributions to national GDP?', a: 'Western Province (43.7%) and Northern Province (4.5%)', d: ['Western Province and Uva Province', 'Central Province and Eastern Province', 'Southern Province and North Central Province'], keys: ['western and northern', 'western northern'] },
+      { id: 45, hb: 386, month: 'Mar', q: "Which economic sector makes the largest contribution to Sri Lanka's GDP?", a: 'Services Sector (59.7%)', d: ['Industrial Sector (26.9%)', 'Agricultural Sector (7%)', 'Fisheries Sector (1.3%)'], keys: ['services', 'service sector'] },
+      { id: 46, hb: 406, month: 'Mar', q: 'What is the total land area of the Colombo Port City (International Financial City)?', a: '2.69 sq. km', d: ['4.50 sq. km', '1.85 sq. km', '3.20 sq. km'], keys: ['2.69'] },
+      { id: 47, hb: 414, month: 'Mar', q: 'Which country and city will host the 35th Summer Olympic Games in 2032?', a: 'Australia (Brisbane)', d: ['United States (Los Angeles)', 'France (Paris)', 'India (Ahmedabad)'], keys: ['australia', 'brisbane'] },
+      { id: 48, hb: 418, month: 'Mar', q: "What is the name of NASA's program to return humans to the Moon?", a: 'Artemis', d: ['Apollo', 'Orion', 'Voyager'] },
+      { id: 49, hb: 426, month: 'Mar', q: 'In which year did Sri Lanka become a member of the International Monetary Fund (IMF)?', a: '1950', d: ['1948', '1955', '1960'] },
+      { id: 50, hb: 449, month: 'Mar', q: "What is Sri Lanka's Value Added Tax (VAT) rate?", a: '18%', d: ['15%', '12%', '20%'], keys: ['18', '18%'] },
+      { id: 51, hb: 467, month: 'Mar', q: 'Who is the first female President of Mexico?', a: 'Claudia Sheinbaum', d: ['Dina Boluarte', 'Dilma Rousseff', 'Xiomara Castro'], keys: ['claudia sheinbaum', 'sheinbaum'] },
+      { id: 52, hb: 480, month: 'Mar', q: 'Who was elected as the Prime Minister of Canada in 2025?', a: 'Mark Carney', d: ['Justin Trudeau', 'Pierre Poilievre', 'Chrystia Freeland'], keys: ['mark carney', 'carney'] },
+      { id: 53, hb: 490, month: 'Mar', q: 'Which former Asian president faces ICC charges over his "War on Drugs" campaign?', a: 'Rodrigo Duterte (Philippines)', d: ['Gotabaya Rajapaksa (Sri Lanka)', 'Imran Khan (Pakistan)', 'Ferdinand Marcos Jr. (Philippines)'], keys: ['rodrigo duterte', 'duterte'] },
+      { id: 54, hb: 505, month: 'Mar', q: 'Which country won the 2025 ICC Champions Trophy held in Dubai?', a: 'India', d: ['New Zealand', 'Australia', 'Pakistan'] },
+      { id: 55, hb: 517, month: 'Mar', q: 'Who is the Managing Director of the International Monetary Fund (IMF) in 2025?', a: 'Kristalina Georgieva', d: ['Christine Lagarde', 'Ajay Banga', 'Ngozi Okonjo-Iweala'], keys: ['kristalina georgieva', 'georgieva'] },
+      { id: 56, hb: 525, month: 'Mar', q: 'Who is the President of the Asian Development Bank (ADB) in 2025?', a: 'Masato Kanda', d: ['Masatsugu Asakawa', 'Takehiko Nakao', 'Haruhiko Kuroda'], keys: ['masato kanda', 'kanda'] },
+      { id: 57, hb: 555, month: 'Mar', q: 'Which country recently launched the world\'s first "Mindfulness City"?', a: 'Bhutan', d: ['Japan', 'Thailand', 'Nepal'] },
+      { id: 58, hb: 563, month: 'Mar', q: 'In which year did Sri Lanka adopt/ratify the UN Convention on the Rights of the Child?', a: '1991', d: ['1989', '1995', '1990'] },
+      { id: 59, hb: 570, month: 'Mar', q: 'Which countries are members of the Colombo Security Conclave (CSC) listed in the handbook?', a: 'India, Sri Lanka, Mauritius, and Maldives', d: ['India, Sri Lanka, Nepal, and Bhutan', 'India, Bangladesh, Maldives, and Seychelles', 'Sri Lanka, Pakistan, Maldives, and Oman'], keys: ['india sri lanka mauritius maldives'] },
+      { id: 60, hb: 583, month: 'Mar', q: 'Who is the founder of the Chinese AI platform DeepSeek?', a: 'Liang Wenfeng', d: ['Jack Ma', 'Robin Li', 'Pony Ma'], keys: ['liang wenfeng', 'wenfeng'] },
+
+      // --- APRIL 2025 (20 Questions) ---
+      { id: 61, hb: 587, month: 'Apr', q: 'What is the length of the Suez Canal in kilometers?', a: '193 km', d: ['82 km', '150 km', '240 km'], keys: ['193'] },
+      { id: 62, hb: 593, month: 'Apr', q: 'Which sports have been newly added to the 2028 Olympic Games?', a: 'Cricket, Baseball/Softball, and Lacrosse', d: ['Chess, Kabaddi, and Squash', 'Breakdancing, Surfing, and Karate', 'Polo, Tug of War, and Futsal'], keys: ['cricket baseball softball lacrosse', 'cricket'] },
+      { id: 63, hb: 599, month: 'Apr', q: 'Who became the first woman and first African elected as President of the International Olympic Committee (IOC)?', a: 'Kirsty Coventry', d: ['Thomas Bach', 'Sebastian Coe', 'Nawal El Moutawakel'], keys: ['kirsty coventry', 'coventry'] },
+      { id: 64, hb: 605, month: 'Apr', q: "In which year was Sri Lanka's first Presidential Election held?", a: '1982', d: ['1978', '1972', '1988'] },
+      { id: 65, hb: 618, month: 'Apr', q: "What was Sri Lanka's ranking in the World Happiness Index 2025 (April update)?", a: '128th', d: ['133rd', '112th', '140th'], keys: ['128', '128th'] },
+      { id: 66, hb: 631, month: 'Apr', q: "Which former Chief Justice of Sri Lanka was appointed as Sri Lanka's Permanent Representative to the UN in 2025?", a: 'Jayantha Jayasuriya', d: ['Mohan Peiris', 'Sarath N. Silva', 'Priyasath Dep'], keys: ['jayantha jayasuriya', 'jayasuriya'] },
+      { id: 67, hb: 635, month: 'Apr', q: 'Where will the 2026 Commonwealth Games be held?', a: 'Glasgow, Scotland', d: ['Victoria, Australia', 'Kuala Lumpur, Malaysia', 'Birmingham, England'], keys: ['glasgow', 'scotland'] },
+      { id: 68, hb: 652, month: 'Apr', q: 'Which European country joined NATO as its 32nd member in 2024?', a: 'Sweden', d: ['Finland', 'Ukraine', 'Austria'] },
+      { id: 69, hb: 655, month: 'Apr', q: 'Who was elected as the first female President of Namibia?', a: 'Netumbo Nandi-Ndaitwah', d: ['Samia Suluhu Hassan', 'Ellen Johnson Sirleaf', 'Sahle-Work Zewde'], keys: ['netumbo nandi-ndaitwah', 'nandi-ndaitwah', 'netumbo'] },
+      { id: 70, hb: 656, month: 'Apr', q: 'How many UNESCO World Heritage Sites are located in Sri Lanka?', a: '8 (6 Cultural, 2 Natural)', d: ['6 (4 Cultural, 2 Natural)', '10 (8 Cultural, 2 Natural)', '7 (5 Cultural, 2 Natural)'], keys: ['8'] },
+      { id: 71, hb: 697, month: 'Apr', q: "Who is serving as Sri Lanka's Minister of Justice in 2025?", a: 'Harshana Nanayakkara', d: ['Wijeyadasa Rajapakshe', 'Ali Sabry', 'Vijitha Herath'], keys: ['harshana nanayakkara', 'nanayakkara'] },
+      { id: 72, hb: 699, month: 'Apr', q: "In which year was Sri Lanka's Personal Data Protection Act enacted?", a: '2022', d: ['2016', '2020', '2024'] },
+      { id: 73, hb: 724, month: 'Apr', q: 'Who is the Secretary General of NATO in 2025?', a: 'Mark Rutte', d: ['Jens Stoltenberg', 'Ursula von der Leyen', 'Antonio Costa'], keys: ['mark rutte', 'rutte'] },
+      { id: 74, hb: 725, month: 'Apr', q: 'Which high-speed satellite internet service was recently launched in Sri Lanka in 2025?', a: 'Starlink', d: ['OneWeb', 'Project Kuiper', 'HughesNet'] },
+      { id: 75, hb: 769, month: 'Apr', q: "What is Sri Lanka's highest honor for foreign heads of state, awarded to the Indian Prime Minister?", a: 'Sri Lanka Mitra Vibhushana', d: ['Sri Lankabhimanya', 'Deshamanya', 'Kala Keerthi'], keys: ['mitra vibhushana', 'sri lanka mitra vibhushana'] },
+      { id: 76, hb: 840, month: 'Apr', q: 'Which historical Sri Lankan documents were recognized by UNESCO in 2025 as Memory of the World heritage?', a: 'Tri-lingual Inscription (Galle) and Panadura Debate (Panadura Vadaya)', d: ['Mahavamsa and Culavamsa', 'Kandyan Convention and Sigiriya Graffiti', 'Dipavamsa and Sandesha Poems'], keys: ['panadura', 'tri-lingual', 'trilingual'] },
+      { id: 77, hb: 857, month: 'Apr', q: "What is the emergency hotline number for Sri Lanka's Suwa Seriya ambulance service?", a: '1990', d: ['119', '1919', '1996'] },
+      { id: 78, hb: 860, month: 'Apr', q: "Which country became the world's first carbon-negative nation?", a: 'Bhutan', d: ['Costa Rica', 'Iceland', 'Suriname'] },
+      { id: 79, hb: 871, month: 'Apr', q: 'Who is the 29th President of the Bar Association of Sri Lanka (BASL) in 2025?', a: 'Rajeev Amarasuriya', d: ['Kaushalya Nawaratne', 'Saliya Pieris', 'Anura Meddegoda'], keys: ['rajeev amarasuriya', 'amarasuriya'] },
+      { id: 80, hb: 876, month: 'Apr', q: 'Who is serving as the 49th Attorney General of Sri Lanka in 2025?', a: 'K. Parinda Ranasinghe', d: ['Sanjay Rajaratnam', 'Dappula de Livera', 'Yasantha Kodagoda'], keys: ['parinda ranasinghe', 'ranasinghe'] },
+
+      // --- MAY 2025 (20 Questions) ---
+      { id: 81, hb: 938, month: 'May', q: 'Which Sri Lankan historical chronicle was inscribed by UNESCO on the Memory of the World Register in 2024?', a: 'Mahavamsa', d: ['Dipavamsa', 'Rajavaliya', 'Thupavamsa'] },
+      { id: 82, hb: 941, month: 'May', q: 'Which sport made its debut at the 2024 Paris Olympic Games?', a: 'Breakdancing', d: ['Cricket', 'Squash', 'Flag Football'], keys: ['breakdancing', 'breaking'] },
+      { id: 83, hb: 966, month: 'May', q: "In which year was Sri Lanka's Value Added Tax (VAT) increased from 15% to 18%?", a: '2024', d: ['2022', '2023', '2025'] },
+      { id: 84, hb: 971, month: 'May', q: 'In which year was the EU GSP+ tariff concession first granted to Sri Lanka?', a: '2005', d: ['2000', '2010', '2017'] },
+      { id: 85, hb: 976, month: 'May', q: 'What was the name of the 2025 Indian military operation conducted against Pakistan?', a: 'Operation Sindoor', d: ['Operation Vijay', 'Operation Meghdoot', 'Operation Parakram'], keys: ['operation sindoor', 'sindoor'] },
+      { id: 86, hb: 990, month: 'May', q: 'Which British author wrote "An Historical Relation of the Island Ceylon" (1681) describing taxes and life in the Kandyan Kingdom?', a: 'Robert Knox (1681)', d: ['Thomas Skinner', 'Leonard Woolf', 'Major Thomas Bridges'], keys: ['robert knox', 'knox'] },
+      { id: 87, hb: 1004, month: 'May', q: 'What is the name of the US law enacted in 2025 to ban AI-generated non-consensual explicit images?', a: 'Take It Down Act', d: ['AI Safety Act', 'Digital Services Act', 'Online Safety Act'], keys: ['take it down', 'take it down act'] },
+      { id: 88, hb: 1018, month: 'May', q: 'What does the acronym PUCSL stand for?', a: 'Public Utilities Commission of Sri Lanka', d: ['Public Urban Council of Sri Lanka', 'Power Utility Corporation of Sri Lanka', 'Parliamentary Union Commission of Sri Lanka'] },
+      { id: 89, hb: 1026, month: 'May', q: 'In which year was Value Added Tax (VAT) introduced in Sri Lanka?', a: '2002', d: ['1998', '2005', '1995'] },
+      { id: 90, hb: 1037, month: 'May', q: 'In which year was the 19th Amendment to the Constitution of Sri Lanka enacted?', a: '2015', d: ['2010', '2020', '2022'] },
+      { id: 91, hb: 1054, month: 'May', q: 'Where is the World Expo 2025 being held?', a: 'Osaka, Japan', d: ['Dubai, UAE', 'Riyadh, Saudi Arabia', 'Milan, Italy'], keys: ['osaka', 'japan'] },
+      { id: 92, hb: 1063, month: 'May', q: 'Which key 1960 water-sharing treaty became a focal point of India–Pakistan tensions in 2025?', a: 'Indus Waters Treaty (1960)', d: ['Shimla Agreement (1972)', 'Tashkent Declaration (1966)', 'Ganga Water Treaty (1996)'], keys: ['indus waters treaty', 'indus water treaty', 'indus'] },
+      { id: 93, hb: 1143, month: 'May', q: 'According to the 2025 UNDP Human Development Index (HDI) report, where does Sri Lanka rank out of 193 countries?', a: '89th (0.776)', d: ['73rd (0.782)', '102nd (0.710)', '65th (0.801)'], keys: ['89', '89th'] },
+      { id: 94, hb: 1151, month: 'May', q: "Who was appointed in 2025 as the first female Commissioner General of Examinations in Sri Lanka's history?", a: 'Subhashini Indika Kumari Liyanage', d: ['Amith Jayasundara', 'Sanath Pujitha', 'D.A. Subhashini Dematagoda'], keys: ['subhashini', 'indika kumari liyanage', 'liyanage'] },
+      { id: 95, hb: 1166, month: 'May', q: 'Who was elected in 2025 as the first American Pope in history (taking the name Pope Leo XIV)?', a: 'Robert Prevost', d: ['Pietro Parolin', 'Luis Antonio Tagle', 'Matteo Zuppi'], keys: ['robert prevost', 'prevost'] },
+      { id: 96, hb: 1180, month: 'May', q: 'To which 31-member UN subsidiary body on international trade law was Sri Lanka recently elected?', a: 'UNCITRAL (UN Commission on International Trade Law)', d: ['UNCTAD', 'WTO Appellate Body', 'UNHRC'], keys: ['uncitral'] },
+      { id: 97, hb: 1239, month: 'May', q: 'What is the name of the historic global health agreement finalized by WHO member states in 2025?', a: 'Pandemic Treaty', d: ['Geneva Health Accord', 'Global Vaccine Pact', 'Ottawa Health Charter'], keys: ['pandemic treaty', 'pandemic agreement'] },
+      { id: 98, hb: 1251, month: 'May', q: 'Which Indian author won the 2025 International Booker Prize for the short story collection "Heart Lamp"?', a: 'Banu Mushtaq', d: ['Geetanjali Shree', 'Arundhati Roy', 'Jenny Erpenbeck'], keys: ['banu mushtaq', 'mushtaq'] },
+      { id: 99, hb: 1268, month: 'May', q: 'Which European country passed a law in 2025 raising its retirement age to 70, the highest in Europe?', a: 'Denmark', d: ['France', 'Germany', 'Sweden'] },
+      { id: 100, hb: 1287, month: 'May', q: "According to recent IMF data (2025), which country overtook Japan to become the world's fourth-largest economy?", a: 'India', d: ['Germany', 'United Kingdom', 'Brazil'] },
+    ];
+
+    const MONTHS = [
+      { key: 'All', label: 'All (100)' },
+      { key: 'Jan', label: 'January (20)' },
+      { key: 'Feb', label: 'February (20)' },
+      { key: 'Mar', label: 'March (20)' },
+      { key: 'Apr', label: 'April (20)' },
+      { key: 'May', label: 'May (20)' },
+    ];
+
+    const STATUSES = ['All', 'Unanswered', 'Flagged', 'Missed'];
+    const STORAGE_KEY = 'ulaga_valam_2025_gk_state_v1';
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      return {
+        mode: 'practice',       // 'practice' | 'exam'
+        format: 'mcq',          // 'mcq' | 'short'
+        monthFilter: 'All',
+        statusFilter: 'All',
+        retryMissedOnly: false,
+        examSubmitted: false,
+        timerSeconds: 3600,
+        darkMode: false,
+        answers: {},            // { [id]: { mcq, short, checked, revealed, hintShown, overrideCorrect } }
+        flagged: {},            // { [id]: true }
+      };
+    }
+
+    let state = createDefaultState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let navOpen = true;
+    let modalCallback = null;
+
+    // Deterministic option shuffle per question so choices don't jump on re-render
+    const shuffledOptions = {};
+    QUESTIONS.forEach((q) => {
+      const opts = [q.a, ...q.d];
+      // Simple seeded shuffle using question id & handbook number
+      let seed = q.id * 31 + q.hb * 17;
+      for (let i = opts.length - 1; i > 0; i--) {
+        seed = (seed * 16807) % 2147483647;
+        const j = seed % (i + 1);
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      shuffledOptions[q.id] = opts;
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...createDefaultState(), ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function getAnswerObj(id) {
+      if (!state.answers[id]) {
+        state.answers[id] = {
+          mcq: null,
+          short: '',
+          checked: false,
+          revealed: false,
+          hintShown: false,
+          overrideCorrect: false,
+        };
+      }
+      return state.answers[id];
+    }
+
+    // =========================================================================
+    // 3. GRADING & HINT HELPERS
+    // =========================================================================
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"’]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function gradeShortAnswer(userText, qObj) {
+      const u = normalizeText(userText);
+      if (!u) return false;
+      const fullAns = normalizeText(qObj.a);
+      if (u === fullAns) return true;
+
+      // Match answer without parentheticals
+      const noParen = normalizeText(qObj.a.replace(/\(.*?\)/g, ''));
+      if (noParen && u === noParen) return true;
+
+      // Match against curated keywords
+      if (Array.isArray(qObj.keys)) {
+        for (const k of qObj.keys) {
+          const nk = normalizeText(k);
+          if (u === nk || (nk.length >= 4 && u.includes(nk))) return true;
+        }
+      }
+      return false;
+    }
+
+    function isQuestionAnswered(qObj) {
+      const ans = state.answers[qObj.id];
+      if (!ans) return false;
+      if (state.format === 'mcq') return ans.mcq !== null;
+      return ans.short.trim().length > 0;
+    }
+
+    function isQuestionGraded(qObj) {
+      if (state.mode === 'exam') return state.examSubmitted;
+      const ans = state.answers[qObj.id];
+      if (!ans) return false;
+      if (state.format === 'mcq') return ans.mcq !== null;
+      return ans.checked || ans.revealed;
+    }
+
+    function isQuestionCorrect(qObj) {
+      const ans = state.answers[qObj.id];
+      if (!ans) return false;
+      if (state.format === 'mcq') {
+        return ans.mcq === qObj.a;
+      }
+      if (ans.overrideCorrect) return true;
+      return gradeShortAnswer(ans.short, qObj);
+    }
+
+    function isQuestionMissed(qObj) {
+      if (!isQuestionGraded(qObj)) return false;
+      return !isQuestionCorrect(qObj);
+    }
+
+    function buildHint(answer) {
+      const clean = answer.replace(/\(.*?\)/g, '').trim();
+      const words = clean.split(/\s+/);
+      const masked = words.map((w) => {
+        if (w.length <= 2) return w[0] + '_';
+        return w[0] + '_'.repeat(Math.min(w.length - 1, 6));
+      }).join(' ');
+      return `Starts with "${clean[0]}" • ${words.length} word${words.length > 1 ? 's' : ''} • Pattern: ${masked}`;
+    }
+
+    // =========================================================================
+    // 4. UI UTILITIES (THEME, TOAST, MODAL, TIMER)
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add('dark');
+        document.getElementById('themeIconMobile').textContent = '☀️';
+        document.getElementById('themeIconDesktop').textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeIconMobile').textContent = '🌙';
+        document.getElementById('themeIconDesktop').textContent = '🌙';
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel = 'Confirm', danger = false) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      confirmBtn.textContent = confirmLabel;
+      confirmBtn.className = danger
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition';
+      modalCallback = onConfirm;
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      disp.textContent = formatTimer(state.timerSeconds);
+      if (state.timerSeconds <= 600 && state.timerSeconds > 0) {
+        disp.classList.add('text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      } else {
+        disp.classList.remove('text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      }
+      btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimer();
+      } else {
+        if (state.timerSeconds <= 0) state.timerSeconds = 3600;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          updateTimerUI();
+          if (state.timerSeconds % 5 === 0) saveState();
+          if (state.timerSeconds === 0) {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            showToast('⏰ Time is up! Your exam has been graded.');
+          }
+        }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.retryMissedOnly) {
+          if (!isQuestionMissed(q)) return false;
+        }
+        if (state.monthFilter !== 'All' && q.month !== state.monthFilter) return false;
+        if (state.statusFilter === 'Unanswered' && isQuestionAnswered(q)) return false;
+        if (state.statusFilter === 'Flagged' && !state.flagged[q.id]) return false;
+        if (state.statusFilter === 'Missed' && !isQuestionMissed(q)) return false;
+        return true;
+      });
+    }
+
+    function renderHeaderControls() {
+      const activeBtn = 'bg-indigo-600 text-white shadow-sm';
+      const idleBtn = 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+
+      document.getElementById('btnModePractice').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'practice' ? activeBtn : idleBtn}`;
+      document.getElementById('btnModeExam').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'exam' ? activeBtn : idleBtn}`;
+
+      document.getElementById('btnFormatMcq').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.format === 'mcq' ? activeBtn : idleBtn}`;
+      document.getElementById('btnFormatShort').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.format === 'short' ? activeBtn : idleBtn}`;
+
+      const timerBar = document.getElementById('examTimerBar');
+      const submitTop = document.getElementById('btnSubmitExamTop');
+      const examBottom = document.getElementById('examBottomBar');
+      const modeHint = document.getElementById('modeHintLabel');
+
+      if (state.mode === 'exam') {
+        timerBar.classList.remove('hidden');
+        timerBar.classList.add('inline-flex');
+        if (!state.examSubmitted) {
+          submitTop.classList.remove('hidden');
+          examBottom.classList.remove('hidden');
+          modeHint.textContent = 'Exam Mode: Answers recorded silently until Submit All';
+        } else {
+          submitTop.classList.add('hidden');
+          examBottom.classList.add('hidden');
+          modeHint.textContent = 'Exam Submitted: Review your results & explanations below';
+        }
+      } else {
+        timerBar.classList.add('hidden');
+        timerBar.classList.remove('inline-flex');
+        submitTop.classList.add('hidden');
+        examBottom.classList.add('hidden');
+        modeHint.textContent = 'Practice Mode: Instant feedback enabled';
+      }
+
+      // Month Pills
+      const monthWrap = document.getElementById('monthPills');
+      monthWrap.innerHTML = MONTHS.map((m) => {
+        const active = state.monthFilter === m.key;
+        return `<button type="button" data-month="${m.key}"
+          class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }">${m.label}</button>`;
+      }).join('');
+
+      // Status Pills
+      const statusWrap = document.getElementById('statusPills');
+      statusWrap.innerHTML = STATUSES.map((st) => {
+        const active = state.statusFilter === st;
+        return `<button type="button" data-status="${st}"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition border ${
+            active
+              ? 'bg-slate-900 dark:bg-indigo-500 text-white border-slate-900 dark:border-indigo-500'
+              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }">${st}</button>`;
+      }).join('');
+
+      // Retry Missed controls
+      const retryBanner = document.getElementById('retryBanner');
+      const btnRetry = document.getElementById('btnRetryMissed');
+      const btnExitRetry = document.getElementById('btnExitRetryMissed');
+      if (state.retryMissedOnly) {
+        retryBanner.classList.remove('hidden');
+        btnRetry.classList.add('hidden');
+        btnExitRetry.classList.remove('hidden');
+      } else {
+        retryBanner.classList.add('hidden');
+        btnRetry.classList.remove('hidden');
+        btnExitRetry.classList.add('hidden');
+      }
+    }
+
+    function renderAnalytics() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let totalGraded = 0;
+      let totalMissed = 0;
+
+      const byMonth = {
+        Jan: { name: 'January 2025', correct: 0, total: 20 },
+        Feb: { name: 'February 2025', correct: 0, total: 20 },
+        Mar: { name: 'March 2025', correct: 0, total: 20 },
+        Apr: { name: 'April 2025', correct: 0, total: 20 },
+        May: { name: 'May 2025', correct: 0, total: 20 },
+      };
+
+      QUESTIONS.forEach((q) => {
+        if (isQuestionAnswered(q)) totalAnswered++;
+        if (isQuestionGraded(q)) {
+          totalGraded++;
+          if (isQuestionCorrect(q)) {
+            totalCorrect++;
+            byMonth[q.month].correct++;
+          } else {
+            totalMissed++;
+          }
+        }
+      });
+
+      const pct = totalGraded > 0 ? Math.round((totalCorrect / totalGraded) * 100) : 0;
+      document.getElementById('kpiScore').textContent = `${totalCorrect} / 100`;
+      document.getElementById('kpiPercent').textContent = `${pct}%`;
+      document.getElementById('kpiAnswered').textContent = `${totalAnswered} / 100`;
+      document.getElementById('kpiMissedCount').textContent = `${totalMissed} Missed`;
+
+      const btnRetry = document.getElementById('btnRetryMissed');
+      btnRetry.disabled = totalMissed === 0;
+
+      const chartEl = document.getElementById('monthChart');
+      chartEl.innerHTML = Object.entries(byMonth).map(([key, info]) => {
+        const mPct = Math.round((info.correct / info.total) * 100);
+        return `
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-10 font-bold text-slate-600 dark:text-slate-300">${key}</span>
+            <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-indigo-600 dark:bg-indigo-400 transition-all duration-300" style="width: ${mPct}%"></div>
+            </div>
+            <span class="w-16 text-right font-mono font-semibold text-slate-700 dark:text-slate-300">${info.correct}/20 (${mPct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      const grid = document.getElementById('navigatorGrid');
+      grid.innerHTML = QUESTIONS.map((q) => {
+        const answered = isQuestionAnswered(q);
+        const graded = isQuestionGraded(q);
+        const correct = isQuestionCorrect(q);
+        const flagged = !!state.flagged[q.id];
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (graded) {
+          cls = correct
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        } else if (answered) {
+          cls = 'bg-indigo-600 text-white border-indigo-700';
+        }
+
+        const flagRing = flagged ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900' : '';
+
+        return `<button type="button" data-jump="${q.id}" title="Q${q.id} (Handbook #${q.hb} • ${q.month})"
+          class="h-8 rounded-lg text-xs font-bold border transition hover:scale-105 ${cls} ${flagRing}">
+          ${q.id}
+        </button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      document.getElementById('visibleCountLabel').textContent =
+        `Showing ${list.length} of ${QUESTIONS.length} questions`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <div class="text-3xl mb-2">✨</div>
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">No questions match this filter</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try switching the Month or Status filter above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const monthColors = {
+        Jan: 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200',
+        Feb: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200',
+        Mar: 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200',
+        Apr: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
+        May: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
+      };
+
+      container.innerHTML = list.map((q) => {
+        const ans = getAnswerObj(q.id);
+        const graded = isQuestionGraded(q);
+        const correct = isQuestionCorrect(q);
+        const flagged = !!state.flagged[q.id];
+
+        let cardBorder = 'border-slate-200 dark:border-slate-800';
+        if (graded) {
+          cardBorder = correct
+            ? 'border-emerald-300 dark:border-emerald-800'
+            : 'border-rose-300 dark:border-rose-800';
+        }
+
+        let bodyHtml = '';
+
+        if (state.format === 'mcq') {
+          const opts = shuffledOptions[q.id];
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${opts.map((opt, idx) => {
+                const selected = ans.mcq === opt;
+                let optStyle = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-800 dark:text-slate-100';
+
+                if (graded) {
+                  if (opt === q.a) {
+                    optStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100 font-semibold';
+                  } else if (selected && opt !== q.a) {
+                    optStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
+                  } else {
+                    optStyle = 'bg-slate-50/50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500';
+                  }
+                } else if (selected) {
+                  optStyle = 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-600 text-indigo-900 dark:text-indigo-100 font-semibold ring-1 ring-indigo-600';
+                }
+
+                const disabledAttr = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+                return `
+                  <button type="button" data-mcq-q="${q.id}" data-mcq-val="${opt.replace(/"/g, '&quot;')}" ${disabledAttr}
+                    class="w-full text-left p-3 rounded-xl border text-sm transition flex items-start gap-2.5 ${optStyle}">
+                    <span class="shrink-0 w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center ${
+                      selected ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-600'
+                    }">${letters[idx]}</span>
+                    <span class="leading-snug">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          // Short-Answer Recall Mode
+          const disabledInput = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+          bodyHtml = `
+            <div class="mt-4 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" data-short-input="${q.id}" value="${ans.short.replace(/"/g, '&quot;')}" ${disabledInput}
+                  placeholder="Type your short answer here..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                ${state.mode === 'practice' ? `
+                  <button type="button" data-short-check="${q.id}"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition shrink-0">
+                    Check Answer
+                  </button>
+                ` : ''}
+              </div>
+
+              ${state.mode === 'practice' ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-short-hint="${q.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    💡 ${ans.hintShown ? 'Hide Hint' : 'Show Hint'}
+                  </button>
+                  <button type="button" data-short-reveal="${q.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    👁 Reveal Answer
+                  </button>
+                </div>
+              ` : ''}
+
+              ${ans.hintShown && state.mode === 'practice' ? `
+                <div class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                  <strong>Hint:</strong> ${buildHint(q.a)}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // Feedback Banner when graded
+        let feedbackHtml = '';
+        if (graded) {
+          feedbackHtml = `
+            <div class="mt-4 px-3.5 py-2.5 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+              correct
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+            }">
+              <div>
+                <span class="font-bold">${correct ? '✅ Correct!' : '❌ Incorrect.'}</span>
+                <span class="ml-1">Official Answer: <strong>${q.a}</strong></span>
+              </div>
+              ${state.format === 'short' ? `
+                <button type="button" data-short-override="${q.id}"
+                  class="shrink-0 px-2.5 py-1 rounded-lg font-bold border transition ${
+                    ans.overrideCorrect
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-100'
+                  }">
+                  ${ans.overrideCorrect ? '✓ Marked Correct (Override)' : 'Override: Mark Correct'}
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border ${cardBorder} shadow-sm p-4 sm:p-5 scroll-mt-40 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900">
+                  Q${q.id}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Handbook #${q.hb}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold ${monthColors[q.month]}">
+                  ${q.month} 2025
+                </span>
+              </div>
+
+              <button type="button" data-flag="${q.id}"
+                class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                  flagged
+                    ? 'bg-amber-100 dark:bg-amber-900/50 border-amber-400 text-amber-800 dark:text-amber-200'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }">
+                ${flagged ? '🚩 Flagged' : '🏳️ Flag'}
+              </button>
+            </div>
+
+            <h3 class="mt-3 text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">
+              ${q.q}
+            </h3>
+
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeaderControls();
+      updateTimerUI();
+      renderAnalytics();
+      renderNavigator();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Theme toggles
+      const toggleTheme = () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      };
+      document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
+
+      // Mode toggles
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        if (state.mode === 'practice') return;
+        stopTimer();
+        state.mode = 'practice';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        state.mode = 'exam';
+        saveState();
+        renderAll();
+      });
+
+      // Format toggles
+      document.getElementById('btnFormatMcq').addEventListener('click', () => {
+        state.format = 'mcq';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnFormatShort').addEventListener('click', () => {
+        state.format = 'short';
+        saveState();
+        renderAll();
+      });
+
+      // Timer buttons
+      document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        stopTimer();
+        state.timerSeconds = 3600;
+        saveState();
+        updateTimerUI();
+      });
+
+      // Submit Exam (Top & Bottom)
+      const handleExamSubmit = () => {
+        const answeredCount = QUESTIONS.filter(isQuestionAnswered).length;
+        openModal(
+          'Submit Exam Paper?',
+          `You have answered ${answeredCount} out of 100 questions. Submitting will lock your exam answers and reveal your full score and month-by-month analytics.`,
+          () => {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('✅ Exam submitted! Review your analytics above.');
+          },
+          'Submit Exam'
+        );
+      };
+      document.getElementById('btnSubmitExamTop').addEventListener('click', handleExamSubmit);
+      document.getElementById('btnSubmitExamBottom').addEventListener('click', handleExamSubmit);
+
+      // Reset Progress
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        openModal(
+          'Reset All Progress?',
+          'This will clear all your saved answers, flags, and timer progress for all 100 questions. This action cannot be undone.',
+          () => {
+            stopTimer();
+            const keepDark = state.darkMode;
+            state = createDefaultState();
+            state.darkMode = keepDark;
+            saveState();
+            renderAll();
+            showToast('Progress has been reset.');
+          },
+          'Yes, Reset All',
+          true
+        );
+      });
+
+      // Retry Missed Questions Only
+      document.getElementById('btnRetryMissed').addEventListener('click', () => {
+        state.retryMissedOnly = true;
+        state.monthFilter = 'All';
+        state.statusFilter = 'All';
+        saveState();
+        renderAll();
+      });
+
+      const exitRetry = () => {
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+      };
+      document.getElementById('btnExitRetryMissed').addEventListener('click', exitRetry);
+      document.getElementById('btnBannerExitRetry').addEventListener('click', exitRetry);
+
+      // Collapsible Navigator
+      document.getElementById('navCollapseBtn').addEventListener('click', () => {
+        navOpen = !navOpen;
+        document.getElementById('navBody').classList.toggle('hidden', !navOpen);
+        document.getElementById('navCollapseIcon').textContent = navOpen ? '▼' : '▶';
+      });
+
+      // Modal controls
+      document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof modalCallback === 'function') modalCallback();
+        closeModal();
+      });
+
+      // Delegated clicks for Month & Status pills
+      document.getElementById('monthPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-month]');
+        if (!btn) return;
+        state.monthFilter = btn.dataset.month;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('statusPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        state.statusFilter = btn.dataset.status;
+        saveState();
+        renderAll();
+      });
+
+      // Delegated click for Navigator jump
+      document.getElementById('navigatorGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        const id = Number(btn.dataset.jump);
+        let target = document.getElementById(`q-card-${id}`);
+        if (!target) {
+          // Reset filters if question is currently filtered out
+          state.monthFilter = 'All';
+          state.statusFilter = 'All';
+          state.retryMissedOnly = false;
+          saveState();
+          renderAll();
+          target = document.getElementById(`q-card-${id}`);
+        }
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Delegated interactions inside Questions Container
+      const qContainer = document.getElementById('questionsContainer');
+
+      qContainer.addEventListener('click', (e) => {
+        // Flag toggle
+        const flagBtn = e.target.closest('[data-flag]');
+        if (flagBtn) {
+          const id = Number(flagBtn.dataset.flag);
+          state.flagged[id] = !state.flagged[id];
+          saveState();
+          renderAll();
+          return;
+        }
+
+        // MCQ selection
+        const mcqBtn = e.target.closest('[data-mcq-q]');
+        if (mcqBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const id = Number(mcqBtn.dataset.mcqQ);
+          const ans = getAnswerObj(id);
+          ans.mcq = mcqBtn.dataset.mcqVal;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        // Short-Answer Check
+        const checkBtn = e.target.closest('[data-short-check]');
+        if (checkBtn) {
+          const id = Number(checkBtn.dataset.shortCheck);
+          const ans = getAnswerObj(id);
+          ans.checked = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        // Short-Answer Hint
+        const hintBtn = e.target.closest('[data-short-hint]');
+        if (hintBtn) {
+          const id = Number(hintBtn.dataset.shortHint);
+          const ans = getAnswerObj(id);
+          ans.hintShown = !ans.hintShown;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        // Short-Answer Reveal
+        const revBtn = e.target.closest('[data-short-reveal]');
+        if (revBtn) {
+          const id = Number(revBtn.dataset.shortReveal);
+          const ans = getAnswerObj(id);
+          ans.revealed = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        // Short-Answer Manual Override
+        const ovBtn = e.target.closest('[data-short-override]');
+        if (ovBtn) {
+          const id = Number(ovBtn.dataset.shortOverride);
+          const ans = getAnswerObj(id);
+          ans.overrideCorrect = !ans.overrideCorrect;
+          saveState();
+          renderAll();
+          return;
+        }
+      });
+
+      // Short-Answer typing (save silently without re-rendering input focus away)
+      qContainer.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-short-input]');
+        if (!inp) return;
+        const id = Number(inp.dataset.shortInput);
+        const ans = getAnswerObj(id);
+        ans.short = inp.value;
+        saveState();
+        renderAnalytics();
+        renderNavigator();
+      });
+
+      // Press Enter in Short-Answer input to check in Practice Mode
+      qContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && state.mode === 'practice') {
+          const inp = e.target.closest('[data-short-input]');
+          if (!inp) return;
+          const id = Number(inp.dataset.shortInput);
+          const ans = getAnswerObj(id);
+          ans.checked = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

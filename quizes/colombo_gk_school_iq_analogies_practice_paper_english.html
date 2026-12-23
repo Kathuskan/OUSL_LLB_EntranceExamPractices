@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colombo GK School — General Intelligence (IQ): Analogies Practice Paper (English Medium)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    /* Custom subtle scrollbar for navigator */
+    .nav-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .nav-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .nav-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+    .timer-danger {
+      animation: pulseRed 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-indigo-950 text-white shadow-lg border-b border-indigo-900/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600/90 border border-indigo-400/40 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-800 text-indigo-200 border border-indigo-700">Colombo GK School</span>
+              <span class="hidden sm:inline-block text-[11px] font-medium text-indigo-300">English Medium • 74 Questions</span>
+            </div>
+            <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-tight truncate mt-0.5">
+              General Intelligence (IQ): Analogies Practice Paper
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right Controls: Mode Toggle, Timer, Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-indigo-900/90 p-1 border border-indigo-800" role="group" aria-label="Study Mode">
+            <button id="btnModePractice" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all">
+              Practice
+            </button>
+            <button id="btnModeExam" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all">
+              Exam
+            </button>
+          </div>
+
+          <!-- Countdown Timer (Visible in Exam Mode, or toggleable) -->
+          <div id="timerBox" class="flex items-center gap-1.5 bg-indigo-900/90 border border-indigo-700/80 rounded-xl px-2.5 py-1.5 transition-colors">
+            <svg class="w-4 h-4 text-indigo-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timerDisplay" class="font-mono text-sm font-bold tracking-wider min-w-[46px] text-center">60:00</span>
+            <button id="btnTimerToggle" type="button" title="Start / Pause Timer" class="p-1 rounded-lg hover:bg-indigo-800 text-indigo-200 hover:text-white transition">
+              <svg id="iconTimerPlay" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="iconTimerPause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+            <button id="btnTimerReset" type="button" title="Reset Timer to 60:00" class="p-1 rounded-lg hover:bg-indigo-800 text-indigo-200 hover:text-white transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+            </button>
+          </div>
+
+          <!-- Submit / Summary Button -->
+          <button id="btnSubmitOrSummary" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span id="submitBtnLabel">Summary</span>
+          </button>
+
+          <!-- Reset Paper Button -->
+          <button id="btnResetPaper" type="button" title="Reset Paper" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-900 hover:bg-rose-600 text-indigo-200 hover:text-white border border-indigo-700 hover:border-rose-500 transition">
+            Reset
+          </button>
+
+          <!-- Mobile Navigator Toggle -->
+          <button id="btnMobileNav" type="button" class="lg:hidden p-2 rounded-xl bg-indigo-900 border border-indigo-700 text-indigo-100 hover:bg-indigo-800 transition" aria-label="Toggle Question Navigator">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-1.5 bg-indigo-900 rounded-full overflow-hidden">
+          <div id="topProgressBar" class="h-full bg-gradient-to-r from-indigo-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="topProgressText" class="text-[11px] font-semibold text-indigo-200 shrink-0">0 / 74 Answered</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION TABS BAR ==================== -->
+  <div class="bg-white border-b border-slate-200 sticky top-[88px] sm:top-[76px] z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div id="sectionTabs" class="flex items-center gap-1.5 overflow-x-auto py-2.5 nav-scroll">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 flex flex-col lg:flex-row gap-6 relative">
+
+    <!-- Mobile Backdrop for Navigator Drawer -->
+    <div id="mobileNavBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- LEFT STICKY QUESTION NAVIGATOR -->
+    <aside id="navSidebar" class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-white z-50 transform -translate-x-full transition-transform duration-200 lg:translate-x-0 lg:static lg:w-72 lg:z-auto lg:bg-transparent shrink-0 flex flex-col">
+      <div class="bg-white lg:rounded-2xl lg:border lg:border-slate-200 lg:shadow-sm p-4 flex flex-col h-full lg:h-auto lg:max-h-[calc(100vh-155px)] lg:sticky lg:top-[142px]">
+        <!-- Navigator Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Question Navigator</h2>
+            <p id="navSubtext" class="text-xs text-slate-500 mt-0.5">Click any number to jump</p>
+          </div>
+          <button id="btnCloseMobileNav" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="grid grid-cols-2 gap-1.5 my-3" id="filterButtons">
+          <button data-filter="all" class="filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition text-center">All</button>
+          <button data-filter="unanswered" class="filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Unanswered</button>
+          <button data-filter="flagged" class="filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Flagged</button>
+          <button data-filter="missed" class="filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition text-center">Missed</button>
+        </div>
+
+        <!-- Retry Missed Banner (if active) -->
+        <div id="retryMissedBanner" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-rose-700">Retry Missed Mode</span>
+          <button id="btnExitRetryMissed" type="button" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 underline">Exit</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 pb-2.5 border-b border-slate-100">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600 inline-block"></span>Answered</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Correct</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>Wrong</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span>Flagged</span>
+        </div>
+
+        <!-- Number Grid -->
+        <div id="navigatorGrid" class="grid grid-cols-5 gap-1.5 overflow-y-auto nav-scroll pt-3 pr-1 flex-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN QUESTION PANEL -->
+    <main class="flex-1 min-w-0 space-y-5 pb-12">
+      <!-- Active Mode & Filter Status Banner -->
+      <div id="modeBanner" class="rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-xs">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-800">No questions match this filter</h3>
+        <p class="text-sm text-slate-500 mt-1">Try switching to "All" or selecting another section tab.</p>
+        <button id="btnClearFilter" type="button" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">Show All Questions</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div id="confirmIconWrap" class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+          <p id="confirmMessage" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="btnConfirmCancel" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button id="btnConfirmOk" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESULTS & ANALYTICS MODAL ==================== -->
+  <div id="resultsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-900/65 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full my-auto shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-indigo-800 text-white p-6 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Performance Analytics</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Analogies Paper Results</h2>
+        </div>
+        <button id="btnCloseResults" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="Close Results">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 sm:p-6 space-y-6 max-h-[75vh] overflow-y-auto nav-scroll">
+        <!-- Top Score Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-4 text-center">
+            <div class="text-xs font-semibold text-indigo-600 uppercase">Total Score</div>
+            <div id="resScore" class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-1">0 / 74</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4 text-center">
+            <div class="text-xs font-semibold text-emerald-600 uppercase">Accuracy</div>
+            <div id="resPercent" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0%</div>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-100 p-4 text-center">
+            <div class="text-xs font-semibold text-rose-600 uppercase">Missed</div>
+            <div id="resMissed" class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4 text-center">
+            <div class="text-xs font-semibold text-slate-600 uppercase">Unanswered</div>
+            <div id="resUnanswered" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">74</div>
+          </div>
+        </div>
+
+        <!-- Section Breakdown -->
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Section-by-Section Accuracy Breakdown</h3>
+          <div id="resBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Action Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button id="btnRetryMissed" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182"/></svg>
+            Retry Missed Questions Only
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btnReviewPaper" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+              Review Explanations
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl">
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Section Metadata & Official Instructions
+     */
+    const SECTIONS = [
+      {
+        id: 'type1',
+        shortLabel: 'Type 01',
+        title: 'Type 01: Standard Analogies',
+        count: 20,
+        instruction: 'The best way to find the relationship in an analogy question is to form a sentence describing the relationship between the first two words. Then, use that same sentence to choose the answer that completes the same relationship with the third word.'
+      },
+      {
+        id: 'type2',
+        shortLabel: 'Type 02',
+        title: 'Type 02: Row Analogies',
+        count: 14,
+        instruction: 'The words in the bottom row are related to each other in the same way as the words in the top row. For each question, find the word that completes the bottom row.'
+      },
+      {
+        id: 'type3',
+        shortLabel: 'Type 03',
+        title: 'Type 03: Pair Analogies I',
+        count: 20,
+        instruction: 'Each question consists of a related pair of words followed by five pairs of words. Choose the pair that best expresses a relationship similar to that expressed in the original pair.'
+      },
+      {
+        id: 'type4',
+        shortLabel: 'Type 04',
+        title: 'Type 04: Pair Analogies II',
+        count: 20,
+        instruction: 'Choose the pair of words that best expresses a relationship similar to that expressed in the original pair.'
+      }
+    ];
+
+    /**
+     * Complete 74-Question Bank (Exact Translation)
+     */
+    const QUESTIONS = [
+      // ==================== SECTION 1: TYPE-01 (20 Questions) ====================
+      {
+        id: 1, section: 'type1', num: 1,
+        prompt: 'Odometer : Mileage :: Compass : ?',
+        options: { A: 'Speed', B: 'Hiking', C: 'Needle', D: 'Direction' },
+        answer: 'D',
+        explanation: 'An odometer is an instrument used to measure mileage. A compass is an instrument used to determine direction. Choices A, B, and C are incorrect because none represents what a compass measures.'
+      },
+      {
+        id: 2, section: 'type1', num: 2,
+        prompt: 'Marathon : Race :: Hibernation : ?',
+        options: { A: 'Winter', B: 'Bear', C: 'Dream', D: 'Sleep' },
+        answer: 'D',
+        explanation: 'A marathon is a long race; hibernation is a lengthy period of sleep. Although bear and winter are associated with hibernation, they do not complete the analogy (A and B). Sleep and dream are not synonyms (C).'
+      },
+      {
+        id: 3, section: 'type1', num: 3,
+        prompt: 'Window : Pane :: Book : ?',
+        options: { A: 'Novel', B: 'Glass', C: 'Cover', D: 'Page' },
+        answer: 'D',
+        explanation: 'A window is made up of panes; a book is made up of pages. A novel is a type of book (A). Glass has no relationship to a book (B). A cover is only one part of a book; a book is not made up of covers (C).'
+      },
+      {
+        id: 4, section: 'type1', num: 4,
+        prompt: 'Cup : Coffee :: Bowl : ?',
+        options: { A: 'Dish', B: 'Soup', C: 'Spoon', D: 'Food' },
+        answer: 'B',
+        explanation: "Coffee is poured into a cup; soup is poured into a bowl. Choices A and C are other kitchen utensils, and 'Food' (D) is too general."
+      },
+      {
+        id: 5, section: 'type1', num: 5,
+        prompt: 'Yard : Inch :: Quart : ?',
+        options: { A: 'Gallon', B: 'Ounce', C: 'Milk', D: 'Liquid' },
+        answer: 'B',
+        explanation: 'A yard is a larger unit of measure than an inch (1 yard = 36 inches). A quart is a larger unit of measure than an ounce (1 quart = 32 ounces). A gallon (A) is larger than a quart, and C and D are not units of measurement.'
+      },
+      {
+        id: 6, section: 'type1', num: 6,
+        prompt: 'Elated : Despondent :: Enlightened : ?',
+        options: { A: 'Aware', B: 'Ignorant', C: 'Miserable', D: 'Tolerant' },
+        answer: 'B',
+        explanation: "'Elated' is the opposite of 'despondent'; similarly, 'enlightened' is the opposite of 'ignorant'."
+      },
+      {
+        id: 7, section: 'type1', num: 7,
+        prompt: 'Optimist : Cheerful :: Pessimist : ?',
+        options: { A: 'Gloomy', B: 'Mean', C: 'Petty', D: 'Helpful' },
+        answer: 'A',
+        explanation: "An optimist has a cheerful outlook, whereas a pessimist has a gloomy outlook. A pessimist is not necessarily mean (B), and C and D do not describe a pessimist's outlook."
+      },
+      {
+        id: 8, section: 'type1', num: 8,
+        prompt: 'Reptile : Lizard :: Flower : ?',
+        options: { A: 'Petal', B: 'Stem', C: 'Daisy', D: 'Alligator' },
+        answer: 'C',
+        explanation: 'A lizard is a type of reptile; a daisy is a type of flower. Petal and stem are parts of a flower rather than types (A, B), and an alligator is another reptile (D).'
+      },
+      {
+        id: 9, section: 'type1', num: 9,
+        prompt: 'Play : Actor :: Concert : ?',
+        options: { A: 'Symphony', B: 'Musician', C: 'Piano', D: 'Percussion' },
+        answer: 'B',
+        explanation: 'An actor performs in a play; a musician performs in a concert. Choices A, C, and D are not performers (people).'
+      },
+      {
+        id: 10, section: 'type1', num: 10,
+        prompt: 'Sponge : Porous :: Rubber : ?',
+        options: { A: 'Massive', B: 'Solid', C: 'Elastic', D: 'Inflexible' },
+        answer: 'C',
+        explanation: 'A sponge is characterized by being porous; rubber is characterized by being elastic. Rubber is not generally described as massive (A), elasticity is a more defining trait than being solid (B), and rubber is flexible (D is incorrect).'
+      },
+      {
+        id: 11, section: 'type1', num: 11,
+        prompt: 'Careful : Cautious :: Boastful : ?',
+        options: { A: 'Arrogant', B: 'Humble', C: 'Joyous', D: 'Suspicious' },
+        answer: 'A',
+        explanation: "'Careful' and 'cautious' are synonyms; similarly, 'boastful' and 'arrogant' are synonyms. Humble (B) is an antonym, and C and D are not synonyms."
+      },
+      {
+        id: 12, section: 'type1', num: 12,
+        prompt: 'Pen : Poet :: Needle : ?',
+        options: { A: 'Thread', B: 'Button', C: 'Sewing', D: 'Tailor' },
+        answer: 'D',
+        explanation: 'A pen is a tool used by a poet; a needle is a tool used by a tailor. Choices A, B, and C are not people and cannot complete the analogy.'
+      },
+      {
+        id: 13, section: 'type1', num: 13,
+        prompt: 'Secretly : Openly :: Silently : ?',
+        options: { A: 'Scarcely', B: 'Impolitely', C: 'Noisily', D: 'Quietly' },
+        answer: 'C',
+        explanation: "'Secretly' is the opposite of 'openly'; 'silently' is the opposite of 'noisily'. A and B are not antonyms of silently, and quietly (D) is a synonym."
+      },
+      {
+        id: 14, section: 'type1', num: 14,
+        prompt: 'Embarrassed : Humiliated :: Frightened : ?',
+        options: { A: 'Terrified', B: 'Agitated', C: 'Courageous', D: 'Reckless' },
+        answer: 'A',
+        explanation: 'If someone is humiliated, they are extremely embarrassed. If someone is terrified, they are extremely frightened. Being agitated (B) does not necessarily mean being frightened, and C and D do not express fear.'
+      },
+      {
+        id: 15, section: 'type1', num: 15,
+        prompt: 'Pride : Lion :: Shoal : ?',
+        options: { A: 'Teacher', B: 'Student', C: 'Self-respect', D: 'Fish' },
+        answer: 'D',
+        explanation: "A group of lions is called a pride; a group of fish is called a shoal. Teacher (A) and student (B) relate to another meaning of 'school', and self-respect (C) has no direct link."
+      },
+      {
+        id: 16, section: 'type1', num: 16,
+        prompt: 'Artist : Painting :: Senator : ?',
+        options: { A: 'Attorney', B: 'Law', C: 'Politician', D: 'Constituents' },
+        answer: 'B',
+        explanation: 'An artist creates paintings; a senator creates laws. An attorney does not create laws (A), politician (C) does not fit the creator-to-creation relationship, and a senator serves constituents (D).'
+      },
+      {
+        id: 17, section: 'type1', num: 17,
+        prompt: 'Exercise : Gym :: Eating : ?',
+        options: { A: 'Food', B: 'Dieting', C: 'Fitness', D: 'Restaurant' },
+        answer: 'D',
+        explanation: 'A gym is a place where people exercise; a restaurant is a place where people eat. Food (A) is what is eaten rather than a place, and B and C are not places.'
+      },
+      {
+        id: 18, section: 'type1', num: 18,
+        prompt: 'Candid : Indirect :: Honest : ?',
+        options: { A: 'Frank', B: 'Wicked', C: 'Truthful', D: 'Untruthful' },
+        answer: 'D',
+        explanation: "'Candid' and 'indirect' are opposing traits; 'honest' and 'untruthful' are opposing traits. Frank (A) is a synonym of candid, wicked (B) is not the direct opposite of honest, and truthful (C) is a synonym of honest."
+      },
+      {
+        id: 19, section: 'type1', num: 19,
+        prompt: 'Guide : Direct :: Reduce : ?',
+        options: { A: 'Decrease', B: 'Maintain', C: 'Increase', D: 'Preserve' },
+        answer: 'A',
+        explanation: "'Guide' and 'direct' are synonyms; 'reduce' and 'decrease' are also synonyms. B and D do not mean reduce, and increase (C) is the antonym."
+      },
+      {
+        id: 20, section: 'type1', num: 20,
+        prompt: 'Oar : Rowboat :: Foot : ?',
+        options: { A: 'Running', B: 'Sneaker', C: 'Skateboard', D: 'Jumping' },
+        answer: 'C',
+        explanation: 'An oar propels a rowboat; a foot propels a skateboard. Running (A) and jumping (D) are actions rather than objects propelled by a foot, and a sneaker (B) is worn on the foot.'
+      },
+
+      // ==================== SECTION 2: TYPE-02 (14 Questions) ====================
+      {
+        id: 21, section: 'type2', num: 1,
+        topRow: ['Candle', 'Lamp', 'Floodlight'],
+        bottomRow: ['Hut', 'Cottage', '?'],
+        options: { A: 'Tent', B: 'City', C: 'Dwelling', D: 'House' },
+        answer: 'D',
+        explanation: 'Above the line is a progression of light sources from smallest to largest. Below the line is a progression of dwellings from smallest to largest. A tent (A) is smaller than a house, and B and C do not fit the progression.'
+      },
+      {
+        id: 22, section: 'type2', num: 2,
+        topRow: ['Daisy', 'Flower', 'Plant'],
+        bottomRow: ['Bungalow', 'House', '?'],
+        options: { A: 'Building', B: 'Cottage', C: 'Apartment', D: 'City' },
+        answer: 'A',
+        explanation: 'Top row: A daisy is a type of flower, and a flower is a type of plant. Bottom row: A bungalow is a type of house, and a house is a type of building.'
+      },
+      {
+        id: 23, section: 'type2', num: 3,
+        topRow: ['Palette', 'Easel', 'Brush'],
+        bottomRow: ['Textbook', 'Lesson Plan', '?'],
+        options: { A: 'Artist', B: 'Teacher', C: 'Report Card', D: 'Paint' },
+        answer: 'C',
+        explanation: 'All items in the top row are tools used by an artist. All items in the bottom row are items used by a teacher.'
+      },
+      {
+        id: 24, section: 'type2', num: 4,
+        topRow: ['Rule', 'Command', 'Dictate'],
+        bottomRow: ['Doze', 'Sleep', '?'],
+        options: { A: 'Snore', B: 'Govern', C: 'Awaken', D: 'Hibernate' },
+        answer: 'D',
+        explanation: 'The top row shows increasing degrees of intensity: commanding is stronger than ruling, and dictating is stronger than commanding. In the bottom row, sleeping is deeper than dozing, and hibernating is deeper than sleeping.'
+      },
+      {
+        id: 25, section: 'type2', num: 5,
+        topRow: ['Apple', 'Fruit', 'Supermarket'],
+        bottomRow: ['Novel', 'Book', '?'],
+        options: { A: 'Bookstore', B: 'Magazine', C: 'Vegetable', D: 'Shopping' },
+        answer: 'A',
+        explanation: 'Top row: An apple is a type of fruit, and fruit is sold in a supermarket. Bottom row: A novel is a type of book, and books are sold in a bookstore.'
+      },
+      {
+        id: 26, section: 'type2', num: 6,
+        topRow: ['Ant', 'Fly', 'Bee'],
+        bottomRow: ['Hamster', 'Squirrel', '?'],
+        options: { A: 'Spider', B: 'Mouse', C: 'Rodent', D: 'Cat' },
+        answer: 'B',
+        explanation: 'All three words in the top row are insects. Hamster and squirrel are rodents; therefore, mouse (B), which is also a rodent, completes the row.'
+      },
+      {
+        id: 27, section: 'type2', num: 7,
+        topRow: ['Carpenter', 'Saw', 'Nails'],
+        bottomRow: ['Pediatrician', 'Stethoscope', '?'],
+        options: { A: 'Thermometer', B: 'Baby', C: 'Doctor', D: 'Illness' },
+        answer: 'A',
+        explanation: 'In the top row, a saw and nails are tools used by a carpenter. In the bottom row, a stethoscope and a thermometer are tools used by a pediatrician.'
+      },
+      {
+        id: 28, section: 'type2', num: 8,
+        topRow: ['Tadpole', 'Frog', 'Amphibian'],
+        bottomRow: ['Lamb', 'Sheep', '?'],
+        options: { A: 'Animal', B: 'Wool', C: 'Farm', D: 'Mammal' },
+        answer: 'D',
+        explanation: 'A tadpole is a young frog, and frogs are amphibians. A lamb is a young sheep, and sheep are mammals. Animal (A) is too broad, and B and C do not fit the classification sequence.'
+      },
+      {
+        id: 29, section: 'type2', num: 9,
+        topRow: ['Table', 'Wood', 'Oak'],
+        bottomRow: ['Shirt', 'Cloth', '?'],
+        options: { A: 'Sewing', B: 'Dress', C: 'Cotton', D: 'Tree' },
+        answer: 'C',
+        explanation: 'A table made of wood can come from an oak tree. A shirt made of cloth can come from cotton. Sewing (A) is not a raw material.'
+      },
+      {
+        id: 30, section: 'type2', num: 10,
+        topRow: ['Snow', 'Mountain', 'Ski'],
+        bottomRow: ['Warmth', 'Lake', '?'],
+        options: { A: 'Sand', B: 'Swim', C: 'Sunburn', D: 'Vacation' },
+        answer: 'B',
+        explanation: 'Top row: Snow on a mountain creates the conditions for skiing. Bottom row: Warmth at a lake creates the conditions for swimming.'
+      },
+      {
+        id: 31, section: 'type2', num: 11,
+        topRow: ['Walk', 'Skip', 'Run'],
+        bottomRow: ['Toss', 'Pitch', '?'],
+        options: { A: 'Swerve', B: 'Hurl', C: 'Jump', D: 'Dance' },
+        answer: 'B',
+        explanation: 'Walk, skip, and run show increasing speed of movement. The bottom row shows increasing speed of throwing: pitch is faster than toss, and hurl is faster than pitch.'
+      },
+      {
+        id: 32, section: 'type2', num: 12,
+        topRow: ['Meal', 'Banquet', 'Feast'],
+        bottomRow: ['Shelter', 'Palace', '?'],
+        options: { A: 'Mansion', B: 'Entryway', C: 'Protection', D: 'Haven' },
+        answer: 'A',
+        explanation: 'A banquet and a feast are both large-scale meals; a palace and a mansion are both large-scale shelters.'
+      },
+      {
+        id: 33, section: 'type2', num: 13,
+        topRow: ['Bee', 'Fairy', 'Bat'],
+        bottomRow: ['Kangaroo', 'Rabbit', '?'],
+        options: { A: 'Mermaid', B: 'Possum', C: 'Grasshopper', D: 'Sprinter' },
+        answer: 'C',
+        explanation: 'Bee, fairy, and bat all have wings and can fly. Kangaroo, rabbit, and grasshopper can all hop/jump.'
+      },
+      {
+        id: 34, section: 'type2', num: 14,
+        topRow: ['Fence', 'Wall', 'Boundary'],
+        bottomRow: ['Path', 'Alley', '?'],
+        options: { A: 'Ramp', B: 'Passageway', C: 'Airport', D: 'Pedestrian' },
+        answer: 'B',
+        explanation: 'A fence and a wall both mark a boundary. A path and an alley are both types of passageways.'
+      },
+
+      // ==================== SECTION 3: TYPE-03 (20 Questions) ====================
+      {
+        id: 35, section: 'type3', num: 1,
+        prompt: 'BINDING : BOOK',
+        options: { A: 'Criminal : Gang', B: 'Display : Museum', C: 'Artist : Carpenter', D: 'Nail : Hammer', E: 'Frame : Picture' },
+        answer: 'E',
+        explanation: 'A binding surrounds a book; a frame surrounds a picture.'
+      },
+      {
+        id: 36, section: 'type3', num: 2,
+        prompt: 'EXPLORE : DISCOVER',
+        options: { A: 'Read : Skim', B: 'Research : Learn', C: 'Write : Print', D: 'Think : Relate', E: 'Sleep : Wake' },
+        answer: 'B',
+        explanation: 'One explores in order to discover; one researches in order to learn.'
+      },
+      {
+        id: 37, section: 'type3', num: 3,
+        prompt: 'SIAMESE : CAT',
+        options: { A: 'Type : Breed', B: 'Dog : Puppy', C: 'Mark : Spot', D: 'Romaine : Lettuce', E: 'Collar : Leash' },
+        answer: 'D',
+        explanation: 'Siamese is a type of cat; romaine is a type of lettuce.'
+      },
+      {
+        id: 38, section: 'type3', num: 4,
+        prompt: 'FINCH : BIRD',
+        options: { A: 'Frog : Toad', B: 'Elephant : Reptile', C: 'Dalmatian : Dog', D: 'Collie : Marsupial', E: 'Ant : Ladybug' },
+        answer: 'C',
+        explanation: 'A finch is a type of bird; a Dalmatian is a type of dog.'
+      },
+      {
+        id: 39, section: 'type3', num: 5,
+        prompt: 'PETAL : FLOWER',
+        options: { A: 'Salt : Pepper', B: 'Tire : Bicycle', C: 'Base : Ball', D: 'Sandals : Shoes', E: 'Puppy : Dog' },
+        answer: 'B',
+        explanation: 'A petal is a part of a flower; a tire is a part of a bicycle.'
+      },
+      {
+        id: 40, section: 'type3', num: 6,
+        prompt: 'COTTON : BALE',
+        options: { A: 'Butter : Churn', B: 'Wine : Ferment', C: 'Grain : Shock', D: 'Curd : Cheese', E: 'Beef : Steak' },
+        answer: 'C',
+        explanation: 'Upon harvesting, cotton is bound into bales; grain is bound into shocks.'
+      },
+      {
+        id: 41, section: 'type3', num: 7,
+        prompt: 'ELEPHANT : PACHYDERM',
+        options: { A: 'Mantis : Rodent', B: 'Poodle : Feline', C: 'Kangaroo : Marsupial', D: 'Zebra : Horse', E: 'Tuna : Mollusk' },
+        answer: 'C',
+        explanation: 'An elephant is a pachyderm; a kangaroo is a marsupial.'
+      },
+      {
+        id: 42, section: 'type3', num: 8,
+        prompt: 'PSYCHOLOGIST : NEUROSIS',
+        options: { A: 'Ophthalmologist : Cataract', B: 'Dermatologist : Fracture', C: 'Infant : Pediatrician', D: 'Rash : Orthopedist', E: 'Oncologist : Measles' },
+        answer: 'A',
+        explanation: 'A psychologist treats neurosis; an ophthalmologist treats cataracts.'
+      },
+      {
+        id: 43, section: 'type3', num: 9,
+        prompt: 'PASTORAL : RURAL',
+        options: { A: 'Metropolitan : Urban', B: 'Harvest : Autumn', C: 'Agrarian : Benevolent', D: 'Sleepy : Nocturnal', E: 'Wild : Agricultural' },
+        answer: 'A',
+        explanation: "'Pastoral' describes rural areas; 'metropolitan' describes urban areas."
+      },
+      {
+        id: 44, section: 'type3', num: 10,
+        prompt: 'TAILOR : SUIT',
+        options: { A: 'Scheme : Agent', B: 'Edit : Manuscript', C: 'Revise : Writer', D: 'Mention : Opinion', E: 'Implode : Building' },
+        answer: 'B',
+        explanation: 'To tailor a suit is to alter it; to edit a manuscript is to alter it.'
+      },
+      {
+        id: 45, section: 'type3', num: 11,
+        prompt: 'PEDAL : BICYCLE',
+        options: { A: 'Inch : Yardstick', B: 'Walk : Skip', C: 'Tire : Automobile', D: 'Buckle : Belt', E: 'Oar : Canoe' },
+        answer: 'E',
+        explanation: 'A pedal propels a bicycle forward; an oar propels a canoe forward.'
+      },
+      {
+        id: 46, section: 'type3', num: 12,
+        prompt: 'DIVISION : SECTION',
+        options: { A: 'Layer : Tier', B: 'Tether : Bundle', C: 'Chapter : Verse', D: 'Riser : Stage', E: 'Dais : Speaker' },
+        answer: 'A',
+        explanation: 'Division and section are synonyms; layer and tier are also synonyms.'
+      },
+      {
+        id: 47, section: 'type3', num: 13,
+        prompt: 'DEPRESSED : SAD',
+        options: { A: 'Neat : Considerate', B: 'Towering : Cringing', C: 'Rapid : Plodding', D: 'Progressive : Regressive', E: 'Exhausted : Tired' },
+        answer: 'E',
+        explanation: 'Depressed is an extreme degree of sad; exhausted is an extreme degree of tired.'
+      },
+      {
+        id: 48, section: 'type3', num: 14,
+        prompt: 'BRISTLE : BRUSH',
+        options: { A: 'Arm : Leg', B: 'Stage : Curtain', C: 'Recline : Chair', D: 'Key : Piano', E: 'Art : Sculpture' },
+        answer: 'D',
+        explanation: 'A bristle is a part of a brush; a key is a part of a piano.'
+      },
+      {
+        id: 49, section: 'type3', num: 15,
+        prompt: 'RAIN : DRIZZLE',
+        options: { A: 'Swim : Dive', B: 'Hop : Shuffle', C: 'Juggle : Bounce', D: 'Walk : Run', E: 'Run : Jog' },
+        answer: 'E',
+        explanation: 'To drizzle is to rain lightly/slowly; to jog is to run slowly.'
+      },
+      {
+        id: 50, section: 'type3', num: 16,
+        prompt: 'PULSATE : THROB',
+        options: { A: 'Walk : Run', B: 'Tired : Sleep', C: 'Examine : Scrutinize', D: 'Ballet : Dancer', E: 'Find : Lose' },
+        answer: 'C',
+        explanation: 'Pulsate and throb are synonyms; examine and scrutinize are also synonyms.'
+      },
+      {
+        id: 51, section: 'type3', num: 17,
+        prompt: 'FISH : SHOAL',
+        options: { A: 'Wolf : Pack', B: 'Elephant : Jungle', C: 'Beagle : Clan', D: 'Herd : Peacock', E: 'Cow : Farm' },
+        answer: 'A',
+        explanation: 'A group of fish is called a shoal; a group of wolves is called a pack.'
+      },
+      {
+        id: 52, section: 'type3', num: 18,
+        prompt: 'ODOMETER : DISTANCE',
+        options: { A: 'Scale : Weight', B: 'Length : Width', C: 'Inch : Foot', D: 'Mileage : Speed', E: 'Area : Size' },
+        answer: 'A',
+        explanation: 'An odometer measures distance; a scale measures weight.'
+      },
+      {
+        id: 53, section: 'type3', num: 19,
+        prompt: 'WAITRESS : RESTAURANT',
+        options: { A: 'Doctor : Diagnosis', B: 'Actor : Role', C: 'Driver : Truck', D: 'Teacher : School', E: 'Author : Book' },
+        answer: 'D',
+        explanation: 'A waitress works in a restaurant; a teacher works in a school.'
+      },
+      {
+        id: 54, section: 'type3', num: 20,
+        prompt: 'SKEIN : YARN',
+        options: { A: 'Squeeze : Lemon', B: 'Fire : Coal', C: 'Ream : Paper', D: 'Tree : Lumber', E: 'Plow : Acre' },
+        answer: 'C',
+        explanation: 'A skein is a specific quantity of yarn; a ream is a specific quantity of paper.'
+      },
+
+      // ==================== SECTION 4: TYPE-04 (20 Questions) ====================
+      {
+        id: 55, section: 'type4', num: 1,
+        prompt: 'MONK : DEVOTION',
+        options: { A: 'Maniac : Pacifism', B: 'Explorer : Contentment', C: 'Visionary : Complacency', D: 'Rover : Wanderlust', E: 'Philistine : Culture' },
+        answer: 'D',
+        explanation: 'Devotion is a characteristic of a monk; wanderlust is a characteristic of a rover.'
+      },
+      {
+        id: 56, section: 'type4', num: 2,
+        prompt: 'SLAPSTICK : LAUGHTER',
+        options: { A: 'Fallacy : Dismay', B: 'Genre : Mystery', C: 'Satire : Anger', D: 'Mimicry : Tears', E: 'Horror : Fear' },
+        answer: 'E',
+        explanation: 'Slapstick comedy causes laughter; horror causes fear.'
+      },
+      {
+        id: 57, section: 'type4', num: 3,
+        prompt: 'VERVE : ENTHUSIASM',
+        options: { A: 'Loyalty : Duplicity', B: 'Devotion : Reverence', C: 'Intensity : Color', D: 'Eminence : Anonymity', E: 'Generosity : Elation' },
+        answer: 'B',
+        explanation: 'Verve and enthusiasm are synonyms; devotion and reverence are also synonyms.'
+      },
+      {
+        id: 58, section: 'type4', num: 4,
+        prompt: 'SPY : CLANDESTINE',
+        options: { A: 'Accountant : Meticulous', B: 'Furrier : Rambunctious', C: 'Lawyer : Ironic', D: 'Shepherd : Garrulous', E: 'Astronaut : Opulent' },
+        answer: 'A',
+        explanation: 'A spy operates in a clandestine manner; an accountant operates in a meticulous manner.'
+      },
+      {
+        id: 59, section: 'type4', num: 5,
+        prompt: 'COBBLER : SHOE',
+        options: { A: 'Jockey : Horse', B: 'Contractor : Building', C: 'Mason : Stone', D: 'Cowboy : Boot', E: 'Potter : Paint' },
+        answer: 'B',
+        explanation: 'A cobbler makes and repairs shoes; a contractor builds and repairs buildings.'
+      },
+      {
+        id: 60, section: 'type4', num: 6,
+        prompt: 'UMBRAGE : OFFENSE',
+        options: { A: 'Confusion : Penance', B: 'Infinity : Meaning', C: 'Decorum : Decoration', D: 'Elation : Jubilance', E: 'Outrage : Consideration' },
+        answer: 'D',
+        explanation: 'Umbrage and offense are synonyms; elation and jubilance are also synonyms.'
+      },
+      {
+        id: 61, section: 'type4', num: 7,
+        prompt: 'DIRGE : FUNERAL',
+        options: { A: 'Chain : Letter', B: 'Bell : Church', C: 'Telephone : Call', D: 'Jingle : Commercial', E: 'Hymn : Concert' },
+        answer: 'D',
+        explanation: 'A dirge is a song used at a funeral; a jingle is a song used in a commercial.'
+      },
+      {
+        id: 62, section: 'type4', num: 8,
+        prompt: 'DOMINANCE : HEGEMONY',
+        options: { A: 'Romance : Sympathy', B: 'Furtherance : Melancholy', C: 'Independence : Autonomy', D: 'Tolerance : Philanthropy', E: 'Recompense : Hilarity' },
+        answer: 'C',
+        explanation: 'Hegemony means dominance; autonomy means independence.'
+      },
+      {
+        id: 63, section: 'type4', num: 9,
+        prompt: 'PHOBIC : FEARFUL',
+        options: { A: 'Finicky : Thoughtful', B: 'Cautious : Emotional', C: 'Envious : Desiring', D: 'Shy : Familiar', E: 'Asinine : Silly' },
+        answer: 'E',
+        explanation: 'To be phobic is to be extremely fearful; to be asinine is to be extremely silly.'
+      },
+      {
+        id: 64, section: 'type4', num: 10,
+        prompt: 'FERAL : TAME',
+        options: { A: 'Rancid : Rational', B: 'Repetitive : Recurrent', C: 'Nettlesome : Annoying', D: 'Repentant : Honorable', E: 'Ephemeral : Immortal' },
+        answer: 'E',
+        explanation: 'Feral and tame are antonyms; ephemeral and immortal are also antonyms.'
+      },
+      {
+        id: 65, section: 'type4', num: 11,
+        prompt: 'METAPHOR : SYMBOL',
+        options: { A: 'Pentameter : Poem', B: 'Rhythm : Melody', C: 'Nuance : Song', D: 'Slang : Usage', E: 'Analogy : Comparison' },
+        answer: 'E',
+        explanation: 'A metaphor is a symbol; an analogy is a comparison.'
+      },
+      {
+        id: 66, section: 'type4', num: 12,
+        prompt: 'INTEREST : OBSESSION',
+        options: { A: 'Mood : Feeling', B: 'Weeping : Sadness', C: 'Dream : Fantasy', D: 'Plan : Negation', E: 'Highlight : Indication' },
+        answer: 'C',
+        explanation: 'Obsession is a higher degree of interest; fantasy is a higher degree of dream.'
+      },
+      {
+        id: 67, section: 'type4', num: 13,
+        prompt: 'CONDUCTOR : ORCHESTRA',
+        options: { A: 'Jockey : Mount', B: 'Thrasher : Hay', C: 'Driver : Tractor', D: 'Skipper : Crew', E: 'Painter : House' },
+        answer: 'D',
+        explanation: 'A conductor leads an orchestra; a skipper leads a crew.'
+      },
+      {
+        id: 68, section: 'type4', num: 14,
+        prompt: 'FROND : PALM',
+        options: { A: 'Quill : Porcupine', B: 'Blade : Evergreen', C: 'Scale : Wallaby', D: 'Tusk : Alligator', E: 'Blade : Fern' },
+        answer: 'A',
+        explanation: 'A palm tree has fronds; a porcupine has quills.'
+      },
+      {
+        id: 69, section: 'type4', num: 15,
+        prompt: 'SOUND : CACOPHONY',
+        options: { A: 'Taste : Style', B: 'Touch : Massage', C: 'Smell : Stench', D: 'Sight : Panorama', E: 'Speech : Oration' },
+        answer: 'C',
+        explanation: 'A cacophony is an unpleasant sound; a stench is an unpleasant smell.'
+      },
+      {
+        id: 70, section: 'type4', num: 16,
+        prompt: 'AERIE : EAGLE',
+        options: { A: 'Capital : Government', B: 'Bridge : Architect', C: 'Unit : Apartment', D: 'Kennel : Veterinarian', E: 'House : Person' },
+        answer: 'E',
+        explanation: 'An aerie is where an eagle lives; a house is where a person lives.'
+      },
+      {
+        id: 71, section: 'type4', num: 17,
+        prompt: 'PROFESSOR : ERUDITE',
+        options: { A: 'Aviator : Licensed', B: 'Inventor : Imaginative', C: 'Procrastinator : Conscientious', D: 'Overseer : Wealthy', E: 'Moderator : Vicious' },
+        answer: 'B',
+        explanation: 'Being erudite is characteristic of a professor; being imaginative is characteristic of an inventor.'
+      },
+      {
+        id: 72, section: 'type4', num: 18,
+        prompt: 'DELTOID : MUSCLE',
+        options: { A: 'Radius : Bone', B: 'Brain : Nerve', C: 'Tissue : Organ', D: 'Blood : Vein', E: 'Scalpel : Incision' },
+        answer: 'A',
+        explanation: 'A deltoid is a muscle; a radius is a bone.'
+      },
+      {
+        id: 73, section: 'type4', num: 19,
+        prompt: 'JAUNDICE : LIVER',
+        options: { A: 'Rash : Skin', B: 'Dialysis : Kidney', C: 'Smog : Lung', D: 'Valentine : Heart', E: 'Imagination : Brain' },
+        answer: 'A',
+        explanation: 'Jaundice is a symptom of a liver problem; a rash is a symptom of a skin problem.'
+      },
+      {
+        id: 74, section: 'type4', num: 20,
+        prompt: 'CONVICTION : INCARCERATION',
+        options: { A: 'Reduction : Diminution', B: 'Induction : Amelioration', C: 'Radicalization : Estimation', D: 'Marginalization : Intimidation', E: 'Proliferation : Alliteration' },
+        answer: 'A',
+        explanation: 'A conviction results in incarceration; a reduction results in diminution.'
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'colombo_gk_iq_analogies_v1';
+    const DEFAULT_TIME = 3600; // 60 minutes
+
+    let state = {
+      mode: 'practice',       // 'practice' | 'exam'
+      activeTab: 'all',       // 'all' | 'type1' | 'type2' | 'type3' | 'type4'
+      filter: 'all',          // 'all' | 'unanswered' | 'flagged' | 'missed'
+      answers: {},            // { [qId]: 'A' | 'B' | ... }
+      flags: {},              // { [qId]: true }
+      submitted: false,       // true when Exam Mode is submitted
+      timeLeft: DEFAULT_TIME, // seconds
+      retryMissedIds: null    // null or array of qIds when in Retry Missed mode
+    };
+
+    let timerInterval = null;
+    let timerRunning = false;
+    let confirmCallback = null;
+    let toastTimeout = null;
+
+    // Load persisted state safely
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    // ==================== UTILITY HELPERS ====================
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+
+    function openConfirmModal(title, message, okLabel, okClass, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('btnConfirmOk');
+      okBtn.textContent = okLabel;
+      okBtn.className = `px-4 py-2 rounded-xl text-sm font-semibold text-white transition ${okClass}`;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function isFeedbackVisible(qId) {
+      if (state.mode === 'practice') {
+        return Boolean(state.answers[qId]);
+      }
+      return state.submitted;
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter(q => {
+        if (state.retryMissedIds && !state.retryMissedIds.includes(q.id)) {
+          return false;
+        }
+        if (state.activeTab !== 'all' && q.section !== state.activeTab) {
+          return false;
+        }
+        const ans = state.answers[q.id];
+        if (state.filter === 'unanswered') return !ans;
+        if (state.filter === 'flagged') return Boolean(state.flags[q.id]);
+        if (state.filter === 'missed') {
+          if (!isFeedbackVisible(q.id)) return false;
+          return ans !== q.answer;
+        }
+        return true;
+      });
+    }
+
+    // ==================== TIMER LOGIC ====================
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timerDisplay');
+      const box = document.getElementById('timerBox');
+      const iconPlay = document.getElementById('iconTimerPlay');
+      const iconPause = document.getElementById('iconTimerPause');
+
+      display.textContent = formatTime(state.timeLeft);
+      if (timerRunning) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+      }
+
+      if (state.timeLeft <= 600) {
+        box.classList.remove('bg-indigo-900/90', 'border-indigo-700/80');
+        box.classList.add('bg-rose-600', 'border-rose-400', 'timer-danger');
+      } else {
+        box.classList.add('bg-indigo-900/90', 'border-indigo-700/80');
+        box.classList.remove('bg-rose-600', 'border-rose-400', 'timer-danger');
+      }
+    }
+
+    function startTimer() {
+      if (timerRunning || state.timeLeft <= 0) return;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (state.timeLeft > 0) {
+          state.timeLeft -= 1;
+          saveState();
+          updateTimerUI();
+          if (state.timeLeft === 0) {
+            pauseTimer();
+            if (state.mode === 'exam' && !state.submitted) {
+              submitExamPaper();
+              showToast('Time is up! Your paper has been submitted.');
+            } else {
+              showToast('60:00 timer completed!');
+            }
+          }
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      state.timeLeft = DEFAULT_TIME;
+      saveState();
+      updateTimerUI();
+      showToast('Timer reset to 60:00');
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderHeaderControls() {
+      const btnPractice = document.getElementById('btnModePractice');
+      const btnExam = document.getElementById('btnModeExam');
+      const submitLabel = document.getElementById('submitBtnLabel');
+      const submitBtn = document.getElementById('btnSubmitOrSummary');
+
+      if (state.mode === 'practice') {
+        btnPractice.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-950 shadow-xs transition-all';
+        btnExam.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-indigo-200 hover:text-white transition-all';
+        submitLabel.textContent = 'Summary';
+        submitBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white shadow-sm transition flex items-center gap-1.5';
+      } else {
+        btnExam.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-950 shadow-xs transition-all';
+        btnPractice.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-indigo-200 hover:text-white transition-all';
+        submitLabel.textContent = state.submitted ? 'View Results' : 'Submit Paper';
+        submitBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-sm transition flex items-center gap-1.5';
+      }
+
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById('topProgressBar').style.width = `${pct}%`;
+      document.getElementById('topProgressText').textContent = `${answeredCount} / ${QUESTIONS.length} Answered`;
+
+      updateTimerUI();
+    }
+
+    function renderSectionTabs() {
+      const container = document.getElementById('sectionTabs');
+      const tabs = [
+        { id: 'all', label: 'All (74)' },
+        ...SECTIONS.map(s => ({ id: s.id, label: `${s.title} (${s.count})` }))
+      ];
+
+      container.innerHTML = tabs.map(tab => {
+        const active = state.activeTab === tab.id;
+        return `
+          <button
+            type="button"
+            data-tab="${tab.id}"
+            class="section-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.section-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderModeBanner() {
+      const banner = document.getElementById('modeBanner');
+      if (state.mode === 'practice') {
+        banner.className = 'rounded-2xl p-4 border border-indigo-200 bg-indigo-50/80 flex flex-wrap items-center justify-between gap-3 shadow-xs';
+        banner.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase tracking-wide">Practice Mode</span>
+            <p class="text-xs sm:text-sm text-indigo-950 font-medium">Instant feedback enabled — click any option to immediately verify your answer and read the explanation.</p>
+          </div>
+        `;
+      } else if (!state.submitted) {
+        banner.className = 'rounded-2xl p-4 border border-amber-200 bg-amber-50/90 flex flex-wrap items-center justify-between gap-3 shadow-xs';
+        banner.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold uppercase tracking-wide">Exam Mode</span>
+            <p class="text-xs sm:text-sm text-amber-950 font-medium">Answers are recorded silently. Click <strong>Submit Paper</strong> when finished to grade all 74 questions.</p>
+          </div>
+        `;
+      } else {
+        const correct = QUESTIONS.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = ((correct / QUESTIONS.length) * 100).toFixed(1);
+        banner.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 flex flex-wrap items-center justify-between gap-3 shadow-xs';
+        banner.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold uppercase tracking-wide">Graded</span>
+            <p class="text-xs sm:text-sm text-emerald-950 font-semibold">Exam Submitted — Score: ${correct} / ${QUESTIONS.length} (${pct}%). Explanations are now unlocked below.</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderNavigator() {
+      // Update filter button styles
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = state.filter === btn.dataset.filter;
+        btn.className = `filter-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition text-center ${
+          isActive
+            ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+        }`;
+      });
+
+      // Retry missed banner
+      const retryBanner = document.getElementById('retryMissedBanner');
+      if (state.retryMissedIds) {
+        retryBanner.classList.remove('hidden');
+      } else {
+        retryBanner.classList.add('hidden');
+      }
+
+      // Render grid
+      const grid = document.getElementById('navigatorGrid');
+      const list = state.retryMissedIds
+        ? QUESTIONS.filter(q => state.retryMissedIds.includes(q.id))
+        : (state.activeTab === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.section === state.activeTab));
+
+      grid.innerHTML = list.map(q => {
+        const ans = state.answers[q.id];
+        const flagged = Boolean(state.flags[q.id]);
+        const showFb = isFeedbackVisible(q.id);
+
+        let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (showFb && ans) {
+          cls = ans === q.answer
+            ? 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600 hover:bg-rose-600';
+        } else if (showFb && !ans) {
+          cls = 'bg-rose-100 text-rose-700 border-rose-300';
+        } else if (ans) {
+          cls = 'bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700';
+        }
+
+        const flagDot = flagged
+          ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-white"></span>`
+          : '';
+
+        return `
+          <button
+            type="button"
+            data-jump="${q.id}"
+            title="Question ${q.id} (${q.section.toUpperCase()} Q${q.num})"
+            class="nav-jump-btn relative h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center ${cls}"
+          >
+            ${q.id}
+            ${flagDot}
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.nav-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = Number(btn.dataset.jump);
+          const el = document.getElementById(`q-card-${qId}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-indigo-500');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-500'), 1200);
+          } else {
+            // If filtered out, reset filter to 'all' and jump
+            state.filter = 'all';
+            saveState();
+            renderAll();
+            setTimeout(() => {
+              const target = document.getElementById(`q-card-${qId}`);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 50);
+          }
+          closeMobileNav();
+        });
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const filtered = getFilteredQuestions();
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      let html = '';
+      let lastSection = null;
+
+      filtered.forEach(q => {
+        // Render Section Instruction Banner whenever section changes
+        if (q.section !== lastSection) {
+          const sec = SECTIONS.find(s => s.id === q.section);
+          html += `
+            <div class="rounded-2xl bg-gradient-to-r from-indigo-950 to-indigo-900 text-white p-4 sm:p-5 shadow-sm border border-indigo-800">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-extrabold tracking-tight">${sec.title}</h2>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-800 text-indigo-200 border border-indigo-700">${sec.count} Questions</span>
+              </div>
+              <p class="text-xs sm:text-sm text-indigo-100/90 mt-2 leading-relaxed">
+                <strong class="text-white">Instructions:</strong> ${sec.instruction}
+              </p>
+            </div>
+          `;
+          lastSection = q.section;
+        }
+
+        const userAns = state.answers[q.id];
+        const flagged = Boolean(state.flags[q.id]);
+        const showFb = isFeedbackVisible(q.id);
+        const isCorrect = userAns === q.answer;
+        const secMeta = SECTIONS.find(s => s.id === q.section);
+
+        // Prompt block (Type 02 uses 3-column comparison grid)
+        let promptHTML = '';
+        if (q.section === 'type2') {
+          promptHTML = `
+            <div class="mt-3 rounded-2xl border border-slate-200 bg-slate-50/80 p-3 sm:p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Top Row</div>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                ${q.topRow.map(w => `
+                  <div class="bg-white border border-slate-200 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs">${w}</div>
+                `).join('')}
+              </div>
+              <div class="my-3 border-t-2 border-dashed border-indigo-200"></div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 mb-2">Bottom Row</div>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                ${q.bottomRow.map((w, idx) => idx === 2
+                  ? `<div class="bg-indigo-50 border-2 border-dashed border-indigo-400 rounded-xl py-2.5 px-2 text-sm sm:text-base font-extrabold text-indigo-700">?</div>`
+                  : `<div class="bg-white border border-slate-200 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-bold text-slate-800 shadow-2xs">${w}</div>`
+                ).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          promptHTML = `
+            <div class="mt-3 text-base sm:text-lg font-bold text-slate-900 tracking-tight bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3">
+              ${q.prompt}
+            </div>
+          `;
+        }
+
+        // Options grid
+        const optionKeys = Object.keys(q.options);
+        const optionsHTML = optionKeys.map(key => {
+          const val = q.options[key];
+          const selected = userAns === key;
+          let btnCls = 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40';
+          let badgeCls = 'bg-slate-100 text-slate-600 border-slate-200';
+          let statusIcon = '';
+
+          if (showFb) {
+            if (key === q.answer) {
+              btnCls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
+              badgeCls = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = `<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>`;
+            } else if (selected && key !== q.answer) {
+              btnCls = 'bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500';
+              badgeCls = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = `<svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+            } else {
+              btnCls = 'bg-slate-50/60 border-slate-200 text-slate-400';
+              badgeCls = 'bg-slate-100 text-slate-400 border-slate-200';
+            }
+          } else if (selected) {
+            btnCls = 'bg-indigo-50 border-indigo-600 text-indigo-950 ring-1 ring-indigo-600';
+            badgeCls = 'bg-indigo-600 text-white border-indigo-600';
+          }
+
+          const disabledAttr = (state.mode === 'exam' && state.submitted) ? 'disabled' : '';
+
+          return `
+            <button
+              type="button"
+              data-qid="${q.id}"
+              data-opt="${key}"
+              ${disabledAttr}
+              class="option-btn w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${btnCls} ${disabledAttr ? 'cursor-default' : 'cursor-pointer'}"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 ${badgeCls}">${key}</span>
+                <span class="text-sm font-medium break-words">${val}</span>
+              </div>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Explanation box
+        let explanationHTML = '';
+        if (showFb) {
+          const fbColor = isCorrect
+            ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
+            : 'bg-rose-50/90 border-rose-200 text-rose-950';
+          const fbBadge = isCorrect
+            ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[11px] font-bold">Correct</span>'
+            : `<span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-bold">${userAns ? 'Incorrect' : 'Unanswered'} • Answer: ${q.answer}</span>`;
+
+          explanationHTML = `
+            <div class="mt-4 rounded-xl border p-3.5 sm:p-4 text-xs sm:text-sm leading-relaxed ${fbColor}">
+              <div class="flex items-center gap-2 mb-1.5">
+                ${fbBadge}
+                <span class="font-bold">Explanation</span>
+              </div>
+              <p>${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article id="q-card-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-950 text-white text-xs font-bold">Q${q.id}</span>
+                <span class="text-xs font-semibold text-slate-500">${secMeta.shortLabel} • #${q.num}</span>
+              </div>
+              <button
+                type="button"
+                data-flag="${q.id}"
+                class="flag-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                  flagged
+                    ? 'bg-amber-50 border-amber-300 text-amber-700'
+                    : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700'
+                }"
+              >
+                <svg class="w-3.5 h-3.5 ${flagged ? 'fill-amber-400 text-amber-500' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+                </svg>
+                <span>${flagged ? 'Flagged' : 'Flag'}</span>
+              </button>
+            </div>
+
+            ${promptHTML}
+
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optionsHTML}
+            </div>
+
+            ${explanationHTML}
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      // Bind Option clicks
+      container.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.mode === 'exam' && state.submitted) return;
+          const qId = Number(btn.dataset.qid);
+          const opt = btn.dataset.opt;
+          state.answers[qId] = opt;
+          saveState();
+          renderAll();
+        });
+      });
+
+      // Bind Flag clicks
+      container.querySelectorAll('.flag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = Number(btn.dataset.flag);
+          if (state.flags[qId]) {
+            delete state.flags[qId];
+          } else {
+            state.flags[qId] = true;
+          }
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeaderControls();
+      renderSectionTabs();
+      renderModeBanner();
+      renderNavigator();
+      renderQuestions();
+    }
+
+    // ==================== RESULTS & ANALYTICS ====================
+    function openResultsModal() {
+      const total = QUESTIONS.length;
+      const correct = QUESTIONS.filter(q => state.answers[q.id] === q.answer).length;
+      const unanswered = QUESTIONS.filter(q => !state.answers[q.id]).length;
+      const missed = total - correct;
+      const pct = ((correct / total) * 100).toFixed(1);
+
+      document.getElementById('resScore').textContent = `${correct} / ${total}`;
+      document.getElementById('resPercent').textContent = `${pct}%`;
+      document.getElementById('resMissed').textContent = missed;
+      document.getElementById('resUnanswered').textContent = unanswered;
+
+      // Section breakdown
+      const breakdownHTML = SECTIONS.map(sec => {
+        const qs = QUESTIONS.filter(q => q.section === sec.id);
+        const secCorrect = qs.filter(q => state.answers[q.id] === q.answer).length;
+        const secPct = Math.round((secCorrect / qs.length) * 100);
+        const barColor = secPct >= 75 ? 'bg-emerald-500' : secPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+
+        return `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/70">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-slate-800">${sec.title}</span>
+              <span class="text-xs font-extrabold text-indigo-700">${secCorrect} / ${qs.length} (${secPct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${secPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('resBreakdown').innerHTML = breakdownHTML;
+
+      const retryBtn = document.getElementById('btnRetryMissed');
+      retryBtn.disabled = missed === 0;
+
+      const modal = document.getElementById('resultsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResultsModal() {
+      const modal = document.getElementById('resultsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitExamPaper() {
+      pauseTimer();
+      state.submitted = true;
+      saveState();
+      renderAll();
+      openResultsModal();
+    }
+
+    // ==================== MOBILE DRAWER ====================
+    function openMobileNav() {
+      document.getElementById('navSidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobileNavBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileNav() {
+      document.getElementById('navSidebar').classList.add('-translate-x-full');
+      document.getElementById('mobileNavBackdrop').classList.add('hidden');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('btnModePractice').addEventListener('click', () => {
+      if (state.mode === 'practice') return;
+      state.mode = 'practice';
+      pauseTimer();
+      saveState();
+      renderAll();
+      showToast('Switched to Practice Mode');
+    });
+
+    document.getElementById('btnModeExam').addEventListener('click', () => {
+      if (state.mode === 'exam') return;
+      state.mode = 'exam';
+      saveState();
+      renderAll();
+      showToast('Switched to Exam Mode — press Play on the timer when ready');
+    });
+
+    document.getElementById('btnTimerToggle').addEventListener('click', () => {
+      if (timerRunning) pauseTimer();
+      else startTimer();
+    });
+
+    document.getElementById('btnTimerReset').addEventListener('click', resetTimer);
+
+    document.getElementById('btnSubmitOrSummary').addEventListener('click', () => {
+      if (state.mode === 'practice' || state.submitted) {
+        openResultsModal();
+      } else {
+        const unanswered = QUESTIONS.length - Object.keys(state.answers).length;
+        const msg = unanswered > 0
+          ? `You still have ${unanswered} unanswered question(s). Are you sure you want to submit your paper and view your score?`
+          : 'You have answered all 74 questions. Ready to submit your paper and view your results?';
+        openConfirmModal('Submit Examination Paper?', msg, 'Submit Paper', 'bg-emerald-600 hover:bg-emerald-700', submitExamPaper);
+      }
+    });
+
+    document.getElementById('btnResetPaper').addEventListener('click', () => {
+      openConfirmModal(
+        'Reset Entire Paper?',
+        'This will clear all your answers, flags, submission status, and reset the 60:00 timer. This action cannot be undone.',
+        'Reset Paper',
+        'bg-rose-600 hover:bg-rose-700',
+        () => {
+          pauseTimer();
+          state = {
+            mode: state.mode,
+            activeTab: 'all',
+            filter: 'all',
+            answers: {},
+            flags: {},
+            submitted: false,
+            timeLeft: DEFAULT_TIME,
+            retryMissedIds: null
+          };
+          saveState();
+          renderAll();
+          showToast('Paper has been reset');
+        }
+      );
+    });
+
+    document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirmModal);
+    document.getElementById('btnConfirmOk').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
+    document.getElementById('btnCloseResults').addEventListener('click', closeResultsModal);
+    document.getElementById('btnReviewPaper').addEventListener('click', closeResultsModal);
+
+    document.getElementById('btnRetryMissed').addEventListener('click', () => {
+      const missedIds = QUESTIONS.filter(q => state.answers[q.id] !== q.answer).map(q => q.id);
+      if (missedIds.length === 0) return;
+      missedIds.forEach(id => delete state.answers[id]);
+      state.retryMissedIds = missedIds;
+      state.activeTab = 'all';
+      state.filter = 'all';
+      state.mode = 'practice';
+      state.submitted = false;
+      saveState();
+      closeResultsModal();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Retrying ${missedIds.length} missed question(s) in Practice Mode`);
+    });
+
+    document.getElementById('btnExitRetryMissed').addEventListener('click', () => {
+      state.retryMissedIds = null;
+      saveState();
+      renderAll();
+      showToast('Showing all 74 questions');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnClearFilter').addEventListener('click', () => {
+      state.filter = 'all';
+      state.activeTab = 'all';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btnMobileNav').addEventListener('click', openMobileNav);
+    document.getElementById('btnCloseMobileNav').addEventListener('click', closeMobileNav);
+    document.getElementById('mobileNavBackdrop').addEventListener('click', closeMobileNav);
+
+    // ==================== INITIALIZE ====================
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
