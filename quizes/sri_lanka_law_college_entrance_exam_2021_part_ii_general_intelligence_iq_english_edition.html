@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka Law College Entrance Exam 2021 — Part II: General Intelligence (IQ) (English Edition)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & LIGHT / DARK THEME VARIABLES (100% Self-Contained)
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --primary-soft-text: #1e40af;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fda4af;
+      --danger-text: #9f1239;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-soft-text: #93c5fd;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: #065f46;
+      --success-text: #6ee7b7;
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: #881337;
+      --danger-text: #fda4af;
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-border: #92400e;
+      --warn-text: #fcd34d;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       2. HEADER & CONTROLS
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner { padding: 12px 0; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill-primary { background: var(--primary-soft); color: var(--primary-soft-text); }
+    .pill-green { background: var(--success-soft); color: var(--success-text); border: 1px solid var(--success-border); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+    .brand-title { font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+    }
+
+    .timer-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .timer-urgent { color: var(--danger) !important; animation: pulseUrgent 1s ease-in-out infinite; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-sm { padding: 4px 9px; font-size: 0.72rem; border-radius: 8px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { filter: brightness(0.92); }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-warn:hover { filter: brightness(0.92); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
+    .btn-ghost { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .select-input {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+    /* =========================================================================
+       3. MAIN WORKSPACE & ANALYTICS DASHBOARD
+       ========================================================================= */
+    .main-wrap { padding: 20px 0 48px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analytics-card { padding: 18px 20px; margin-bottom: 20px; }
+    .analytics-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 2px; }
+
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      margin-top: 6px;
+    }
+    .chart-label {
+      width: 148px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chart-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .chart-stat {
+      width: 68px;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .drill-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .nav-panel { position: sticky; top: 158px; overflow: hidden; }
+    .nav-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-body { padding: 12px; }
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .nav-item {
+      height: 32px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: transform 0.12s ease;
+    }
+    .nav-item:hover { transform: scale(1.06); }
+    .nav-item.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-item.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-item.incorrect { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-item.flagged { box-shadow: 0 0 0 2px var(--warn); }
+    .nav-item.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    /* =========================================================================
+       4. CONTEXT / PUZZLE CARDS & INTERACTIVE 9x9 SUDOKU
+       ========================================================================= */
+    .context-card {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .context-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .context-body {
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+    .context-body ul {
+      margin-top: 8px;
+      padding-left: 18px;
+    }
+    .context-body li { margin-bottom: 4px; }
+
+    .sudoku-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sudoku-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 36px);
+      grid-template-rows: repeat(9, 36px);
+      border: 3px solid var(--text);
+      background: var(--text);
+      gap: 1px;
+    }
+    .s-cell {
+      width: 36px;
+      height: 36px;
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      position: relative;
+    }
+    .s-cell.b-right { border-right: 2px solid var(--text); }
+    .s-cell.b-bottom { border-bottom: 2px solid var(--text); }
+    .s-cell.clue { background: var(--surface-alt); font-weight: 800; }
+    .s-cell.target-cell {
+      background: var(--warn-soft);
+      color: var(--warn-text);
+      font-weight: 900;
+    }
+    .s-cell input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      outline: none;
+    }
+    .s-cell.target-cell input {
+      color: var(--warn-text);
+      font-weight: 900;
+    }
+    .s-cell .target-tag {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: 0.56rem;
+      font-weight: 900;
+      color: var(--warn-text);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       5. QUESTION CARD, OPTIONS & VISUAL SVG CARDS
+       ========================================================================= */
+    .q-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .q-card {
+      padding: 20px 22px;
+      transition: border-color 0.2s ease;
+    }
+    .q-card.card-correct { border-color: var(--success-border); }
+    .q-card.card-wrong { border-color: var(--danger-border); }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .q-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tag-num {
+      background: var(--text);
+      color: var(--surface);
+      padding: 3px 10px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .tag-sec {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .flag-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .flag-btn.flagged {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .q-text {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .quant-box {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .quant-col {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .quant-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .svg-prompt-wrap {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .mcq-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .mcq-opt.visual-opt {
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12px;
+    }
+    .mcq-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mcq-opt.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .mcq-opt.visual-opt.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .mcq-opt.selected .mcq-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .mcq-opt.opt-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+    .mcq-opt.visual-opt.opt-correct {
+      background: #ecfdf5;
+      border-color: var(--success);
+      box-shadow: 0 0 0 2px var(--success);
+    }
+    .mcq-opt.opt-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+    .mcq-opt.visual-opt.opt-wrong {
+      background: #fff1f2;
+      border-color: var(--danger);
+      box-shadow: 0 0 0 2px var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .feedback-box.fb-correct {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+    .feedback-box.fb-wrong {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .q-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Review List inside Results Dashboard */
+    .review-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .review-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+    }
+
+    /* =========================================================================
+       6. MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-title { font-size: 1.05rem; font-weight: 800; }
+    .modal-msg { margin-top: 8px; font-size: 0.85rem; color: var(--text-muted); white-space: pre-line; line-height: 1.55; }
+    .modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    /* =========================================================================
+       7. RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .nav-panel { position: static; }
+      .nav-grid { grid-template-columns: repeat(10, 1fr); max-height: 200px; }
+    }
+    @media (max-width: 640px) {
+      .mcq-grid, .quant-box { grid-template-columns: 1fr; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); }
+      .sudoku-grid { grid-template-columns: repeat(9, 30px); grid-template-rows: repeat(9, 30px); }
+      .s-cell { width: 30px; height: 30px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="pill-badge pill-primary">SLLC 2021 Past Paper · Part II</span>
+            <span id="liveScoreBadge" class="pill-badge pill-green">Answered: 0 / 50</span>
+          </div>
+          <h1 class="brand-title">Sri Lanka Law College Entrance Exam 2021 — Part II: General Intelligence (IQ) (English Edition)</h1>
+          <p class="brand-sub">50 Questions • 60 Minutes • No Calculator • Complete Step-by-Step Solutions</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="segmented" role="group" aria-label="Study Mode">
+            <button id="btnModePractice" type="button" class="seg-btn">Practice Mode</button>
+            <button id="btnModeExam" type="button" class="seg-btn">Exam Mode</button>
+          </div>
+
+          <div class="timer-pill">
+            <span>⏱</span>
+            <span id="timerDisplay" class="timer-value">60:00</span>
+            <button id="btnTimerToggle" type="button" class="btn btn-primary btn-sm">Start</button>
+            <button id="btnTimerReset" type="button" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+
+          <button id="btnSubmitExam" type="button" class="btn btn-success">Submit Exam</button>
+          <button id="btnThemeToggle" type="button" class="btn btn-ghost" aria-label="Toggle Theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="headerProgressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group">
+          <label for="sectionSelect" style="font-size:0.74rem;font-weight:700;color:var(--text-muted);">Section:</label>
+          <select id="sectionSelect" class="select-input"></select>
+        </div>
+        <div class="pill-group">
+          <div id="statusPills" class="pill-group"></div>
+          <button id="btnResetProgress" type="button" class="btn btn-danger-soft">Reset All</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Results Dashboard (shown in Practice Mode summary or after Exam Submit) -->
+    <section id="resultsSection" class="card analytics-card hidden">
+      <div class="analytics-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="font-size:1.05rem;font-weight:800;">📊 Examination Results &amp; Section Analytics</h2>
+            <span id="benchmarkBadge" class="pill-badge pill-primary">Target: Pass 50%+ · Competitive 70%+</span>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">
+            Review your section-by-section accuracy below or drill only the questions you missed.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnRetryMissed" type="button" class="btn btn-warn">🎯 Retry Missed Questions Only</button>
+          <button id="btnExitRetryMissed" type="button" class="btn btn-ghost hidden">← Show All Questions</button>
+          <button id="btnToggleReviewList" type="button" class="btn btn-ghost">📋 Toggle Full Review List</button>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Score</div>
+            <div id="kpiScore" class="kpi-val">0 / 50</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Percentage</div>
+            <div id="kpiPercent" class="kpi-val">0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="kpiAnswered" class="kpi-val">0 / 50</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div style="display:flex;justify-content:space-between;font-size:0.74rem;font-weight:700;">
+            <span>Section-by-Section Accuracy</span>
+            <span id="kpiMissedCount" style="color:var(--danger);">0 Missed</span>
+          </div>
+          <div id="sectionChart"></div>
+        </div>
+      </div>
+
+      <div id="fullReviewList" class="review-list hidden"></div>
+    </section>
+
+    <!-- Retry Missed Banner -->
+    <div id="retryBanner" class="drill-banner hidden">
+      <span>🎯 <strong>Drill Mode Active:</strong> Practicing only your missed questions.</span>
+      <button id="btnBannerExitRetry" type="button" class="btn btn-ghost btn-sm">Exit Drill</button>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Collapsible 1–50 Navigator -->
+      <aside class="card nav-panel">
+        <button id="navCollapseBtn" type="button" class="nav-toggle-btn">
+          <span>🧭 Question Navigator (1–50)</span>
+          <span id="navCollapseIcon">▼</span>
+        </button>
+        <div id="navBody" class="nav-body">
+          <div class="nav-legend">
+            <span class="legend-item"><span class="dot" style="background:var(--primary)"></span>Answered</span>
+            <span class="legend-item"><span class="dot" style="background:var(--success)"></span>Correct</span>
+            <span class="legend-item"><span class="dot" style="background:var(--danger)"></span>Wrong</span>
+            <span class="legend-item"><span class="dot" style="background:var(--warn)"></span>Flagged</span>
+          </div>
+          <div id="navigatorGrid" class="nav-grid"></div>
+          <div style="margin-top:10px;font-size:0.68rem;color:var(--text-muted);line-height:1.4;">
+            Shortcuts: <strong>1–4 / A–D</strong> pick · <strong>N / →</strong> next · <strong>P / ←</strong> prev · <strong>F</strong> flag
+          </div>
+        </div>
+      </aside>
+
+      <!-- Active Question Area -->
+      <section>
+        <div class="q-nav-bar">
+          <span id="filteredMetaLabel">Question 1 of 50</span>
+          <span id="modeHintLabel" style="color:var(--primary);font-weight:600;">Practice Mode: Instant feedback &amp; step-by-step solutions</span>
+        </div>
+
+        <!-- Pinned / Collapsible Context Card for Grouped Puzzles (Q26–Q45) -->
+        <div id="contextCardContainer"></div>
+
+        <!-- Active Question Card -->
+        <div id="questionCardContainer"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">Confirm Action</h3>
+      <p id="modalMessage" class="modal-msg"></p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="modalConfirmBtn" type="button" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastBox" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. INLINE SVG GENERATORS FOR VISUAL & SPATIAL REASONING (Q46–Q50)
+    // =========================================================================
+    function svgQ46Grid(cells, showMirror = false) {
+      const cellW = 44, cellH = 44, pad = 6;
+      const w = cellW * 3 + pad * 2;
+      const h = cellH * 2 + pad * 2 + (showMirror ? 18 : 0);
+      let items = '';
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 3; c++) {
+          const x = pad + c * cellW;
+          const y = pad + r * cellH;
+          items += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>`;
+          const sym = cells[r][c];
+          const cx = x + cellW / 2, cy = y + cellH / 2;
+          if (sym === 'tri-up') {
+            items += `<polygon points="${cx},${y + 8} ${x + 8},${y + cellH - 8} ${x + cellW - 8},${y + cellH - 8}" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>`;
+          } else if (sym === 'tri-down') {
+            items += `<polygon points="${cx},${y + cellH - 8} ${x + 8},${y + 8} ${x + cellW - 8},${y + 8}" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>`;
+          } else if (sym === 'square') {
+            items += `<rect x="${x + 9}" y="${y + 9}" width="${cellW - 18}" height="${cellH - 18}" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>`;
+          } else if (sym === 'arrow-down') {
+            items += `<polygon points="${cx - 5},${y + 8} ${cx + 5},${y + 8} ${cx + 5},${cy + 2} ${cx + 10},${cy + 2} ${cx},${y + cellH - 7} ${cx - 10},${cy + 2} ${cx - 5},${cy + 2}" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>`;
+          } else if (sym === 'arrow-up') {
+            items += `<polygon points="${cx - 5},${y + cellH - 8} ${cx + 5},${y + cellH - 8} ${cx + 5},${cy - 2} ${cx + 10},${cy - 2} ${cx},${y + 7} ${cx - 10},${cy - 2} ${cx - 5},${cy - 2}" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>`;
+          } else if (sym === 'L-up') {
+            items += `<path d="M${x + 8},${y + 34} L${x + 26},${y + 34} L${x + 26},${y + 18} L${x + 32},${y + 18} L${x + 22},${y + 7} L${x + 12},${y + 18} L${x + 18},${y + 18} L${x + 18},${y + 26} L${x + 8},${y + 26} Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>`;
+          } else if (sym === 'L-down') {
+            items += `<path d="M${x + 8},${y + 10} L${x + 26},${y + 10} L${x + 26},${y + 26} L${x + 32},${y + 26} L${x + 22},${y + 37} L${x + 12},${y + 26} L${x + 18},${y + 26} L${x + 18},${y + 18} L${x + 8},${y + 18} Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>`;
+          }
+        }
+      }
+      if (showMirror) {
+        const my = pad + cellH * 2 + 6;
+        items += `<line x1="2" y1="${my}" x2="${w - 2}" y2="${my}" stroke="#0f172a" stroke-width="2"/>`;
+        for (let hx = 6; hx < w - 4; hx += 8) {
+          items += `<line x1="${hx}" y1="${my}" x2="${hx - 5}" y2="${my + 8}" stroke="#475569" stroke-width="1.2"/>`;
+        }
+      }
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${items}</svg>`;
+    }
+
+    function svgQ47Circle(top, right, bottom, left) {
+      const drawSym = (cx, cy, type) => {
+        let s = `<circle cx="${cx}" cy="${cy}" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>`;
+        if (type === 'x') {
+          s += `<line x1="${cx - 7}" y1="${cy - 7}" x2="${cx + 7}" y2="${cy + 7}" stroke="#0f172a" stroke-width="2"/>`;
+          s += `<line x1="${cx + 7}" y1="${cy - 7}" x2="${cx - 7}" y2="${cy + 7}" stroke="#0f172a" stroke-width="2"/>`;
+        } else if (type === '+') {
+          s += `<line x1="${cx}" y1="${cy - 8}" x2="${cx}" y2="${cy + 8}" stroke="#0f172a" stroke-width="2"/>`;
+          s += `<line x1="${cx - 8}" y1="${cy}" x2="${cx + 8}" y2="${cy}" stroke="#0f172a" stroke-width="2"/>`;
+        } else if (type === 'dot') {
+          s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#0f172a"/>`;
+        } else if (type.startsWith('arr-')) {
+          const degMap = { 'arr-NE': -45, 'arr-SW': 135, 'arr-NW': -135, 'arr-SE': 45 };
+          const deg = degMap[type] || 0;
+          s += `<g transform="translate(${cx},${cy}) rotate(${deg})">
+                  <line x1="-8" y1="0" x2="6" y2="0" stroke="#0f172a" stroke-width="2"/>
+                  <polygon points="8,0 2,-4.5 2,4.5" fill="#0f172a"/>
+                </g>`;
+        }
+        return s;
+      };
+      return `<svg width="116" height="116" viewBox="0 0 116 116" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="58" cy="58" r="52" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <line x1="21" y1="21" x2="95" y2="95" stroke="#475569" stroke-width="1.4"/>
+        <line x1="95" y1="21" x2="21" y2="95" stroke="#475569" stroke-width="1.4"/>
+        ${drawSym(58, 25, top)}
+        ${drawSym(91, 58, right)}
+        ${drawSym(58, 91, bottom)}
+        ${drawSym(25, 58, left)}
+      </svg>`;
+    }
+
+    function svgQ48Diamond(top, right, bottom, left) {
+      const drawSym = (cx, cy, type) => {
+        if (type === 'dot') {
+          return `<circle cx="${cx}" cy="${cy}" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                  <circle cx="${cx}" cy="${cy}" r="3.8" fill="#0f172a"/>`;
+        }
+        if (type === 'ring') {
+          return `<circle cx="${cx}" cy="${cy}" r="14" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+                  <circle cx="${cx}" cy="${cy}" r="5.5" fill="#ffffff" stroke="#9a3412" stroke-width="1.2"/>`;
+        }
+        if (type === 'c-vert' || type === 'c-horiz') {
+          const rot = type === 'c-horiz' ? 90 : 0;
+          return `<circle cx="${cx}" cy="${cy}" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>
+                  <g transform="translate(${cx},${cy}) rotate(${rot})">
+                    <line x1="0" y1="-9" x2="0" y2="9" stroke="#0f172a" stroke-width="2"/>
+                    <polygon points="0,-11 -3.8,-6 3.8,-6" fill="#0f172a"/>
+                    <polygon points="0,11 -3.8,6 3.8,6" fill="#0f172a"/>
+                  </g>`;
+        }
+        if (type === 'l-nesw' || type === 'l-nwse') {
+          const rot = type === 'l-nesw' ? -45 : 45;
+          return `<g transform="translate(${cx},${cy}) rotate(${rot})">
+                    <line x1="-11" y1="0" x2="11" y2="0" stroke="#0f172a" stroke-width="2.2"/>
+                    <polygon points="-13,0 -8,-4 -8,4" fill="#0f172a"/>
+                    <polygon points="13,0 8,-4 8,4" fill="#0f172a"/>
+                  </g>`;
+        }
+        return '';
+      };
+      return `<svg width="124" height="124" viewBox="0 0 124 124" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="62,6 118,62 62,118 6,62" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <line x1="34" y1="34" x2="90" y2="90" stroke="#475569" stroke-width="1.4"/>
+        <line x1="90" y1="34" x2="34" y2="90" stroke="#475569" stroke-width="1.4"/>
+        ${drawSym(62, 34, top)}
+        ${drawSym(90, 62, right)}
+        ${drawSym(62, 90, bottom)}
+        ${drawSym(34, 62, left)}
+      </svg>`;
+    }
+
+    function svgQ49Grid(mat) {
+      const sz = 24, pad = 4;
+      const total = sz * 4 + pad * 2;
+      let rects = '';
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const fill = mat[r][c] ? '#0ea5e9' : '#ffffff';
+          rects += `<rect x="${pad + c * sz}" y="${pad + r * sz}" width="${sz}" height="${sz}" fill="${fill}" stroke="#1e293b" stroke-width="1.4"/>`;
+        }
+      }
+      return `<svg width="${total}" height="${total}" viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+
+    function svgQ50Net() {
+      const s = 38;
+      const drawFace = (x, y, type) => {
+        const cx = x + s / 2, cy = y + s / 2;
+        let out = `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>`;
+        if (type === 'half-pink') {
+          out += `<circle cx="${cx}" cy="${cy}" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>`;
+          out += `<path d="M${cx - 13},${cy} A13,13 0 0,1 ${cx + 13},${cy} Z" fill="#ec4899" stroke="#0f172a" stroke-width="1.2"/>`;
+        } else if (type === 'green-arrow') {
+          out += `<polygon points="${cx},${y + 5} ${cx + 9},${y + 15} ${cx + 4},${y + 15} ${cx + 4},${y + 33} ${cx - 4},${y + 33} ${cx - 4},${y + 15} ${cx - 9},${y + 15}" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/>`;
+        } else if (type === 'yellow-tri') {
+          out += `<circle cx="${cx}" cy="${cy}" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>`;
+          out += `<polygon points="${cx},${cy - 10} ${cx - 10},${cy + 7} ${cx + 10},${cy + 7}" fill="#facc15" stroke="#854d0e" stroke-width="1.3"/>`;
+        } else if (type === 'cross') {
+          out += `<circle cx="${cx}" cy="${cy}" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>`;
+          out += `<line x1="${cx - 9}" y1="${cy - 9}" x2="${cx + 9}" y2="${cy + 9}" stroke="#0f172a" stroke-width="1.6"/>`;
+          out += `<line x1="${cx + 9}" y1="${cy - 9}" x2="${cx - 9}" y2="${cy + 9}" stroke="#0f172a" stroke-width="1.6"/>`;
+        } else if (type === 'green-ring') {
+          out += `<circle cx="${cx}" cy="${cy}" r="13" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/>`;
+          out += `<circle cx="${cx}" cy="${cy}" r="5" fill="#ffffff" stroke="#14532d" stroke-width="1.2"/>`;
+        } else if (type === 'blue-dot') {
+          out += `<circle cx="${cx}" cy="${cy}" r="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>`;
+          out += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.2"/>`;
+        }
+        return out;
+      };
+      return `<svg width="130" height="164" viewBox="0 0 130 164" xmlns="http://www.w3.org/2000/svg">
+        ${drawFace(46, 6, 'half-pink')}
+        ${drawFace(8, 44, 'yellow-tri')}
+        ${drawFace(46, 44, 'green-arrow')}
+        ${drawFace(84, 44, 'cross')}
+        ${drawFace(46, 82, 'green-ring')}
+        ${drawFace(46, 120, 'blue-dot')}
+      </svg>`;
+    }
+
+    function svgQ50Cube(front, top, right) {
+      const symFront = (t) => {
+        if (t === 'green-ring') return `<circle cx="40" cy="68" r="16" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><circle cx="40" cy="68" r="6" fill="#ffffff" stroke="#14532d" stroke-width="1.2"/>`;
+        if (t === 'yellow-tri') return `<circle cx="40" cy="68" r="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/><polygon points="40,55 29,76 51,76" fill="#facc15" stroke="#854d0e" stroke-width="1.3"/>`;
+        return '';
+      };
+      const symTop = (t) => {
+        if (t === 'yellow-tri') return `<ellipse cx="56" cy="27" rx="16" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/><polygon points="56,20 45,31 67,31" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>`;
+        if (t === 'half-pink') return `<ellipse cx="56" cy="27" rx="16" ry="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/><path d="M40,27 A16,9 0 0,1 72,27 Z" fill="#ec4899" stroke="#0f172a" stroke-width="1.2"/>`;
+        if (t === 'green-arrow') return `<polygon points="62,21 50,24 54,26 44,33 50,35 60,28 65,30" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>`;
+        return '';
+      };
+      const symRight = (t) => {
+        if (t === 'cross') return `<ellipse cx="86" cy="54" rx="10" ry="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/><line x1="79" y1="43" x2="93" y2="65" stroke="#0f172a" stroke-width="1.5"/><line x1="93" y1="43" x2="79" y2="65" stroke="#0f172a" stroke-width="1.5"/>`;
+        if (t === 'blue-dot') return `<ellipse cx="86" cy="54" rx="10" ry="16" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/><circle cx="86" cy="54" r="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.2"/>`;
+        return '';
+      };
+      return `<svg width="112" height="104" viewBox="0 0 112 104" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="14,42 42,14 98,14 70,42" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+        <polygon points="70,42 98,14 98,70 70,98" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="14" y="42" width="56" height="56" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+        ${symTop(top)}
+        ${symFront(front)}
+        ${symRight(right)}
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 2. COMPLETE 50-QUESTION DATASET & PUZZLE CONTEXTS
+    // =========================================================================
+    const SECTIONS = [
+      'All Sections (50)',
+      'Section 1: Verbal Analogies (Q1–Q5)',
+      'Section 2: Arithmetic & Word Problems (Q6–Q15)',
+      'Section 3: Quantitative Comparison (Q16–Q20)',
+      'Section 4: Alphanumeric Patterns (Q21–Q25)',
+      'Section 5: Sudoku Logic Grid (Q26–Q30)',
+      'Section 6: Office Logic Puzzle (Q31–Q35)',
+      'Section 7: Family Logic Puzzle (Q36–Q40)',
+      'Section 8: Exam Grades Logic (Q41–Q45)',
+      'Section 9: Visual & Spatial Reasoning (Q46–Q50)',
+    ];
+
+    const SUDOKU_INITIAL = [
+      [5, 3, 0, 0, 7, 'C', 0, 0, 0],
+      [6, 0, 0, 1, 9, 5, 0, 0, 0],
+      [0, 'A', 8, 0, 0, 0, 0, 6, 0],
+      [8, 0, 0, 0, 6, 0, 0, 0, 3],
+      [4, 0, 0, 8, 0, 3, 'D', 0, 1],
+      [7, 0, 0, 0, 2, 0, 0, 0, 6],
+      [0, 6, 0, 'E', 0, 0, 2, 8, 0],
+      [0, 0, 0, 'B', 1, 9, 0, 0, 5],
+      [0, 0, 0, 0, 8, 0, 0, 7, 9],
+    ];
+
+    const CONTEXTS = {
+      sudoku: {
+        title: '🧩 Reference Puzzle (Q26–Q30): Interactive 9×9 Sudoku Grid',
+        html: `<p>Fill each row, column, and 3×3 box with digits <strong>1–9</strong> without repetition. Cells <strong>A, B, C, D, E</strong> are highlighted in gold. Click any empty cell to type scratchpad digits.</p>`,
+        isSudoku: true,
+      },
+      office: {
+        title: '🏢 Reference Puzzle (Q31–Q35): Office Branches & Transport',
+        html: `<p>Five employees <strong>P, Q, R, S, and T</strong> work in five branches (<em>Establishments, Pensions, Finance, Audit, IT</em>) and commute using five different modes (<em>Car, Van, Bus, Train, Motorcycle</em>), not necessarily in that order:</p>
+          <ul>
+            <li>The Establishments employee does <strong>NOT</strong> use a Motorcycle.</li>
+            <li>The IT employee does <strong>NOT</strong> use a Train.</li>
+            <li><strong>R</strong> commutes by Motorcycle.</li>
+            <li><strong>S</strong> works in the IT branch.</li>
+            <li>The Establishments employee commutes by Car; the Train commuter works in Audit.</li>
+            <li><strong>P</strong> works in Finance and commutes by Van.</li>
+            <li><strong>T</strong> does <strong>NOT</strong> work in Audit.</li>
+          </ul>`,
+      },
+      family: {
+        title: '👨‍👩‍👧‍👦 Reference Puzzle (Q36–Q40): Family & Beverage Preferences',
+        html: `<p>A family of five (<strong>P, Q, R, S, T</strong>) consists of <em>Father, Mother, Elder Son, Daughter, and Younger Son</em> (not in order):</p>
+          <ul>
+            <li><strong>P, R, and the Daughter</strong> prefer Tea over Coffee.</li>
+            <li><strong>Q and the Mother</strong> prefer Coffee over Tea.</li>
+            <li>Among the <strong>Younger Son, S, and P</strong>, two prefer Coffee over Tea.</li>
+            <li>The <strong>Elder Son and R</strong> like to watch cricket matches together.</li>
+          </ul>`,
+      },
+      grades: {
+        title: '🎓 Reference Puzzle (Q41–Q45): Examination Grades Logic',
+        html: `<p>Four Law College Entrance candidates (<strong>Amal, Vimal, Cyril, Dayal</strong>) sat for <em>Economics, Geography, History, and O/L English</em>. Each candidate received exactly one <strong>A, B, C, and S</strong> across the four subjects, and each subject has exactly one <strong>A, B, C, and S</strong>:</p>
+          <ul>
+            <li><strong>Amal</strong> got <strong>A</strong> in Economics and <strong>C</strong> in O/L English.</li>
+            <li><strong>Vimal</strong> got <strong>A</strong> in History and <strong>B</strong> in O/L English.</li>
+            <li><strong>Cyril</strong> got <strong>C</strong> in History and <strong>B</strong> in Economics.</li>
+            <li><strong>Dayal</strong> got <strong>S</strong> in History.</li>
+          </ul>`,
+      },
+    };
+
+    const QC_OPTS = [
+      '(A) Quantity I is greater than Quantity II',
+      '(B) Quantity II is greater than Quantity I',
+      '(C) Quantity I and Quantity II are equal',
+      '(D) Cannot be determined from the given information',
+    ];
+
+    const QUESTIONS = [
+      // Section 1: Verbal Analogies (Q1-Q5)
+      { id: 1, sec: SECTIONS[1], q: 'Select the option that shares the same relationship as:\nSeed : Sapling : Tree', opts: ['Embryo : Child : Adult', 'Son : Father : Grandfather', 'Ice : Water : Steam', 'Past : Present : Future'], ans: 0, exp: 'Seed → Sapling → Tree represents sequential biological growth stages of a single living organism, matching Embryo → Child → Adult.' },
+      { id: 2, sec: SECTIONS[1], q: 'Select the option that shares the same relationship as:\nGood : Bad : Best', opts: ['Wet : Dry : Cold', 'Neutron : Electron : Proton', 'Up : Down : Height', 'Strong : Weak : Powerful'], ans: 3, exp: 'The pattern is Positive quality : Antonym : Intensified/superlative form of the first word (Good : Bad : Best :: Strong : Weak : Powerful).' },
+      { id: 3, sec: SECTIONS[1], q: 'Select the option that shares the same relationship as:\nPrice : Supply : Demand', opts: ['Rain : Flood : Water', 'Capacity : Volume : Space', 'Efficiency : Productivity : Waste', 'Speed : Distance : Time'], ans: 3, exp: 'Price is a quantitative variable determined by the relationship between Supply and Demand, just as Speed is determined by Distance and Time (Speed = Distance / Time).' },
+      { id: 4, sec: SECTIONS[1], q: 'Select the option that shares the same relationship as:\nDoctor : Patient : Treatment', opts: ['Teacher : Student : Syllabus', 'Consumer : Trader : Transaction', 'Judge : Lawyer : Verdict', 'Leader : Follower : Governance'], ans: 0, exp: 'Follows the exact Provider : Recipient : Institutional medium/service structure (Doctor → Patient → Treatment :: Teacher → Student → Syllabus). Note: Option 2 reverses the provider/recipient order.' },
+      { id: 5, sec: SECTIONS[1], q: 'Select the option that shares the same relationship as:\nTailor : Cloth : Garment', opts: ['Carpenter : Wood : Furniture', 'Barber : Scissors : Hair', 'Farmer : Land : Harvest', 'Musician : Lyrics : Song'], ans: 0, exp: 'Craftsman : Raw Material : Finished Product (Tailor uses Cloth to make a Garment; Carpenter uses Wood to make Furniture).' },
+
+      // Section 2: Arithmetic & Word Problems (Q6-Q15)
+      { id: 6, sec: SECTIONS[2], q: 'A certain number leaves a remainder of 11 when divided by 13, and a remainder of 16 when divided by 17. Which of the following is that number?', opts: ['37', '50', '63', '67'], ans: 1, exp: '50 ÷ 13 = 3 remainder 11; 50 ÷ 17 = 2 remainder 16.' },
+      { id: 7, sec: SECTIONS[2], q: 'An express train travelling at a speed of 80 km/h passes a man standing on a railway platform in 9 seconds. What is the length of the train in metres?', opts: ['120', '160', '200', '240'], ans: 2, exp: 'Convert speed to m/s: 80 × (5/18) = 200/9 m/s. Length = Speed × Time = (200/9) × 9 = 200 metres.' },
+      { id: 8, sec: SECTIONS[2], q: 'On a certain day at a school, at the end of Period 1, 10 students from Class A moved to Class B, making the number of students in both classes equal. At the end of Period 2, 20 students from Class B moved to Class A, making the number of students in Class A twice that of Class B. How many students were in Class A during Period 1?', opts: ['60', '70', '80', '90'], ans: 1, exp: 'Let x be the equal count after Period 1 (so initial A = x + 10). After Period 2: x + 20 = 2(x - 20) → x + 20 = 2x - 40 → x = 60. Thus initial Class A = 60 + 10 = 70.' },
+      { id: 9, sec: SECTIONS[2], q: 'A factory has two machines: a new one and an old one. The new machine takes 30 hours to complete a job, while the old machine takes 60 hours. To speed up the job, the manager operates both machines simultaneously. What percentage of the job will be completed in 10 hours?', opts: ['40%', '50%', '55%', '60%'], ans: 1, exp: 'Combined hourly rate = 1/30 + 1/60 = 3/60 = 1/20 of the job per hour. In 10 hours: 10 × (1/20) = 1/2 = 50%.' },
+      { id: 10, sec: SECTIONS[2], q: 'For any two integers, the symbol ⊕ denotes subtracting the second number from the first (a ⊕ b = a − b), and the symbol ⊗ denotes twice the product of the two numbers (a ⊗ b = 2ab). What is the value of 1 ⊕ [(-2) ⊗ 3]?', opts: ['-13', '-11', '11', '13'], ans: 3, exp: 'First evaluate brackets: (-2) ⊗ 3 = 2 × (-2) × 3 = -12. Then 1 ⊕ (-12) = 1 - (-12) = 1 + 12 = 13.' },
+      { id: 11, sec: SECTIONS[2], q: "When Nishika was born, her father was 29 years old. When her younger brother (who is 3 years younger than Nishika) was born, her mother was 31 years old. What is the age difference between Nishika's parents in years?", opts: ['0', '1', '2', '3'], ans: 1, exp: "When Nishika's brother was born (3 years later), her father was 29 + 3 = 32 years old, while her mother was 31. Age difference = 32 - 31 = 1 year." },
+      { id: 12, sec: SECTIONS[2], q: 'Mrs. Perera deposited Rs. 500,000 in a savings account paying 3.5% simple interest per annum. How many years will it take for her to earn Rs. 35,000 in interest?', opts: ['2', '3', '4', '5'], ans: 0, exp: 'Annual interest = 500,000 × 3.5% = Rs. 17,500. Time = 35,000 / 17,500 = 2 years.' },
+      { id: 13, sec: SECTIONS[2], q: 'In a group of undergraduate students, one-third are younger than 19 years. The number of students older than 19 is 20% of the 50 students who are exactly 19 years old. What is the total number of students in the group?', opts: ['80', '90', '100', '120'], ans: 1, exp: 'Students aged 19 = 50. Students older than 19 = 20% of 50 = 10. Total aged ≥ 19 = 60, which represents 2/3 of the group. Total = 60 × (3/2) = 90.' },
+      { id: 14, sec: SECTIONS[2], q: 'Among 9 siblings in a family, the oldest is 28 years old and the youngest is 3 years old. The average age of the remaining 7 siblings is 1 year less than the average age of all 9 siblings. What is the average age of all 9 siblings (in years)?', opts: ['9', '11', '12', '14'], ans: 2, exp: 'Let the average of all 9 be x. Sum of other 7 = 9x - (28 + 3) = 9x - 31. Also sum of other 7 = 7(x - 1) = 7x - 7. Solving 9x - 31 = 7x - 7 gives 2x = 24 → x = 12.' },
+      { id: 15, sec: SECTIONS[2], q: 'At a polling station during a general election, four parties W, X, Y, and Z received votes in the ratio 8 : 6 : 3 : 1. If Party X received 20,000 more votes than Party Z, how many votes did Party W receive?', opts: ['24,000', '28,000', '30,000', '32,000'], ans: 3, exp: 'Difference between X and Z = 6 - 1 = 5 parts = 20,000 → 1 part = 4,000. Party W = 8 × 4,000 = 32,000 votes.' },
+
+      // Section 3: Quantitative Comparison (Q16-Q20)
+      { id: 16, sec: SECTIONS[3], q: 'Hasan walks at a constant speed of 5 km/h.', q1: 'Distance walked by Hasan in 80 minutes', q2: '6.5 km', opts: QC_OPTS, ans: 0, exp: 'Distance = 5 × (80/60) = 20/3 ≈ 6.67 km, which is greater than 6.5 km (Option A).' },
+      { id: 17, sec: SECTIONS[3], q: "Last month a household's monthly electricity consumption was 160 units. This month, consumption increased by 15%.", q1: "This month's electricity consumption (in units)", q2: '184', opts: QC_OPTS, ans: 2, exp: '160 × 1.15 = 160 + 24 = 184 units. Both quantities are equal (Option C).' },
+      { id: 18, sec: SECTIONS[3], q: 'In a library, the ratio of fiction books to non-fiction books is 6 : 5. The total number of fiction and non-fiction books is 5,500.', q1: 'Number of fiction books', q2: '2,500', opts: QC_OPTS, ans: 0, exp: 'Fiction books = (6/11) × 5,500 = 3,000, which is greater than 2,500 (Option A).' },
+      { id: 19, sec: SECTIONS[3], q: 'x is twice y (x = 2y), z is one-third of x (z = x/3), and x + y + z = 77.', q1: 'z', q2: '14', opts: QC_OPTS, ans: 2, exp: 'Express in terms of x: x + x/2 + x/3 = 77 → (11/6)x = 77 → x = 42. Therefore y = 21 and z = 42/3 = 14. Both quantities are equal (Option C).' },
+      { id: 20, sec: SECTIONS[3], q: 'n is a number that satisfies 4n > 45 and 3n < 42.', q1: 'n', q2: '12', opts: QC_OPTS, ans: 3, exp: '4n > 45 → n > 11.25; 3n < 42 → n < 14. Since n can be 11.5 (< 12), 12 (= 12), or 13 (> 12), the relationship cannot be determined (Option D).' },
+
+      // Section 4: Alphanumeric Patterns (Q21-Q25)
+      { id: 21, sec: SECTIONS[4], q: 'Find the missing term:\nJQR,  KST,  LUV,  ? ,  NYZ', opts: ['MWX', 'WMX', 'MVW', 'MNX'], ans: 0, exp: 'First letter increases by +1 (J, K, L, M, N); the pair of letters advances continuously (QR, ST, UV, WX, YZ) → MWX.' },
+      { id: 22, sec: SECTIONS[4], q: 'Find the missing term:\nC₃OVID,  CO₅VID,  ? ,  COVI₉D,  COVID₁₁', opts: ['CO₇VID', 'COV₆ID', 'COV₇ID', 'COV₈ID'], ans: 2, exp: 'The subscript shifts one letter to the right each step and increases by +2 (odd sequence: 3, 5, 7, 9, 11) → COV₇ID.' },
+      { id: 23, sec: SECTIONS[4], q: 'Find the missing term:\nDYEZF,  GYHZI,  ? ,  MYNZO,  PYQZR,  SYTZU', opts: ['IYJZK', 'JKYZL', 'JYKLZ', 'JYKZL'], ans: 3, exp: 'Letters 2 and 4 stay fixed as Y and Z. Letters 1, 3, and 5 each advance by +3: D→G→J, E→H→K, F→I→L, giving JYKZL.' },
+      { id: 24, sec: SECTIONS[4], q: 'Find the missing term:\nQ9PO,  ? ,  K7JI,  H6GF,  E5DC', opts: ['N8ML', 'N8LM', 'M8NL', 'NM8L'], ans: 0, exp: 'First letter decreases by -3 (Q→N→K→H→E); number decreases by -1 (9→8→7→6→5); last two letters decrease by -3 (PO→ML→JI→GF→DC) → N8ML.' },
+      { id: 25, sec: SECTIONS[4], q: 'Find the missing term:\nYV₄,  X₆W,  WX₈,  V₁₀Y,  ?', opts: ['UZ₁₂', 'UZ₁₁', 'U₁₂Z', 'VZ₁₂'], ans: 0, exp: '1st letter goes backward (-1: Y,X,W,V,U); 2nd letter goes forward (+1: V,W,X,Y,Z); number increases by +2 (4,6,8,10,12); subscript alternates position → UZ₁₂.' },
+
+      // Section 5: Sudoku Logic Grid (Q26-Q30)
+      { id: 26, sec: SECTIONS[5], ctx: 'sudoku', q: 'In the given 9×9 Sudoku grid, what digit does A represent?', opts: ['3', '6', '7', '9'], ans: 3, exp: 'In the top-left 3×3 box, 9 cannot be in Row 2 (9 is at R2C5) and cannot be in Col 1 or Col 3 once placed; checking Col 2 and Box 1 forces A (Row 3, Col 2) = 9.' },
+      { id: 27, sec: SECTIONS[5], ctx: 'sudoku', q: 'In the given 9×9 Sudoku grid, what digit does B represent?', opts: ['2', '3', '4', '5'], ans: 2, exp: 'In Box 8 (bottom-center), 4 is blocked from Col 5 & Col 6 and Row 9, placing B (Row 8, Col 4) = 4.' },
+      { id: 28, sec: SECTIONS[5], ctx: 'sudoku', q: 'In the given 9×9 Sudoku grid, what digit does C represent?', opts: ['1', '5', '6', '8'], ans: 3, exp: 'In Box 2 (top-center), 8 is blocked from Row 3 (8 at R3C3), Col 4 (8 at R5C4), and Col 5 (8 at R9C5), forcing C (Row 1, Col 6) = 8.' },
+      { id: 29, sec: SECTIONS[5], ctx: 'sudoku', q: 'In the given 9×9 Sudoku grid, what digit does D represent?', opts: ['4', '7', '8', '9'], ans: 1, exp: 'In Box 6 (middle-right), 7 is blocked from Row 6 (7 at R6C1) and Col 8 (7 at R9C8), forcing D (Row 5, Col 7) = 7.' },
+      { id: 30, sec: SECTIONS[5], ctx: 'sudoku', q: 'In the given 9×9 Sudoku grid, what digit does E represent?', opts: ['2', '5', '7', '9'], ans: 1, exp: 'In Box 8 (bottom-center), 5 is blocked from Row 8 (5 at R8C9) and Col 6 (5 at R2C6), forcing E (Row 7, Col 4) = 5.' },
+
+      // Section 6: Office Logic Puzzle (Q31-Q35)
+      { id: 31, sec: SECTIONS[6], ctx: 'office', q: 'Q and R work in which branches respectively?', opts: ['Audit and Pensions', 'Pensions and Audit', 'Pensions and Establishments', 'Audit and Establishments'], ans: 0, exp: 'Complete assignment: P=Finance/Van, S=IT/Bus, R=Pensions/Motorcycle, T=Establishments/Car, Q=Audit/Train. Thus Q=Audit, R=Pensions.' },
+      { id: 32, sec: SECTIONS[6], ctx: 'office', q: 'Which statement is correct regarding Q?', opts: ['Q works in Pensions and commutes by Train', 'Q works in Establishments and commutes by Train', 'Q works in Audit and commutes by Train', 'Q works in Audit and commutes by Bus'], ans: 2, exp: 'Q works in Audit and commutes by Train.' },
+      { id: 33, sec: SECTIONS[6], ctx: 'office', q: 'Which statement is correct regarding T?', opts: ['T works in Establishments and commutes by Train', 'T works in Pensions and commutes by Car', 'T works in Audit and commutes by Car', 'T works in Establishments and commutes by Car'], ans: 3, exp: 'Since T ≠ Audit, T must be in Establishments, which pairs with Car.' },
+      { id: 34, sec: SECTIONS[6], ctx: 'office', q: 'R and T work in which branches respectively?', opts: ['Pensions and Audit', 'Pensions and Establishments', 'Establishments and Audit', 'Audit and Establishments'], ans: 1, exp: 'R works in Pensions (Motorcycle) and T works in Establishments (Car).' },
+      { id: 35, sec: SECTIONS[6], ctx: 'office', q: 'Which of the following statements is correct?', opts: ['Q commutes by Train and T commutes by Bus', 'Q commutes by Car and T commutes by Train', 'Q commutes by Train and T commutes by Car', 'Q commutes by Bus and T commutes by Car'], ans: 2, exp: 'Q commutes by Train (Audit) and T commutes by Car (Establishments).' },
+
+      // Section 7: Family Logic Puzzle (Q36-Q40)
+      { id: 36, sec: SECTIONS[7], ctx: 'family', q: 'Who is the Elder Son?', opts: ['P', 'Q', 'R', 'S'], ans: 0, exp: '3 prefer Tea (P, R, Daughter) and 2 prefer Coffee (Q, Mother). Since P prefers Tea, among {Younger Son, S, P} the two Coffee lovers must be Younger Son = Q and Mother = S. Thus Daughter = T. Since Elder Son ≠ R, Elder Son = P and Father = R.' },
+      { id: 37, sec: SECTIONS[7], ctx: 'family', q: 'Who is the Younger Son?', opts: ['P', 'Q', 'R', 'S'], ans: 1, exp: 'Q is the Younger Son (Coffee lover).' },
+      { id: 38, sec: SECTIONS[7], ctx: 'family', q: 'Who is the Mother?', opts: ['Q', 'R', 'S', 'T'], ans: 2, exp: 'S is the Mother (Coffee lover).' },
+      { id: 39, sec: SECTIONS[7], ctx: 'family', q: 'Who is the Father?', opts: ['Q', 'R', 'S', 'T'], ans: 1, exp: 'R is the Father (Tea lover, watches cricket with Elder Son P).' },
+      { id: 40, sec: SECTIONS[7], ctx: 'family', q: 'Which of the following statements is correct?', opts: ['The Father prefers Tea over Coffee', 'The Elder Son prefers Coffee over Tea', 'The Father prefers Coffee over Tea', 'The Younger Son likes to watch cricket matches'], ans: 0, exp: 'Father is R, and R is among the three who prefer Tea over Coffee.' },
+
+      // Section 8: Exam Grades Logic (Q41-Q45)
+      { id: 41, sec: SECTIONS[8], ctx: 'grades', q: 'Who obtained an A grade in O/L English?', opts: ['Amal', 'Vimal', 'Cyril', 'Dayal'], ans: 3, exp: 'Full grid: Amal(Econ A, Geog S, Hist B, Eng C); Vimal(Econ S, Geog C, Hist A, Eng B); Cyril(Econ B, Geog A, Hist C, Eng S); Dayal(Econ C, Geog B, Hist S, Eng A).' },
+      { id: 42, sec: SECTIONS[8], ctx: 'grades', q: 'Who obtained an S grade in Geography?', opts: ['Amal', 'Vimal', 'Cyril', 'Dayal'], ans: 0, exp: 'History column gives Amal = B, leaving Amal with Geography = S.' },
+      { id: 43, sec: SECTIONS[8], ctx: 'grades', q: 'Who obtained a C grade in Economics?', opts: ['Amal', 'Vimal', 'Cyril', 'Dayal'], ans: 3, exp: 'Since Amal has Geog S, Vimal cannot get Geog S, so Vimal gets Econ S and Geog C; therefore Dayal gets Economics C.' },
+      { id: 44, sec: SECTIONS[8], ctx: 'grades', q: 'Which of the following grades did Cyril obtain?', opts: ['A in Geography', 'B in Geography', 'S in Economics', 'A in O/L English'], ans: 0, exp: "Cyril's grades are Econ B, Geog A, Hist C, Eng S." },
+      { id: 45, sec: SECTIONS[8], ctx: 'grades', q: 'Which of the following grades did Vimal obtain?', opts: ['A in Geography', 'B in Geography', 'S in Economics', 'B in Economics'], ans: 2, exp: "Vimal's grades are Econ S, Geog C, Hist A, Eng B." },
+
+      // Section 9: Visual & Spatial Reasoning (Q46-Q50)
+      {
+        id: 46, sec: SECTIONS[9], visual: true,
+        q: 'Which choice shows the mirror image of the given figure across the horizontal mirror line at the bottom?',
+        promptSvg: svgQ46Grid([['', 'L-up', 'arrow-down'], ['tri-up', '', 'square']], true),
+        opts: [
+          svgQ46Grid([['tri-down', '', 'square'], ['', 'L-down', 'arrow-down']]),
+          svgQ46Grid([['tri-up', '', 'square'], ['', 'L-down', 'arrow-up']]),
+          svgQ46Grid([['', 'L-down', 'arrow-up'], ['tri-up', '', 'square']]),
+          svgQ46Grid([['tri-down', '', 'square'], ['', 'L-down', 'arrow-up']]),
+        ],
+        ans: 3,
+        exp: 'Reflecting vertically across the bottom mirror swaps Top and Bottom rows and flips every shape vertically: the upward triangle becomes a downward triangle in Top-Left, the square moves to Top-Right, the L-arrow flips to turn downward in Bottom-Center, and the downward arrow flips to point UP in Bottom-Right.',
+      },
+      {
+        id: 47, sec: SECTIONS[9], visual: true,
+        q: 'Which choice shows a rotation of the given circular figure?',
+        promptSvg: svgQ47Circle('x', 'arr-NE', 'dot', '+'),
+        opts: [
+          svgQ47Circle('arr-NW', 'x', 'dot', '+'),
+          svgQ47Circle('dot', '+', 'x', 'arr-SW'),
+          svgQ47Circle('+', 'dot', 'arr-SE', 'x'),
+          svgQ47Circle('dot', 'arr-NE', 'x', '+'),
+        ],
+        ans: 1,
+        exp: "Rotating the original figure by 180° preserves the clockwise order (× → Arrow → ⊙ → +) and rotates the NE-pointing arrow at 3 o'clock to a SW-pointing arrow at 9 o'clock. All other choices reverse the cyclic order (reflections).",
+      },
+      {
+        id: 48, sec: SECTIONS[9], visual: true,
+        q: 'Which choice shows a rotation of the given diamond figure?',
+        promptSvg: svgQ48Diamond('dot', 'ring', 'c-vert', 'l-nesw'),
+        opts: [
+          svgQ48Diamond('c-vert', 'l-nesw', 'dot', 'ring'),
+          svgQ48Diamond('c-vert', 'ring', 'dot', 'l-nwse'),
+          svgQ48Diamond('c-horiz', 'ring', 'dot', 'l-nwse'),
+          svgQ48Diamond('ring', 'l-nwse', 'c-vert', 'dot'),
+        ],
+        ans: 0,
+        exp: 'Rotating the diamond by 180° preserves the clockwise sequence (⊙ → Orange Ring → Circle-arrow → Loose-arrow) and keeps both double-headed arrows aligned along the same axes (vertical ↕ and diagonal NE–SW).',
+      },
+      {
+        id: 49, sec: SECTIONS[9], visual: true,
+        q: 'Which choice shows a rotation of the given 4×4 grid?',
+        promptSvg: svgQ49Grid([[0,1,1,1],[1,1,1,1],[0,1,1,0],[0,1,0,1]]),
+        opts: [
+          svgQ49Grid([[0,1,1,0],[1,1,1,0],[0,1,1,1],[1,0,1,1]]),
+          svgQ49Grid([[0,0,1,1],[1,1,1,1],[1,1,1,0],[0,1,0,1]]),
+          svgQ49Grid([[0,0,1,0],[1,1,1,1],[0,1,1,1],[1,0,1,1]]),
+          svgQ49Grid([[0,0,1,0],[1,1,1,1],[1,1,1,1],[1,0,1,1]]),
+        ],
+        ans: 2,
+        exp: 'Rotating the 4×4 grid 90° clockwise moves the full blue Column 2 to Row 2, Column 1 ([0,1,0,0]) reversed to Row 1 ([0,0,1,0]), Column 3 to Row 3 ([0,1,1,1]), and Column 4 to Row 4 ([1,0,1,1]).',
+      },
+      {
+        id: 50, sec: SECTIONS[9], visual: true,
+        q: 'Which cube can be folded from the given net?',
+        promptSvg: svgQ50Net(),
+        opts: [
+          svgQ50Cube('green-ring', 'yellow-tri', 'cross'),
+          svgQ50Cube('green-ring', 'half-pink', 'blue-dot'),
+          svgQ50Cube('yellow-tri', 'half-pink', 'cross'),
+          svgQ50Cube('green-ring', 'green-arrow', 'cross'),
+        ],
+        ans: 3,
+        exp: 'From the net, opposite pairs are (Half-pink ↔ Green ring), (Green arrow ↔ Blue dot), and (Yellow triangle ↔ Crossed circle). Options (1) and (3) show Yellow triangle adjacent to Crossed circle (impossible), and Option (2) shows Green ring adjacent to Half-pink (impossible). Only Option (4) shows three mutually adjacent faces in the exact folded orientation.',
+      },
+    ];
+
+    const STATUSES = ['All', 'Unanswered', 'Flagged', 'Missed'];
+    const STORAGE_KEY = 'sllc_2021_iq_v1';
+
+    // =========================================================================
+    // 3. STATE & PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      return {
+        mode: 'practice',        // 'practice' | 'exam'
+        sectionFilter: SECTIONS[0],
+        statusFilter: 'All',
+        retryMissedOnly: false,
+        examSubmitted: false,
+        timerSeconds: 3600,
+        darkMode: false,
+        currentQ: 1,
+        contextOpen: true,
+        answers: {},             // { [id]: 0|1|2|3 }
+        flagged: {},             // { [id]: true }
+        sudokuScratch: {},       // { "r-c": "1".."9" }
+      };
+    }
+
+    let state = createDefaultState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let navOpen = true;
+    let modalCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...createDefaultState(), ...JSON.parse(raw) };
+      } catch (e) { console.warn('State load error:', e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { console.warn('State save error:', e); }
+    }
+
+    // =========================================================================
+    // 4. HELPERS (GRADING, TIMER, MODAL, TOAST)
+    // =========================================================================
+    function isAnswered(q) { return state.answers[q.id] !== undefined && state.answers[q.id] !== null; }
+    function isGraded(q) { return state.mode === 'exam' ? state.examSubmitted : isAnswered(q); }
+    function isCorrect(q) { return isAnswered(q) && state.answers[q.id] === q.ans; }
+    function isMissed(q) { return isGraded(q) && !isCorrect(q); }
+
+    function getFilteredList() {
+      return QUESTIONS.filter((q) => {
+        if (state.retryMissedOnly && !isMissed(q)) return false;
+        if (state.sectionFilter !== SECTIONS[0] && q.sec !== state.sectionFilter) return false;
+        if (state.statusFilter === 'Unanswered' && isAnswered(q)) return false;
+        if (state.statusFilter === 'Flagged' && !state.flagged[q.id]) return false;
+        if (state.statusFilter === 'Missed' && !isMissed(q)) return false;
+        return true;
+      });
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('btnThemeToggle');
+      if (state.darkMode) { root.classList.add('dark'); btn.textContent = '☀️'; }
+      else { root.classList.remove('dark'); btn.textContent = '🌙'; }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(box._t);
+      box._t = setTimeout(() => { box.style.display = 'none'; }, 2600);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel = 'Confirm', danger = false) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmLabel;
+      btn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+      modalCallback = onConfirm;
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+      modalCallback = null;
+    }
+
+    function formatTime(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      disp.textContent = formatTime(state.timerSeconds);
+      disp.classList.toggle('timer-urgent', state.timerSeconds <= 600 && state.timerSeconds > 0);
+      btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerRunning = false;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) { stopTimer(); return; }
+      if (state.timerSeconds <= 0) state.timerSeconds = 3600;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+        updateTimerUI();
+        if (state.timerSeconds % 5 === 0) saveState();
+        if (state.timerSeconds === 0) {
+          stopTimer();
+          state.examSubmitted = true;
+          saveState();
+          renderAll();
+          showToast('⏰ Time is up! Your exam has been graded.');
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function renderHeader() {
+      document.getElementById('btnModePractice').classList.toggle('active', state.mode === 'practice');
+      document.getElementById('btnModeExam').classList.toggle('active', state.mode === 'exam');
+
+      const answeredCount = QUESTIONS.filter(isAnswered).length;
+      const correctCount = QUESTIONS.filter((q) => isGraded(q) && isCorrect(q)).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById('headerProgressBar').style.width = `${pct}%`;
+
+      const scoreBadge = document.getElementById('liveScoreBadge');
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        scoreBadge.textContent = `Answered: ${answeredCount} / 50`;
+      } else {
+        scoreBadge.textContent = `Score: ${correctCount} / 50 (${Math.round((correctCount / 50) * 100)}%)`;
+      }
+
+      const submitBtn = document.getElementById('btnSubmitExam');
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        submitBtn.classList.remove('hidden');
+        document.getElementById('modeHintLabel').textContent = 'Exam Mode: Answers recorded silently until Submit Exam';
+      } else if (state.mode === 'exam' && state.examSubmitted) {
+        submitBtn.classList.add('hidden');
+        document.getElementById('modeHintLabel').textContent = 'Exam Submitted: Full solutions & analytics unlocked';
+      } else {
+        submitBtn.classList.add('hidden');
+        document.getElementById('modeHintLabel').textContent = 'Practice Mode: Instant feedback & step-by-step solutions';
+      }
+
+      // Section dropdown
+      const sel = document.getElementById('sectionSelect');
+      sel.innerHTML = SECTIONS.map((s) => `<option value="${s}" ${state.sectionFilter === s ? 'selected' : ''}>${s}</option>`).join('');
+
+      // Status pills
+      document.getElementById('statusPills').innerHTML = STATUSES.map((st) =>
+        `<button type="button" data-status="${st}" class="filter-pill ${state.statusFilter === st ? 'active' : ''}">${st}</button>`
+      ).join('');
+
+      document.getElementById('retryBanner').classList.toggle('hidden', !state.retryMissedOnly);
+    }
+
+    function renderResultsDashboard() {
+      const secEl = document.getElementById('resultsSection');
+      const showDash = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'practice' && QUESTIONS.some(isAnswered));
+      secEl.classList.toggle('hidden', !showDash);
+      if (!showDash) return;
+
+      let totalCorrect = 0, totalAnswered = 0, totalMissed = 0;
+      const bySec = {};
+      SECTIONS.slice(1).forEach((s) => { bySec[s] = { correct: 0, total: 0 }; });
+
+      QUESTIONS.forEach((q) => {
+        bySec[q.sec].total++;
+        if (isAnswered(q)) totalAnswered++;
+        if (isGraded(q)) {
+          if (isCorrect(q)) { totalCorrect++; bySec[q.sec].correct++; }
+          else totalMissed++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      document.getElementById('kpiScore').textContent = `${totalCorrect} / 50`;
+      document.getElementById('kpiPercent').textContent = `${pct}%`;
+      document.getElementById('kpiAnswered').textContent = `${totalAnswered} / 50`;
+      document.getElementById('kpiMissedCount').textContent = `${totalMissed} Missed`;
+
+      const badge = document.getElementById('benchmarkBadge');
+      if (pct >= 70) {
+        badge.className = 'pill-badge pill-green';
+        badge.textContent = '🏆 Competitive Target Reached (70%+)';
+      } else if (pct >= 50) {
+        badge.className = 'pill-badge pill-primary';
+        badge.textContent = '✅ Pass Benchmark Reached (50%+)';
+      } else {
+        badge.className = 'pill-badge pill-warn';
+        badge.textContent = '📈 Keep Drilling · Pass 50% | Competitive 70%+';
+      }
+
+      document.getElementById('btnRetryMissed').disabled = totalMissed === 0;
+      document.getElementById('btnRetryMissed').classList.toggle('hidden', state.retryMissedOnly);
+      document.getElementById('btnExitRetryMissed').classList.toggle('hidden', !state.retryMissedOnly);
+
+      document.getElementById('sectionChart').innerHTML = Object.entries(bySec).map(([name, info]) => {
+        const shortName = name.replace(/^Section \d+: /, '').replace(/\s*\(Q.*\)$/, '');
+        const sPct = Math.round((info.correct / info.total) * 100);
+        return `<div class="chart-row">
+          <span class="chart-label" title="${name}">${shortName}</span>
+          <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${sPct}%"></div></div>
+          <span class="chart-stat">${info.correct}/${info.total} (${sPct}%)</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('fullReviewList').innerHTML = QUESTIONS.map((q) => {
+        const graded = isGraded(q);
+        const correct = isCorrect(q);
+        const statusIcon = !graded ? '⚪' : (correct ? '✅' : '❌');
+        const userAns = isAnswered(q) ? `Option (${state.answers[q.id] + 1})` : 'Unanswered';
+        return `<div class="review-row">
+          <span><strong>${statusIcon} Q${q.id}</strong> · ${q.sec.split(':')[0]}</span>
+          <span>Your Answer: <strong>${userAns}</strong> · Correct: <strong>Option (${q.ans + 1})</strong></span>
+          <button type="button" data-jump="${q.id}" class="btn btn-ghost btn-sm">Go to Q${q.id}</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      document.getElementById('navigatorGrid').innerHTML = QUESTIONS.map((q) => {
+        const cls = ['nav-item'];
+        if (isGraded(q)) cls.push(isCorrect(q) ? 'correct' : 'incorrect');
+        else if (isAnswered(q)) cls.push('answered');
+        if (state.flagged[q.id]) cls.push('flagged');
+        if (state.currentQ === q.id) cls.push('current');
+        return `<button type="button" data-jump="${q.id}" title="Q${q.id} — ${q.sec}" class="${cls.join(' ')}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderSudokuHTML() {
+      let cells = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const val = SUDOKU_INITIAL[r][c];
+          const cls = ['s-cell'];
+          if (c === 2 || c === 5) cls.push('b-right');
+          if (r === 2 || r === 5) cls.push('b-bottom');
+          const key = `${r}-${c}`;
+          const saved = state.sudokuScratch[key] || '';
+
+          if (typeof val === 'number' && val > 0) {
+            cls.push('clue');
+            cells += `<div class="${cls.join(' ')}">${val}</div>`;
+          } else if (typeof val === 'string') {
+            cls.push('target-cell');
+            cells += `<div class="${cls.join(' ')}"><span class="target-tag">${val}</span><input type="text" maxlength="1" inputmode="numeric" data-sudoku="${key}" value="${saved}" aria-label="Cell ${val}"/></div>`;
+          } else {
+            cells += `<div class="${cls.join(' ')}"><input type="text" maxlength="1" inputmode="numeric" data-sudoku="${key}" value="${saved}" aria-label="Row ${r + 1} Col ${c + 1}"/></div>`;
+          }
+        }
+      }
+      return `<div class="sudoku-wrap">
+        <div class="sudoku-grid">${cells}</div>
+        <button type="button" id="btnClearSudoku" class="btn btn-ghost btn-sm">🧹 Clear Scratchpad</button>
+      </div>`;
+    }
+
+    function renderActiveQuestion() {
+      const list = getFilteredList();
+      const ctxContainer = document.getElementById('contextCardContainer');
+      const qContainer = document.getElementById('questionCardContainer');
+
+      if (list.length === 0) {
+        ctxContainer.innerHTML = '';
+        document.getElementById('filteredMetaLabel').textContent = '0 matching questions';
+        qContainer.innerHTML = `<div class="card" style="padding:36px;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:6px;">✨</div>
+          <h3 style="font-size:0.95rem;font-weight:700;">No questions match this filter</h3>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Change the Section or Status filter above to view questions.</p>
+        </div>`;
+        return;
+      }
+
+      let idx = list.findIndex((q) => q.id === state.currentQ);
+      if (idx === -1) {
+        idx = 0;
+        state.currentQ = list[0].id;
+      }
+      const q = list[idx];
+      document.getElementById('filteredMetaLabel').textContent = `Showing Question ${q.id} (${idx + 1} of ${list.length} in current view)`;
+
+      // Context Card (Q26-Q45)
+      if (q.ctx && CONTEXTS[q.ctx]) {
+        const ctx = CONTEXTS[q.ctx];
+        ctxContainer.innerHTML = `<div class="context-card">
+          <div class="context-header">
+            <span>${ctx.title}</span>
+            <button type="button" id="btnToggleContext" class="btn btn-ghost btn-sm">${state.contextOpen ? 'Hide Clues ▲' : 'Show Clues ▼'}</button>
+          </div>
+          <div class="context-body ${state.contextOpen ? '' : 'hidden'}">
+            ${ctx.html}
+            ${ctx.isSudoku ? renderSudokuHTML() : ''}
+          </div>
+        </div>`;
+      } else {
+        ctxContainer.innerHTML = '';
+      }
+
+      const graded = isGraded(q);
+      const correct = isCorrect(q);
+      const flagged = !!state.flagged[q.id];
+      const userPick = state.answers[q.id];
+      const locked = state.mode === 'exam' && state.examSubmitted;
+
+      const cardCls = ['card', 'q-card'];
+      if (graded) cardCls.push(correct ? 'card-correct' : 'card-wrong');
+
+      const quantHtml = q.q1 ? `<div class="quant-box">
+        <div class="quant-col"><div class="quant-label">Quantity I</div><div>${q.q1}</div></div>
+        <div class="quant-col"><div class="quant-label">Quantity II</div><div>${q.q2}</div></div>
+      </div>` : '';
+
+      const promptSvgHtml = q.promptSvg ? `<div class="svg-prompt-wrap">${q.promptSvg}</div>` : '';
+
+      const letters = q.q1 ? ['A', 'B', 'C', 'D'] : ['1', '2', '3', '4'];
+      const optsHtml = `<div class="mcq-grid">
+        ${q.opts.map((opt, i) => {
+          const optCls = ['mcq-opt'];
+          if (q.visual) optCls.push('visual-opt');
+          if (graded) {
+            if (i === q.ans) optCls.push('opt-correct');
+            else if (userPick === i && i !== q.ans) optCls.push('opt-wrong');
+          } else if (userPick === i) {
+            optCls.push('selected');
+          }
+          return `<button type="button" data-pick="${i}" ${locked ? 'disabled' : ''} class="${optCls.join(' ')}">
+            <span class="mcq-letter">${letters[i]}</span>
+            <div>${opt}</div>
+          </button>`;
+        }).join('')}
+      </div>`;
+
+      const feedbackHtml = graded ? `<div class="feedback-box ${correct ? 'fb-correct' : 'fb-wrong'}">
+        <div style="font-weight:800;margin-bottom:4px;">
+          ${correct ? '✅ Correct!' : '❌ Incorrect.'} Correct Choice: Option (${letters[q.ans]})
+        </div>
+        <div><strong>Step-by-Step Solution:</strong> ${q.exp}</div>
+      </div>` : '';
+
+      const prevDisabled = idx === 0 ? 'disabled' : '';
+      const nextDisabled = idx === list.length - 1 ? 'disabled' : '';
+
+      qContainer.innerHTML = `<article class="${cardCls.join(' ')}">
+        <div class="q-top">
+          <div class="q-tags">
+            <span class="tag-num">Q${q.id}</span>
+            <span class="tag-sec">${q.sec}</span>
+          </div>
+          <button type="button" id="btnFlagCurrent" class="flag-btn ${flagged ? 'flagged' : ''}">
+            ${flagged ? '🚩 Flagged' : '🏳️ Flag'}
+          </button>
+        </div>
+        <h2 class="q-text">${q.q}</h2>
+        ${quantHtml}
+        ${promptSvgHtml}
+        ${optsHtml}
+        ${feedbackHtml}
+        <div class="q-footer">
+          <button type="button" id="btnPrevQ" class="btn btn-ghost" ${prevDisabled}>← Previous</button>
+          <span style="font-size:0.74rem;color:var(--text-muted);">Question ${q.id} of 50</span>
+          <button type="button" id="btnNextQ" class="btn btn-primary" ${nextDisabled}>Next →</button>
+        </div>
+      </article>`;
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeader();
+      updateTimerUI();
+      renderResultsDashboard();
+      renderNavigator();
+      renderActiveQuestion();
+    }
+
+    function stepQuestion(delta) {
+      const list = getFilteredList();
+      if (list.length === 0) return;
+      const idx = list.findIndex((q) => q.id === state.currentQ);
+      const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
+      state.currentQ = list[nextIdx].id;
+      saveState();
+      renderNavigator();
+      renderActiveQuestion();
+    }
+
+    function jumpToQuestion(id) {
+      state.currentQ = id;
+      const list = getFilteredList();
+      if (!list.some((q) => q.id === id)) {
+        state.sectionFilter = SECTIONS[0];
+        state.statusFilter = 'All';
+        state.retryMissedOnly = false;
+      }
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Theme
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      // Mode toggles
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        if (state.mode === 'practice') return;
+        stopTimer();
+        state.mode = 'practice';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        state.mode = 'exam';
+        saveState();
+        renderAll();
+      });
+
+      // Timer
+      document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        stopTimer();
+        state.timerSeconds = 3600;
+        saveState();
+        updateTimerUI();
+      });
+
+      // Submit Exam
+      document.getElementById('btnSubmitExam').addEventListener('click', () => {
+        const answered = QUESTIONS.filter(isAnswered).length;
+        const flagged = Object.values(state.flagged).filter(Boolean).length;
+        openModal(
+          'Submit Exam Paper?',
+          `Answered: ${answered} / 50\nUnanswered: ${50 - answered}\nFlagged for Review: ${flagged}\n\nSubmitting will lock your answers and display your complete score and section analytics.`,
+          () => {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('✅ Exam submitted! Review your results above.');
+          },
+          'Submit Exam'
+        );
+      });
+
+      // Reset Progress
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        openModal(
+          'Reset All Progress?',
+          'This will clear all saved answers, flags, Sudoku scratchpad entries, and timer state. This cannot be undone.',
+          () => {
+            stopTimer();
+            const dark = state.darkMode;
+            state = createDefaultState();
+            state.darkMode = dark;
+            saveState();
+            renderAll();
+            showToast('All progress has been reset.');
+          },
+          'Yes, Reset All',
+          true
+        );
+      });
+
+      // Retry Missed
+      document.getElementById('btnRetryMissed').addEventListener('click', () => {
+        state.retryMissedOnly = true;
+        state.sectionFilter = SECTIONS[0];
+        state.statusFilter = 'All';
+        saveState();
+        renderAll();
+      });
+      const exitRetry = () => {
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+      };
+      document.getElementById('btnExitRetryMissed').addEventListener('click', exitRetry);
+      document.getElementById('btnBannerExitRetry').addEventListener('click', exitRetry);
+
+      // Toggle Full Review List
+      document.getElementById('btnToggleReviewList').addEventListener('click', () => {
+        document.getElementById('fullReviewList').classList.toggle('hidden');
+      });
+
+      // Review list jump
+      document.getElementById('fullReviewList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (btn) jumpToQuestion(Number(btn.dataset.jump));
+      });
+
+      // Section & Status filters
+      document.getElementById('sectionSelect').addEventListener('change', (e) => {
+        state.sectionFilter = e.target.value;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('statusPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        state.statusFilter = btn.dataset.status;
+        saveState();
+        renderAll();
+      });
+
+      // Collapsible Navigator
+      document.getElementById('navCollapseBtn').addEventListener('click', () => {
+        navOpen = !navOpen;
+        document.getElementById('navBody').classList.toggle('hidden', !navOpen);
+        document.getElementById('navCollapseIcon').textContent = navOpen ? '▼' : '▶';
+      });
+      document.getElementById('navigatorGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (btn) jumpToQuestion(Number(btn.dataset.jump));
+      });
+
+      // Context Card (Toggle & Sudoku Scratchpad)
+      const ctxWrap = document.getElementById('contextCardContainer');
+      ctxWrap.addEventListener('click', (e) => {
+        if (e.target.id === 'btnToggleContext') {
+          state.contextOpen = !state.contextOpen;
+          saveState();
+          renderActiveQuestion();
+        }
+        if (e.target.id === 'btnClearSudoku') {
+          state.sudokuScratch = {};
+          saveState();
+          renderActiveQuestion();
+          showToast('Sudoku scratchpad cleared.');
+        }
+      });
+      ctxWrap.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-sudoku]');
+        if (!inp) return;
+        const clean = inp.value.replace(/[^1-9]/g, '');
+        inp.value = clean;
+        state.sudokuScratch[inp.dataset.sudoku] = clean;
+        saveState();
+      });
+
+      // Question Card Interactions
+      document.getElementById('questionCardContainer').addEventListener('click', (e) => {
+        if (e.target.id === 'btnPrevQ') { stepQuestion(-1); return; }
+        if (e.target.id === 'btnNextQ') { stepQuestion(1); return; }
+        if (e.target.id === 'btnFlagCurrent') {
+          state.flagged[state.currentQ] = !state.flagged[state.currentQ];
+          saveState();
+          renderAll();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-pick]');
+        if (pickBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          state.answers[state.currentQ] = Number(pickBtn.dataset.pick);
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Modal controls
+      document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof modalCallback === 'function') modalCallback();
+        closeModal();
+      });
+
+      // Global Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (document.getElementById('customModal').classList.contains('open')) return;
+
+        const k = e.key.toLowerCase();
+        if (k === 'n' || e.key === 'ArrowRight') { e.preventDefault(); stepQuestion(1); return; }
+        if (k === 'p' || e.key === 'ArrowLeft') { e.preventDefault(); stepQuestion(-1); return; }
+        if (k === 'f') {
+          e.preventDefault();
+          state.flagged[state.currentQ] = !state.flagged[state.currentQ];
+          saveState();
+          renderAll();
+          return;
+        }
+        const optMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        if (k in optMap) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          state.answers[state.currentQ] = optMap[k];
+          saveState();
+          renderAll();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

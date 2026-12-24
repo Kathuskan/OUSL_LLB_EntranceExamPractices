@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulaga Valam — Evergreen & Major Events GK Quiz (2026/2027 Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 1s ease-in-out infinite;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .nav-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nav-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Academic Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Title & Badges -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+                80 Questions · 2026/2027 Exam Ready
+              </span>
+              <span id="liveScoreBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">
+                Score: 0 / 80 (0%)
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">
+              Ulaga Valam — Evergreen & Major Events GK Quiz (2026/2027 Edition)
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Curated evergreen & landmark-event GK from the Ulaga Valam handbook • Transient annual stats removed
+            </p>
+          </div>
+
+          <!-- Mobile Theme Toggle -->
+          <button id="themeToggleMobile" type="button" aria-label="Toggle Dark Mode"
+            class="xl:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span id="themeIconMobile">🌙</span>
+          </button>
+        </div>
+
+        <!-- Mode, Format, Timer & Action Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Practice vs Exam Mode -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnModePractice" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Practice Mode
+            </button>
+            <button id="btnModeExam" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Exam Mode
+            </button>
+          </div>
+
+          <!-- MCQ vs Short-Answer Format -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="btnFormatMcq" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              MCQ
+            </button>
+            <button id="btnFormatShort" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              Short-Answer Recall
+            </button>
+          </div>
+
+          <!-- Exam Timer Bar (60:00) -->
+          <div id="examTimerBar" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+            <span class="text-xs font-semibold text-teal-700 dark:text-teal-300">⏱</span>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-slate-900 dark:text-slate-100">60:00</span>
+            <button id="btnTimerToggle" type="button"
+              class="ml-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">
+              Start
+            </button>
+            <button id="btnTimerReset" type="button"
+              class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- Submit Exam Button -->
+          <button id="btnSubmitExamTop" type="button"
+            class="hidden px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Submit Exam
+          </button>
+
+          <!-- Desktop Theme Toggle -->
+          <button id="themeToggleDesktop" type="button" aria-label="Toggle Dark Mode"
+            class="hidden xl:inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span id="themeIconDesktop">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category & Status Filter Bar -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <!-- Populated by JS -->
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="statusPills" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Populated by JS -->
+          </div>
+          <button id="btnResetProgress" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-900 transition">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Results & Analytics Dashboard -->
+    <section id="analyticsSection" class="mb-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>📊</span> Results & Category Analytics
+            </h2>
+            <span id="benchmarkBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              Target: Pass 50% · Competitive 70%+
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Auto-saved locally. Shortcuts (MCQ): <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">1–4</kbd> select, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">N</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">P</kbd> next/prev, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">F</kbd> flag.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnRetryMissed" type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+            🎯 Retry Missed Questions Only
+          </button>
+          <button id="btnExitRetryMissed" type="button"
+            class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-800 text-white shadow-sm transition">
+            ← Show All Questions
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- KPI Cards -->
+        <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+          <div class="rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-3 text-center">
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">Score</div>
+            <div id="kpiScore" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">0 / 80</div>
+          </div>
+          <div class="rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-900/60 p-3 text-center">
+            <div class="text-xs font-semibold text-teal-700 dark:text-teal-300">Accuracy</div>
+            <div id="kpiPercent" class="text-xl sm:text-2xl font-extrabold text-teal-900 dark:text-teal-100 mt-0.5">0%</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 p-3 text-center">
+            <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Answered</div>
+            <div id="kpiAnswered" class="text-xl sm:text-2xl font-extrabold text-emerald-900 dark:text-emerald-100 mt-0.5">0 / 80</div>
+          </div>
+        </div>
+
+        <!-- Category-by-Category Accuracy Bar Chart -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2.5 flex justify-between">
+            <span>Category-by-Category Accuracy (20 Qs each)</span>
+            <span id="kpiMissedCount" class="text-rose-600 dark:text-rose-400 font-bold">0 Missed</span>
+          </div>
+          <div id="categoryChart" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retry Missed Banner -->
+    <div id="retryBanner" class="hidden mb-5 px-4 py-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 flex items-center justify-between gap-3">
+      <div class="text-sm font-semibold text-amber-900 dark:text-amber-200">
+        🎯 <strong>Drill Mode Active:</strong> Showing only your missed questions. Correct them to clear your mistake log!
+      </div>
+      <button id="btnBannerExitRetry" type="button" class="text-xs font-bold underline text-amber-800 dark:text-amber-300 shrink-0">
+        Exit Drill
+      </button>
+    </div>
+
+    <!-- Main Workspace: Collapsible Navigator + Question Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Collapsible 1–80 Question Navigator -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-36">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <button id="navCollapseBtn" type="button"
+            class="w-full px-4 py-3 flex items-center justify-between text-left bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800">
+            <span class="text-sm font-bold text-slate-800 dark:text-slate-100">
+              🧭 Question Navigator (1–80)
+            </span>
+            <span id="navCollapseIcon" class="text-xs font-bold text-slate-500">▼</span>
+          </button>
+
+          <div id="navBody" class="p-3.5">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Correct</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Incorrect</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-600"></span>Answered</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Flagged</span>
+            </div>
+
+            <div id="navigatorGrid" class="grid grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-64 lg:max-h-[430px] overflow-y-auto nav-scroll pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Questions List -->
+      <section class="lg:col-span-9 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <p id="visibleCountLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Showing 80 of 80 questions
+          </p>
+          <span id="modeHintLabel" class="text-xs font-medium text-teal-700 dark:text-teal-400">
+            Practice Mode: Instant feedback & explanations enabled
+          </span>
+        </div>
+
+        <div id="questionsContainer" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Bottom Submit Button for Exam Mode -->
+        <div id="examBottomBar" class="hidden pt-4 pb-8 flex justify-center">
+          <button id="btnSubmitExamBottom" type="button"
+            class="px-8 py-3.5 rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20 transition">
+            ✅ Submit Exam & View Full Analytics
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal (No native alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed whitespace-pre-line"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button id="modalCancelBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button id="modalConfirmBtn" type="button"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs font-semibold shadow-xl transition">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 80 EVERGREEN & MAJOR MILESTONE QUESTIONS (4 CATEGORIES × 20)
+    // =========================================================================
+    const CATEGORIES = [
+      { key: 'All', label: 'All (80)' },
+      { key: 'SL Polity & Law', label: 'SL Polity & Law (20)' },
+      { key: 'SL Geography & Heritage', label: 'SL Geography & Heritage (20)' },
+      { key: 'Major 2024–2025 Milestones', label: 'Major 2024–2025 Milestones (20)' },
+      { key: 'World Orgs & Future Events', label: 'World Orgs & Future Events (20)' },
+    ];
+
+    const QUESTIONS = [
+      // === CATEGORY 1: SL Polity & Law (20 Questions) ===
+      { id: 1, hb: 'Handbook #2', cat: 'SL Polity & Law', q: 'Which country conducted the first population census among SAARC nations?', a: 'Sri Lanka (1871)', d: ['India (1881)', 'Nepal (1911)', 'Pakistan (1951)'], aliases: ['sri lanka', 'ceylon', '1871'], hint: 'Conducted in 1871 during British colonial rule.', exp: 'Sri Lanka (then Ceylon) conducted the first systematic population census in South Asia in 1871.' },
+      { id: 2, hb: 'Handbook #1', cat: 'SL Polity & Law', q: "According to Sri Lanka's 15th National Census, which district recorded the highest population?", a: 'Gampaha', d: ['Colombo', 'Kandy', 'Kurunegala'], aliases: ['gampaha'], hint: 'Located in the Western Province, just north of Colombo.', exp: 'In Sri Lanka’s 15th National Census, Gampaha surpassed Colombo as the most populous district.' },
+      { id: 3, hb: 'Handbook #7', cat: 'SL Polity & Law', q: "According to Sri Lanka's 15th National Census, which district has the highest population density?", a: 'Colombo', d: ['Gampaha', 'Kalutara', 'Kandy'], aliases: ['colombo'], hint: 'The commercial capital district with the smallest land area.', exp: 'Colombo remains the most densely populated district in Sri Lanka.' },
+      { id: 4, hb: 'Handbook #106', cat: 'SL Polity & Law', q: "Who drafted Sri Lanka's First Republican Constitution (1972)?", a: 'Dr. Colvin R. de Silva', d: ['Sir Ivor Jennings', 'J.R. Jayewardene', 'Dr. N.M. Perera'], aliases: ['colvin r de silva', 'colvin de silva', 'colvin r. de silva'], hint: 'Minister of Constitutional Affairs in 1972.', exp: 'Dr. Colvin R. de Silva was the chief architect of Sri Lanka’s 1972 First Republican Constitution.' },
+      { id: 5, hb: 'Handbook #872', cat: 'SL Polity & Law', q: "Who served as Sri Lanka's first female Chief Justice?", a: 'Shirani Bandaranayake', d: ['Murdu Fernando', 'Eva Wanasundera', 'Savitri Goonesekere'], aliases: ['shirani bandaranayake', 'dr shirani bandaranayake'], hint: 'Appointed as the 43rd Chief Justice in 2011.', exp: 'Dr. Shirani Bandaranayake became Sri Lanka’s first female Chief Justice in May 2011.' },
+      { id: 6, hb: 'Handbook #192', cat: 'SL Polity & Law', q: "Who served as Sri Lanka's first female Attorney General?", a: 'Eva Wanasundera', d: ['Shirani Bandaranayake', 'Murdu Fernando', 'Rohini Marasinghe'], aliases: ['eva wanasundera'], hint: 'Served as the 26th Attorney General before joining the Supreme Court.', exp: 'Eva Wanasundera was the first woman appointed as Attorney General of Sri Lanka.' },
+      { id: 7, hb: 'Handbook #605', cat: 'SL Polity & Law', q: "In which year was Sri Lanka's first Presidential Election held?", a: '1982', d: ['1978', '1972', '1988'], aliases: ['1982'], hint: 'Won by incumbent President J.R. Jayewardene.', exp: 'Sri Lanka’s first direct Presidential Election was held on October 20, 1982.' },
+      { id: 8, hb: 'Handbook #898', cat: 'SL Polity & Law', q: "In which year was Sri Lanka's first Parliamentary Election held?", a: '1947', d: ['1948', '1931', '1952'], aliases: ['1947'], hint: 'Held just months before Independence in February 1948.', exp: 'The first Parliamentary Election under the Soulbury Constitution took place in August–September 1947.' },
+      { id: 9, hb: 'Handbook #1037', cat: 'SL Polity & Law', q: "In which year was the 19th Amendment to Sri Lanka's Constitution enacted?", a: '2015', d: ['2010', '2020', '2022'], aliases: ['2015'], hint: 'Restored the 2-term presidential limit and added RTI (Article 14A).', exp: 'The 19th Amendment was passed in 2015, curbing executive powers and establishing the Right to Information.' },
+      { id: 10, hb: 'Handbook #1015', cat: 'SL Polity & Law', q: "In which year was Sri Lanka's Department of Elections abolished and replaced by the Independent Election Commission?", a: '2015', d: ['2001', '2010', '2022'], aliases: ['2015'], hint: 'Established under the 19th Amendment.', exp: 'The Independent Election Commission replaced the Department of Elections in 2015 under the 19th Amendment.' },
+      { id: 11, hb: 'Handbook #699', cat: 'SL Polity & Law', q: "In which year was Sri Lanka's Personal Data Protection Act passed?", a: '2022', d: ['2016', '2020', '2024'], aliases: ['2022'], hint: 'Enacted as Act No. 9 of this year.', exp: 'Sri Lanka passed the Personal Data Protection Act, No. 9 of 2022—the first comprehensive data privacy law in South Asia.' },
+      { id: 12, hb: 'Handbook #882', cat: 'SL Polity & Law', q: 'In which year was the Bar Association of Sri Lanka (BASL) established?', a: '1974', d: ['1874', '1948', '1978'], aliases: ['1974'], hint: 'Formed 100 years after the Sri Lanka Law College.', exp: 'The Bar Association of Sri Lanka (BASL) was founded in 1974 to unify Advocates and Proctors as Attorneys-at-Law.' },
+      { id: 13, hb: 'Handbook #1088', cat: 'SL Polity & Law', q: 'Which is the oldest government department in Sri Lanka (established in 1800)?', a: 'Survey Department', d: ['Department of Customs', 'Department of Examinations', 'Registrar General Department'], aliases: ['survey department', 'department of survey'], hint: 'Responsible for national mapping and land surveying.', exp: 'Founded on August 2, 1800, the Survey Department is Sri Lanka’s oldest government department.' },
+      { id: 14, hb: 'Handbook #691', cat: 'SL Polity & Law', q: "In which year was Sri Lanka's Department of Immigration and Emigration established?", a: '1949', d: ['1948', '1955', '1962'], aliases: ['1949'], hint: 'Established in October, one year after Independence.', exp: 'The Department of Immigration and Emigration was established in October 1949.' },
+      { id: 15, hb: 'Handbook #1026', cat: 'SL Polity & Law', q: 'In which year was Value Added Tax (VAT) introduced in Sri Lanka?', a: '2002', d: ['1998', '2005', '2011'], aliases: ['2002'], hint: 'Replaced the Goods and Services Tax (GST).', exp: 'Value Added Tax (VAT) was introduced in Sri Lanka in August 2002 under the VAT Act No. 14 of 2002.' },
+      { id: 16, hb: 'Handbook #826', cat: 'SL Polity & Law', q: 'Which South Asian country was the first to adopt an open economic policy?', a: 'Sri Lanka', d: ['India', 'Pakistan', 'Bangladesh'], aliases: ['sri lanka'], hint: 'Liberalized its economy in 1977.', exp: 'Sri Lanka became the first South Asian country to liberalize its economy in 1977.' },
+      { id: 17, hb: 'Handbook #563', cat: 'SL Polity & Law', q: 'In which year did Sri Lanka ratify the UN Convention on the Rights of the Child (UNCRC)?', a: '1991', d: ['1989', '1995', '1998'], aliases: ['1991'], hint: 'Two years after the UN adopted the Convention in 1989.', exp: 'Sri Lanka ratified the UN Convention on the Rights of the Child in July 1991.' },
+      { id: 18, hb: 'Handbook #426', cat: 'SL Polity & Law', q: 'In which year did Sri Lanka become a member of the International Monetary Fund (IMF)?', a: '1950', d: ['1948', '1955', '1965'], aliases: ['1950'], hint: 'Same year the Central Bank of Ceylon was established.', exp: 'Sri Lanka joined the International Monetary Fund (IMF) on August 29, 1950.' },
+      { id: 19, hb: 'Handbook #857', cat: 'SL Polity & Law', q: "What is the emergency hotline number for Sri Lanka's Suwa Seriya ambulance service?", a: '1990', d: ['119', '1919', '1996'], aliases: ['1990'], hint: 'Four-digit number starting with 19.', exp: '1990 is the toll-free nationwide emergency hotline for the Suwa Seriya ambulance service.' },
+      { id: 20, hb: 'Handbook #773', cat: 'SL Polity & Law', q: 'What is the hotline number of the Human Rights Commission of Sri Lanka?', a: '1996', d: ['1990', '1929', '1954'], aliases: ['1996'], hint: 'Matches the year the Commission was established.', exp: '1996 is the 24-hour emergency hotline of the Human Rights Commission of Sri Lanka.' },
+
+      // === CATEGORY 2: SL Geography & Heritage (20 Questions) ===
+      { id: 21, hb: 'Handbook #13', cat: 'SL Geography & Heritage', q: 'What is the total land and inland water area of Sri Lanka (in sq. km) according to Central Bank data?', a: '67,240 sq. km', d: ['65,610 sq. km', '62,705 sq. km', '70,120 sq. km'], aliases: ['67240', '67,240'], hint: 'Updated Central Bank figure exceeding 67,000 sq. km.', exp: 'The 2024 Central Bank Annual Report lists Sri Lanka’s total area as 67,240 sq. km.' },
+      { id: 22, hb: 'Handbook #215', cat: 'SL Geography & Heritage', q: 'What are the maximum north-to-south length and east-to-west width of Sri Lanka?', a: '433 km length, 241 km width', d: ['433 km length, 226 km width', '410 km length, 215 km width', '450 km length, 260 km width'], aliases: ['433 and 241', '433 km', '433, 241'], hint: 'Length is 433 km; width is just over 240 km.', exp: 'According to the Central Bank Annual Report data cited in the handbook, Sri Lanka’s max length is 433 km and max width is 241 km.' },
+      { id: 23, hb: 'Handbook #335', cat: 'SL Geography & Heritage', q: 'What is the highest elevation in Sri Lanka (Pidurutalagala)?', a: '2,525 m', d: ['2,243 m', '2,388 m', '2,610 m'], aliases: ['2525', '2524', '2,525'], hint: 'Just over 2,500 meters above sea level.', exp: 'Mount Pidurutalagala in Nuwara Eliya is Sri Lanka’s highest peak at 2,525 m (8,284 ft).' },
+      { id: 24, hb: 'Handbook #614', cat: 'SL Geography & Heritage', q: 'Which is the largest island belonging to Sri Lanka?', a: 'Mannar Island', d: ['Delft Island (Neduntheevu)', 'Kayts Island', 'Karaitivu Island'], aliases: ['mannar', 'mannar island'], hint: 'Connected to the mainland by a causeway in the Northern Province.', exp: 'Mannar Island is the largest island belonging to Sri Lanka.' },
+      { id: 25, hb: 'Handbook #656', cat: 'SL Geography & Heritage', q: 'How many UNESCO World Heritage Sites are located in Sri Lanka?', a: '8 (6 cultural, 2 natural)', d: ['6 (4 cultural, 2 natural)', '7 (5 cultural, 2 natural)', '10 (8 cultural, 2 natural)'], aliases: ['8', 'eight'], hint: 'Six cultural sites plus Sinharaja and the Central Highlands.', exp: 'Sri Lanka has 8 UNESCO World Heritage Sites: 6 cultural and 2 natural (Sinharaja Forest Reserve & Central Highlands).' },
+      { id: 26, hb: 'Handbook #353', cat: 'SL Geography & Heritage', q: 'At which location was the first Mahaweli Development Project inaugurated in 1976?', a: 'Polgolla', d: ['Victoria', 'Kotmale', 'Randenigala'], aliases: ['polgolla'], hint: 'Diversion barrage located near Kandy.', exp: 'The Polgolla Diversion Dam was inaugurated in 1976 as the first stage of the Mahaweli Development Project.' },
+      { id: 27, hb: 'Handbook #474', cat: 'SL Geography & Heritage', q: 'Which Sri Lankan head of government inaugurated the first Mahaweli Development Project?', a: 'Sirimavo Bandaranaike', d: ['J.R. Jayewardene', 'D.S. Senanayake', 'Dudley Senanayake'], aliases: ['sirimavo bandaranaike'], hint: 'Prime Minister of Sri Lanka in 1976.', exp: 'Prime Minister Sirimavo Bandaranaike inaugurated the Polgolla Mahaweli diversion in 1976.' },
+      { id: 28, hb: 'Handbook #440', cat: 'SL Geography & Heritage', q: 'Which expressway in Sri Lanka is designated by the code E01?', a: 'Southern Expressway (Colombo–Matara)', d: ['Colombo–Katunayake Expressway', 'Central Expressway', 'Outer Circular Expressway'], aliases: ['southern expressway', 'colombo matara', 'southern'], hint: "Sri Lanka's very first expressway.", exp: 'E01 is the Southern Expressway connecting Kottawa (Colombo) to Matara and Mattala/Hambantota.' },
+      { id: 29, hb: 'Handbook #408', cat: 'SL Geography & Heritage', q: 'Which expressway in Sri Lanka is designated by the code E03?', a: 'Colombo–Katunayake Expressway', d: ['Southern Expressway', 'Central Expressway', 'Outer Circular Expressway'], aliases: ['colombo katunayake', 'katunayake expressway', 'colombo-katunayake'], hint: 'Links Colombo to Bandaranaike International Airport.', exp: 'E03 is the Colombo–Katunayake Expressway connecting Peliyagoda to the international airport.' },
+      { id: 30, hb: 'Handbook #157', cat: 'SL Geography & Heritage', q: 'Which is the shortest expressway in Sri Lanka (18.9 km)?', a: 'Colombo Outer Circular Expressway', d: ['Colombo–Katunayake Expressway', 'Southern Expressway', 'Central Expressway'], aliases: ['outer circular', 'colombo outer circular', 'e02'], hint: 'Designated as E02, looping around Colombo.', exp: 'The Colombo Outer Circular Expressway (E02) is noted in the handbook as Sri Lanka’s shortest expressway.' },
+      { id: 31, hb: 'Handbook #173', cat: 'SL Geography & Heritage', q: "Which hospital in Sri Lanka is recognized as the largest children's hospital in South Asia?", a: 'Lady Ridgeway Hospital for Children, Colombo', d: ['Castle Street Hospital', 'Karapitiya National Hospital', 'Sirimavo Bandaranaike Children’s Hospital'], aliases: ['lady ridgeway', 'lrh', 'lady ridgeway hospital'], hint: 'Located in Borella, Colombo (often abbreviated LRH).', exp: 'Lady Ridgeway Hospital for Children (LRH) in Colombo is South Asia’s largest pediatric hospital.' },
+      { id: 32, hb: 'Handbook #175', cat: 'SL Geography & Heritage', q: 'What was the first Sinhala-language feature film produced in Sri Lanka?', a: 'Kadawunu Poronduwa (Broken Promise)', d: ['Rekava', 'Gamperaliya', 'Ranmuthu Duwa'], aliases: ['kadawunu poronduwa', 'broken promise'], hint: 'Released in 1947; translates to "Broken Promise".', exp: 'Kadawunu Poronduwa (Broken Promise), released in 1947, was Sri Lanka’s first Sinhala talkie feature film.' },
+      { id: 33, hb: 'Handbook #714', cat: 'SL Geography & Heritage', q: 'Who was the first Sri Lankan athlete to win an Olympic medal (1948, 400m hurdles)?', a: 'Duncan White', d: ['Susanthika Jayasinghe', 'Yupun Abeykoon', 'Samitha Dulan'], aliases: ['duncan white'], hint: 'Won Silver at the 1948 London Olympic Games.', exp: 'Duncan White won Sri Lanka’s first Olympic medal (Silver) in the 400m hurdles at London 1948.' },
+      { id: 34, hb: 'Handbook #807', cat: 'SL Geography & Heritage', q: "What is the name of Sri Lanka's first long-distance hiking trail through the central highlands?", a: 'The Pekoe Trail', d: ['The Horton Trail', 'The Knuckles Trail', 'The Mahaweli Trail'], aliases: ['pekoe trail', 'pekoe', 'the pekoe trail'], hint: 'Named after a famous grade of Ceylon tea.', exp: 'The Pekoe Trail is a 300-km curated long-distance hiking trail spanning Sri Lanka’s central tea highlands.' },
+      { id: 35, hb: 'Handbook #211', cat: 'SL Geography & Heritage', q: "Who founded the Ceylon University Association in 1906 and is known as the father of Sri Lanka's university movement?", a: 'Sir Ponnambalam Arunachalam', d: ['Sir Ponnambalam Ramanathan', 'C.W.W. Kannangara', 'Sir Ivor Jennings'], aliases: ['ponnambalam arunachalam', 'sir ponnambalam arunachalam'], hint: 'Also the first President of the Ceylon National Congress.', exp: 'Sir Ponnambalam Arunachalam founded the Ceylon University Association in 1906, spearheading higher education in Sri Lanka.' },
+      { id: 36, hb: 'Handbook #704', cat: 'SL Geography & Heritage', q: 'Who was the first Vice-Chancellor of the University of Peradeniya (University of Ceylon)?', a: 'Sir Ivor Jennings', d: ['Sir Nicholas Attygalle', 'Sir Ponnambalam Arunachalam', 'C.W.W. Kannangara'], aliases: ['ivor jennings', 'sir ivor jennings'], hint: 'British constitutional lawyer who also helped draft the Soulbury Constitution.', exp: 'Sir Ivor Jennings served as the founding Vice-Chancellor of the University of Ceylon (Peradeniya).' },
+      { id: 37, hb: 'Handbook #758', cat: 'SL Geography & Heritage', q: 'Who was the first Sri Lankan to serve as Governor-General of Ceylon?', a: 'Sir Oliver Goonetilleke', d: ['William Gopallawa', 'Sir Henry Monck-Mason Moore', 'D.S. Senanayake'], aliases: ['oliver goonetilleke', 'sir oliver goonetilleke'], hint: 'Appointed in 1954, succeeding Lord Soulbury.', exp: 'Sir Oliver Goonetilleke became the first Ceylonese Governor-General of Ceylon in 1954.' },
+      { id: 38, hb: 'Handbook #167', cat: 'SL Geography & Heritage', q: 'What was the name of the irrigation water tax levied in ancient Sri Lanka (from 3rd century BCE)?', a: 'Dakapathi', d: ['Bojakapathi', 'Marala Tax', 'Rajakariya'], aliases: ['dakapathi'], hint: 'Derived from "Daka" (water) + "Pathi" (share/tax).', exp: 'Dakapathi was the ancient Sri Lankan water tax charged for irrigation water drawn from canals and tanks.' },
+      { id: 39, hb: 'Handbook #1271', cat: 'SL Geography & Heritage', q: 'Who was the 7-year-old Kandyan child hero executed by the Kandyan King on May 17, 1814?', a: 'Madduma Bandara', d: ['Keppetipola Disawe', 'Gongalegoda Banda', 'Puran Appu'], aliases: ['madduma bandara'], hint: 'Son of Ehelepola Adigar.', exp: 'Ehelepola Madduma Bandara is remembered as a national child hero for his courage during his execution in 1814.' },
+      { id: 40, hb: 'Handbook #651', cat: 'SL Geography & Heritage', q: "At which Sri Lankan hospital was the country's first sperm bank established?", a: 'Castle Street Hospital for Women, Colombo', d: ['De Soysa Maternity Hospital', 'Colombo South Teaching Hospital', 'Lady Ridgeway Hospital'], aliases: ['castle street', 'castle hospital', 'castle street hospital'], hint: 'A premier maternity hospital in Borella, Colombo.', exp: 'Sri Lanka’s first public sperm bank was established at the Castle Street Hospital for Women in Colombo.' },
+
+      // === CATEGORY 3: Major 2024–2025 Milestones (20 Questions) ===
+      { id: 41, hb: 'Handbook #652', cat: 'Major 2024–2025 Milestones', q: 'Which European country joined NATO in 2024 as its 32nd member state?', a: 'Sweden', d: ['Finland', 'Ukraine', 'Austria'], aliases: ['sweden'], hint: 'Ended two centuries of military non-alignment.', exp: 'Sweden formally joined NATO as its 32nd member state in March 2024.' },
+      { id: 42, hb: 'Handbook #100', cat: 'Major 2024–2025 Milestones', q: 'Which Asian country joined the BRICS bloc in 2025 as its 10th full member?', a: 'Indonesia', d: ['Malaysia', 'Thailand', 'Vietnam'], aliases: ['indonesia'], hint: 'Southeast Asia’s largest economy and most populous nation.', exp: 'Indonesia officially became a full member of the BRICS bloc in January 2025.' },
+      { id: 43, hb: 'Handbook #1166', cat: 'Major 2024–2025 Milestones', q: 'Who was elected in 2025 as the first American Pope in history, taking the name Pope Leo XIV?', a: 'Robert Prevost', d: ['Pietro Parolin', 'Luis Antonio Tagle', 'Matteo Zuppi'], aliases: ['robert prevost', 'pope leo xiv', 'leo xiv'], hint: 'Born in Chicago, USA; succeeded Pope Francis.', exp: 'Cardinal Robert Francis Prevost was elected Pope Leo XIV in May 2025, becoming the first US-born pontiff.' },
+      { id: 44, hb: 'Handbook #117', cat: 'Major 2024–2025 Milestones', q: 'Which country became the first in Southeast Asia to legally recognize same-sex marriage in 2025?', a: 'Thailand', d: ['Vietnam', 'Philippines', 'Singapore'], aliases: ['thailand'], hint: 'Its Marriage Equality Act took effect in January 2025.', exp: 'Thailand became the first Southeast Asian nation (and third in Asia) to legalize same-sex marriage.' },
+      { id: 45, hb: 'Handbook #791', cat: 'Major 2024–2025 Milestones', q: 'Which country became the first in the world to enshrine the right to abortion in its constitution (2024)?', a: 'France', d: ['Sweden', 'Canada', 'Spain'], aliases: ['france'], hint: 'Approved by a joint session of Parliament at Versailles.', exp: 'In March 2024, France became the first country to explicitly guarantee abortion as a constitutional freedom.' },
+      { id: 46, hb: 'Handbook #920', cat: 'Major 2024–2025 Milestones', q: "Who became Mexico's first female President?", a: 'Claudia Sheinbaum', d: ['Dina Boluarte', 'Xiomara Castro', 'Dilma Rousseff'], aliases: ['claudia sheinbaum', 'sheinbaum'], hint: 'Climate scientist and former Mayor of Mexico City.', exp: 'Claudia Sheinbaum took office in October 2024 as Mexico’s first female President.' },
+      { id: 47, hb: 'Handbook #655', cat: 'Major 2024–2025 Milestones', q: "Who was elected as Namibia's first female President?", a: 'Netumbo Nandi-Ndaitwah', d: ['Samia Suluhu Hassan', 'Ellen Johnson Sirleaf', 'Sahle-Work Zewde'], aliases: ['netumbo nandi-ndaitwah', 'nandi-ndaitwah', 'netumbo'], hint: 'Veteran SWAPO leader and former Vice President.', exp: 'Netumbo Nandi-Ndaitwah was elected and inaugurated as Namibia’s first female President.' },
+      { id: 48, hb: 'Handbook #599', cat: 'Major 2024–2025 Milestones', q: 'Who was elected in 2025 as the first female and first African President of the International Olympic Committee (IOC)?', a: 'Kirsty Coventry', d: ['Thomas Bach', 'Sebastian Coe', 'Nawal El Moutawakel'], aliases: ['kirsty coventry', 'coventry'], hint: 'Former Olympic swimming gold medalist from Zimbabwe.', exp: 'Zimbabwe’s Kirsty Coventry was elected in 2025 as the first female and first African IOC President.' },
+      { id: 49, hb: 'Handbook #94', cat: 'Major 2024–2025 Milestones', q: 'Who was elected as the 47th President of the United States (returning for a second non-consecutive term)?', a: 'Donald Trump', d: ['Joe Biden', 'J.D. Vance', 'Kamala Harris'], aliases: ['donald trump', 'trump'], hint: 'Previously served as the 45th President.', exp: 'Donald Trump became the 47th US President in January 2025, only the second US president to serve non-consecutive terms.' },
+      { id: 50, hb: 'Handbook #1269', cat: 'Major 2024–2025 Milestones', q: 'Which archipelago did the British government agree to return to Mauritius after 60 years of colonial separation?', a: 'Chagos Islands', d: ['Falkland Islands', 'Seychelles', 'Andaman Islands'], aliases: ['chagos', 'chagos islands'], hint: 'Includes the strategic island of Diego Garcia.', exp: 'The UK agreed to transfer sovereignty of the Chagos Archipelago back to Mauritius after 60 years.' },
+      { id: 51, hb: 'Handbook #380', cat: 'Major 2024–2025 Milestones', q: 'What is the name of the official digital government payment platform launched by Sri Lanka in 2025?', a: 'GovPay', d: ['LankaPay', 'eGovLK', 'PaySL'], aliases: ['govpay', 'gov pay'], hint: 'Combines "Gov" and "Pay".', exp: 'GovPay was launched in 2025 to enable citizens to make seamless digital payments for government services.' },
+      { id: 52, hb: 'Handbook #73', cat: 'Major 2024–2025 Milestones', q: 'What is the name of the national initiative launched in Sri Lanka in 2025 to uplift society, economy, environment, and governance?', a: 'Clean Sri Lanka', d: ['Green Sri Lanka', 'Praja Shakthi', 'Smart Sri Lanka'], aliases: ['clean sri lanka', 'clean srilanka'], hint: 'Three-word national campaign launched on January 1, 2025.', exp: 'Clean Sri Lanka is a nationwide ethical, environmental, and governance transformation program launched in 2025.' },
+      { id: 53, hb: 'Handbook #725', cat: 'Major 2024–2025 Milestones', q: 'Which satellite-based high-speed internet service was newly launched in Sri Lanka in 2025?', a: 'Starlink', d: ['OneWeb', 'Project Kuiper', 'HughesNet'], aliases: ['starlink'], hint: 'Operated by SpaceX.', exp: 'SpaceX’s Starlink low-Earth-orbit satellite broadband service received approval and launched in Sri Lanka.' },
+      { id: 54, hb: 'Handbook #840', cat: 'Major 2024–2025 Milestones', q: 'Which two Sri Lankan historical documentary collections were inscribed by UNESCO as Memory of the World heritage in 2025?', a: 'Panadura Vadaya & Tri-Lingual Inscription (Thribhasha Sellipiya)', d: ['Mahavamsa & Culavamsa', 'Kandyan Convention & Sigiriya Graffiti', 'Dipavamsa & Tripitaka'], aliases: ['panadura vadaya', 'thribhasha sellipiya', 'tri-lingual inscription', 'panadura'], hint: 'One is the 1873 debate; the other is the Galle trilingual slab.', exp: 'UNESCO inscribed the Panadura Vadaya (Panadura Debate) records and the Galle Tri-Lingual Inscription in 2025.' },
+      { id: 55, hb: 'Handbook #938', cat: 'Major 2024–2025 Milestones', q: 'Which ancient Sri Lankan historical chronicle was inscribed by UNESCO on the Memory of the World Register?', a: 'Mahavamsa', d: ['Dipavamsa', 'Rajavaliya', 'Thupavamsa'], aliases: ['mahavamsa'], hint: 'Written in Pali by Ven. Mahanama Thero.', exp: 'The Mahavamsa, Sri Lanka’s great historical chronicle, was inscribed on UNESCO’s Memory of the World Register.' },
+      { id: 56, hb: 'Handbook #1239', cat: 'Major 2024–2025 Milestones', q: 'What historic global health agreement was adopted by World Health Organization (WHO) member states in 2025?', a: 'Pandemic Treaty', d: ['Geneva Health Charter', 'Global Vaccine Accord', 'Ottawa Health Pact'], aliases: ['pandemic treaty', 'pandemic agreement'], hint: 'Designed to strengthen global preparedness against future pandemics.', exp: 'WHO member states finalized the historic Pandemic Treaty (Pandemic Agreement) in 2025.' },
+      { id: 57, hb: 'Handbook #89', cat: 'Major 2024–2025 Milestones', q: 'What is the name of the Chinese AI model launched in 2025 as a major open-weight rival to ChatGPT (founded by Liang Wenfeng)?', a: 'DeepSeek', d: ['Qwen', 'Ernie Bot', 'Claude'], aliases: ['deepseek', 'deep seek'], hint: 'Gained worldwide attention in January 2025 with its R1 reasoning model.', exp: 'DeepSeek, founded by Liang Wenfeng, disrupted the global AI industry in early 2025 with its open-weight models.' },
+      { id: 58, hb: 'Handbook #84', cat: 'Major 2024–2025 Milestones', q: 'Which African nation formally abolished the death penalty at the end of 2024 / early 2025?', a: 'Zimbabwe', d: ['Kenya', 'Zambia', 'Ghana'], aliases: ['zimbabwe'], hint: 'Southern African nation whose capital is Harare.', exp: 'Zimbabwe signed the Death Penalty Abolition Act into law, formally ending capital punishment.' },
+      { id: 59, hb: 'Handbook #1287', cat: 'Major 2024–2025 Milestones', q: "According to IMF projections in 2025, which country overtook Japan to become the world's fourth-largest economy?", a: 'India', d: ['Germany', 'United Kingdom', 'Brazil'], aliases: ['india'], hint: 'South Asia’s largest economy.', exp: 'IMF data in 2025 projected India overtaking Japan to become the world’s 4th-largest economy.' },
+      { id: 60, hb: 'Handbook #1268', cat: 'Major 2024–2025 Milestones', q: 'Which European country passed landmark legislation in 2025 to raise its statutory retirement age to 70 (the highest in Europe)?', a: 'Denmark', d: ['France', 'Germany', 'Sweden'], aliases: ['denmark'], hint: 'Nordic country whose capital is Copenhagen.', exp: 'Denmark’s parliament voted in 2025 to raise the state retirement age to 70 by 2040, the highest in Europe.' },
+
+      // === CATEGORY 4: World Orgs, Future Events & Science/GK (20 Questions) ===
+      { id: 61, hb: 'Handbook #276', cat: 'World Orgs & Future Events', q: "Which three countries are co-hosting the 2026 FIFA Men's World Cup?", a: 'USA, Canada, and Mexico', d: ['Spain, Portugal, and Morocco', 'England, Scotland, and Ireland', 'Argentina, Uruguay, and Paraguay'], aliases: ['usa canada mexico', 'united states canada mexico'], hint: 'Three North American nations.', exp: 'The 2026 FIFA World Cup is jointly hosted by the United States, Canada, and Mexico.' },
+      { id: 62, hb: 'Handbook #6', cat: 'World Orgs & Future Events', q: "Which South American country will host the 2027 FIFA Women's World Cup (the first in South America)?", a: 'Brazil', d: ['Argentina', 'Colombia', 'Chile'], aliases: ['brazil'], hint: 'Five-time Men’s World Cup champions.', exp: 'FIFA selected Brazil to host the 2027 Women’s World Cup—the first ever staged in South America.' },
+      { id: 63, hb: 'Handbook #189', cat: 'World Orgs & Future Events', q: "Which three main host nations will stage the 2030 FIFA Men's World Cup?", a: 'Spain, Portugal, and Morocco', d: ['USA, Canada, and Mexico', 'Italy, Greece, and Egypt', 'France, Germany, and Belgium'], aliases: ['spain portugal morocco'], hint: 'Spans Iberia in Europe and North Africa.', exp: 'Spain, Portugal, and Morocco are the primary co-hosts of the 2030 FIFA World Cup.' },
+      { id: 64, hb: 'Handbook #5', cat: 'World Orgs & Future Events', q: "Which country has been selected to host the 2034 FIFA Men's World Cup?", a: 'Saudi Arabia', d: ['Qatar', 'United Arab Emirates', 'Australia'], aliases: ['saudi arabia'], hint: 'Middle Eastern nation whose capital is Riyadh.', exp: 'Saudi Arabia was confirmed by FIFA as the host nation for the 2034 Men’s World Cup.' },
+      { id: 65, hb: 'Handbook #858', cat: 'World Orgs & Future Events', q: 'Which city will host the 2028 Summer Olympic Games (where Cricket will return to the Olympics)?', a: 'Los Angeles, USA', d: ['Brisbane, Australia', 'Paris, France', 'Tokyo, Japan'], aliases: ['los angeles', 'la', 'usa'], hint: 'Major California city hosting the Games for the third time.', exp: 'Los Angeles, USA will host the 2028 Summer Olympics, featuring the return of Cricket.' },
+      { id: 66, hb: 'Handbook #414', cat: 'World Orgs & Future Events', q: 'Which Australian city will host the 2032 Summer Olympic Games?', a: 'Brisbane, Australia', d: ['Sydney, Australia', 'Melbourne, Australia', 'Perth, Australia'], aliases: ['brisbane', 'australia', 'brisbane australia'], hint: 'Capital of Queensland.', exp: 'Brisbane, Australia has been selected to host the 35th Summer Olympic Games in 2032.' },
+      { id: 67, hb: 'Handbook #635', cat: 'World Orgs & Future Events', q: 'Which city is hosting the 2026 Commonwealth Games?', a: 'Glasgow, Scotland', d: ['Birmingham, England', 'Victoria, Australia', 'Kuala Lumpur, Malaysia'], aliases: ['glasgow', 'scotland', 'glasgow scotland'], hint: 'Stepped in after Victoria, Australia withdrew.', exp: 'Glasgow, Scotland is hosting the 2026 Commonwealth Games.' },
+      { id: 68, hb: 'Handbook #122', cat: 'World Orgs & Future Events', q: "Which country is hosting the 2026 ICC Women's T20 World Cup?", a: 'England', d: ['India', 'Australia', 'South Africa'], aliases: ['england', 'uk'], hint: 'Home of Lord’s Cricket Ground.', exp: 'England (and Wales) is hosting the 2026 ICC Women’s T20 World Cup.' },
+      { id: 69, hb: 'Handbook #743', cat: 'World Orgs & Future Events', q: 'Where is the headquarters of the Asian Development Bank (ADB) located?', a: 'Manila, Philippines', d: ['Beijing, China', 'Tokyo, Japan', 'Singapore'], aliases: ['manila', 'philippines', 'manila philippines'], hint: 'Capital city of the Philippines.', exp: 'The Asian Development Bank (ADB), founded in 1966, is headquartered in Manila, Philippines.' },
+      { id: 70, hb: 'Handbook #262', cat: 'World Orgs & Future Events', q: 'Where is the headquarters of UN Tourism (formerly UNWTO) located?', a: 'Madrid, Spain', d: ['Geneva, Switzerland', 'Paris, France', 'Rome, Italy'], aliases: ['madrid', 'spain', 'madrid spain'], hint: 'Capital city of Spain.', exp: 'UN Tourism (formerly the World Tourism Organization, UNWTO) is headquartered in Madrid, Spain.' },
+      { id: 71, hb: 'Handbook #775', cat: 'World Orgs & Future Events', q: 'In which year was BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation) founded?', a: '1997', d: ['1985', '1967', '2004'], aliases: ['1997'], hint: 'Founded via the Bangkok Declaration.', exp: 'BIMSTEC was established on June 6, 1997 through the Bangkok Declaration.' },
+      { id: 72, hb: 'Handbook #1069', cat: 'World Orgs & Future Events', q: 'In which year was the Non-Aligned Movement (NAM) formally founded?', a: '1961', d: ['1955', '1945', '1976'], aliases: ['1961'], hint: 'First Summit was held in Belgrade, Yugoslavia.', exp: 'The Non-Aligned Movement (NAM) was formally established at the 1961 Belgrade Conference.' },
+      { id: 73, hb: 'Handbook #332', cat: 'World Orgs & Future Events', q: 'In which country was the historic first Asian-African Conference (Bandung Conference) held in 1955?', a: 'Indonesia', d: ['India', 'Egypt', 'Sri Lanka'], aliases: ['indonesia', 'bandung'], hint: 'Named after the city of Bandung.', exp: 'The 1955 Bandung Conference in Indonesia laid the groundwork for the Non-Aligned Movement.' },
+      { id: 74, hb: 'Handbook #368', cat: 'World Orgs & Future Events', q: 'What does the UN acronym UNRWA stand for?', a: 'United Nations Relief and Works Agency', d: ['United Nations Refugee Welfare Association', 'United Nations Regional Water Authority', 'United Nations Relief and World Aid'], aliases: ['united nations relief and works agency'], hint: 'Provides humanitarian aid to Palestine refugees.', exp: 'UNRWA stands for the United Nations Relief and Works Agency (for Palestine Refugees in the Near East).' },
+      { id: 75, hb: 'Handbook #1255', cat: 'World Orgs & Future Events', q: 'How many member states currently belong to the European Union (EU)?', a: '27', d: ['28', '25', '32'], aliases: ['27'], hint: 'Reduced from 28 following Brexit.', exp: 'Following the UK’s withdrawal (Brexit), the European Union consists of 27 member states.' },
+      { id: 76, hb: 'Handbook #860', cat: 'World Orgs & Future Events', q: "Which country became the world's first carbon-negative nation (and is famous for its Gross National Happiness policy)?", a: 'Bhutan', d: ['Nepal', 'Costa Rica', 'Iceland'], aliases: ['bhutan'], hint: 'Himalayan kingdom in South Asia.', exp: 'Bhutan absorbs more carbon dioxide than it emits, making it the world’s first carbon-negative country.' },
+      { id: 77, hb: 'Handbook #318', cat: 'World Orgs & Future Events', q: "What is the acronym of Japan's national space agency?", a: 'JAXA', d: ['ISRO', 'CNSA', 'ESA'], aliases: ['jaxa', 'japan aerospace exploration agency'], hint: 'Four-letter acronym starting with J.', exp: 'JAXA stands for the Japan Aerospace Exploration Agency.' },
+      { id: 78, hb: 'Handbook #809', cat: 'World Orgs & Future Events', q: 'Who was the first woman to travel into space (in 1963)?', a: 'Valentina Tereshkova', d: ['Sally Ride', 'Sunita Williams', 'Kalpana Chawla'], aliases: ['valentina tereshkova', 'tereshkova'], hint: 'Soviet cosmonaut who flew aboard Vostok 6.', exp: 'Valentina Tereshkova became the first woman in space on June 16, 1963.' },
+      { id: 79, hb: 'Handbook #26', cat: 'World Orgs & Future Events', q: 'Which date was officially proclaimed by the United Nations as World Meditation Day (proposed by India)?', a: 'December 21', d: ['June 21', 'October 10', 'March 21'], aliases: ['december 21', 'dec 21', '21 december'], hint: 'Coincides with the winter solstice, exactly 6 months after Yoga Day.', exp: 'The UN General Assembly proclaimed December 21 as World Meditation Day.' },
+      { id: 80, hb: 'Handbook #1041', cat: 'World Orgs & Future Events', q: 'Who authored the classic economics treatise "The Wealth of Nations"?', a: 'Adam Smith', d: ['Karl Marx', 'John Maynard Keynes', 'David Ricardo'], aliases: ['adam smith'], hint: 'Scottish economist known as the Father of Modern Economics.', exp: 'Published in 1776, "The Wealth of Nations" by Adam Smith is a foundational work of classical economics.' },
+    ];
+
+    const STATUSES = ['All', 'Unanswered', 'Flagged', 'Missed'];
+    const STORAGE_KEY = 'ulaga_valam_evergreen_v2';
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      return {
+        mode: 'practice',        // 'practice' | 'exam'
+        format: 'mcq',           // 'mcq' | 'short'
+        categoryFilter: 'All',
+        statusFilter: 'All',
+        retryMissedOnly: false,
+        examSubmitted: false,
+        timerSeconds: 3600,
+        darkMode: false,
+        activeQ: 1,
+        answers: {},             // { [id]: { mcq, short, checked, revealed, hintShown, overrideCorrect } }
+        flagged: {},             // { [id]: true }
+      };
+    }
+
+    let state = createDefaultState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let navOpen = true;
+    let modalCallback = null;
+
+    // Deterministic seeded shuffle per question
+    const shuffledOptions = {};
+    QUESTIONS.forEach((q) => {
+      const opts = [q.a, ...q.d];
+      let seed = q.id * 53 + 131;
+      for (let i = opts.length - 1; i > 0; i--) {
+        seed = (seed * 16807) % 2147483647;
+        const j = seed % (i + 1);
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      shuffledOptions[q.id] = opts;
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...createDefaultState(), ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function getAns(id) {
+      if (!state.answers[id]) {
+        state.answers[id] = {
+          mcq: null,
+          short: '',
+          checked: false,
+          revealed: false,
+          hintShown: false,
+          overrideCorrect: false,
+        };
+      }
+      return state.answers[id];
+    }
+
+    // =========================================================================
+    // 3. GRADING & FUZZY KEYWORD MATCHING
+    // =========================================================================
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"’]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkShortMatch(userText, q) {
+      const u = normalize(userText);
+      if (!u) return false;
+      const full = normalize(q.a);
+      if (u === full) return true;
+      const noParen = normalize(q.a.replace(/\(.*?\)/g, ''));
+      if (noParen && u === noParen) return true;
+      if (Array.isArray(q.aliases)) {
+        for (const al of q.aliases) {
+          const na = normalize(al);
+          if (u === na || (na.length >= 4 && u.includes(na))) return true;
+        }
+      }
+      return false;
+    }
+
+    function isAnswered(q) {
+      const a = state.answers[q.id];
+      if (!a) return false;
+      return state.format === 'mcq' ? a.mcq !== null : a.short.trim().length > 0;
+    }
+
+    function isGraded(q) {
+      if (state.mode === 'exam') return state.examSubmitted;
+      const a = state.answers[q.id];
+      if (!a) return false;
+      return state.format === 'mcq' ? a.mcq !== null : (a.checked || a.revealed);
+    }
+
+    function isCorrect(q) {
+      const a = state.answers[q.id];
+      if (!a) return false;
+      if (state.format === 'mcq') return a.mcq === q.a;
+      if (a.overrideCorrect) return true;
+      return checkShortMatch(a.short, q);
+    }
+
+    function isMissed(q) {
+      return isGraded(q) && !isCorrect(q);
+    }
+
+    // =========================================================================
+    // 4. THEME, MODAL, TOAST & TIMER
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add('dark');
+        document.getElementById('themeIconMobile').textContent = '☀️';
+        document.getElementById('themeIconDesktop').textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeIconMobile').textContent = '🌙';
+        document.getElementById('themeIconDesktop').textContent = '🌙';
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel = 'Confirm', danger = false) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmLabel;
+      btn.className = danger
+        ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white transition'
+        : 'px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition';
+      modalCallback = onConfirm;
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      disp.textContent = formatTime(state.timerSeconds);
+      if (state.timerSeconds <= 600 && state.timerSeconds > 0) {
+        disp.classList.add('text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      } else {
+        disp.classList.remove('text-rose-600', 'dark:text-rose-400', 'timer-urgent');
+      }
+      btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimer();
+      } else {
+        if (state.timerSeconds <= 0) state.timerSeconds = 3600;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          updateTimerUI();
+          if (state.timerSeconds % 5 === 0) saveState();
+          if (state.timerSeconds === 0) {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            showToast('⏰ Time is up! Your exam has been graded.');
+          }
+        }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.retryMissedOnly && !isMissed(q)) return false;
+        if (state.categoryFilter !== 'All' && q.cat !== state.categoryFilter) return false;
+        if (state.statusFilter === 'Unanswered' && isAnswered(q)) return false;
+        if (state.statusFilter === 'Flagged' && !state.flagged[q.id]) return false;
+        if (state.statusFilter === 'Missed' && !isMissed(q)) return false;
+        return true;
+      });
+    }
+
+    function renderHeaderControls() {
+      const activeBtn = 'bg-slate-900 dark:bg-teal-600 text-white shadow-sm';
+      const idleBtn = 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+
+      document.getElementById('btnModePractice').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'practice' ? activeBtn : idleBtn}`;
+      document.getElementById('btnModeExam').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.mode === 'exam' ? activeBtn : idleBtn}`;
+
+      document.getElementById('btnFormatMcq').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.format === 'mcq' ? activeBtn : idleBtn}`;
+      document.getElementById('btnFormatShort').className =
+        `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.format === 'short' ? activeBtn : idleBtn}`;
+
+      const timerBar = document.getElementById('examTimerBar');
+      const submitTop = document.getElementById('btnSubmitExamTop');
+      const examBottom = document.getElementById('examBottomBar');
+      const modeHint = document.getElementById('modeHintLabel');
+
+      if (state.mode === 'exam') {
+        timerBar.classList.remove('hidden');
+        timerBar.classList.add('inline-flex');
+        if (!state.examSubmitted) {
+          submitTop.classList.remove('hidden');
+          examBottom.classList.remove('hidden');
+          modeHint.textContent = 'Exam Mode: Silent recording until Submit Exam';
+        } else {
+          submitTop.classList.add('hidden');
+          examBottom.classList.add('hidden');
+          modeHint.textContent = 'Exam Submitted: Review your results & explanations below';
+        }
+      } else {
+        timerBar.classList.add('hidden');
+        timerBar.classList.remove('inline-flex');
+        submitTop.classList.add('hidden');
+        examBottom.classList.add('hidden');
+        modeHint.textContent = 'Practice Mode: Instant feedback & explanations enabled';
+      }
+
+      // Category Pills
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map((c) => {
+        const active = state.categoryFilter === c.key;
+        return `<button type="button" data-cat="${c.key}"
+          class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
+            active
+              ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
+              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }">${c.label}</button>`;
+      }).join('');
+
+      // Status Pills
+      document.getElementById('statusPills').innerHTML = STATUSES.map((st) => {
+        const active = state.statusFilter === st;
+        return `<button type="button" data-status="${st}"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition border ${
+            active
+              ? 'bg-slate-900 dark:bg-teal-500 text-white border-slate-900 dark:border-teal-500'
+              : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
+          }">${st}</button>`;
+      }).join('');
+
+      // Retry Missed controls
+      const retryBanner = document.getElementById('retryBanner');
+      const btnRetry = document.getElementById('btnRetryMissed');
+      const btnExit = document.getElementById('btnExitRetryMissed');
+      if (state.retryMissedOnly) {
+        retryBanner.classList.remove('hidden');
+        btnRetry.classList.add('hidden');
+        btnExit.classList.remove('hidden');
+      } else {
+        retryBanner.classList.add('hidden');
+        btnRetry.classList.remove('hidden');
+        btnExit.classList.add('hidden');
+      }
+    }
+
+    function renderAnalytics() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let totalGraded = 0;
+      let totalMissed = 0;
+
+      const byCat = {
+        'SL Polity & Law': { label: 'SL Polity & Law', correct: 0, total: 20 },
+        'SL Geography & Heritage': { label: 'SL Geo & Heritage', correct: 0, total: 20 },
+        'Major 2024–2025 Milestones': { label: '2024–25 Milestones', correct: 0, total: 20 },
+        'World Orgs & Future Events': { label: 'World & Future', correct: 0, total: 20 },
+      };
+
+      QUESTIONS.forEach((q) => {
+        if (isAnswered(q)) totalAnswered++;
+        if (isGraded(q)) {
+          totalGraded++;
+          if (isCorrect(q)) {
+            totalCorrect++;
+            byCat[q.cat].correct++;
+          } else {
+            totalMissed++;
+          }
+        }
+      });
+
+      const gradedPct = totalGraded > 0 ? Math.round((totalCorrect / totalGraded) * 100) : 0;
+      const overallPct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+
+      document.getElementById('liveScoreBadge').textContent = `Score: ${totalCorrect} / 80 (${overallPct}%)`;
+      document.getElementById('kpiScore').textContent = `${totalCorrect} / 80`;
+      document.getElementById('kpiPercent').textContent = `${gradedPct}%`;
+      document.getElementById('kpiAnswered').textContent = `${totalAnswered} / 80`;
+      document.getElementById('kpiMissedCount').textContent = `${totalMissed} Missed`;
+
+      // Pass (50%) and Competitive Target (70%+) Badges
+      const badge = document.getElementById('benchmarkBadge');
+      if (totalGraded === 0) {
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+        badge.textContent = 'Target: Pass 50% · Competitive 70%+';
+      } else if (overallPct >= 70) {
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200';
+        badge.textContent = '🏆 Competitive Target Reached (70%+)';
+      } else if (overallPct >= 50) {
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200';
+        badge.textContent = '✅ Pass Benchmark Reached (50%+)';
+      } else {
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200';
+        badge.textContent = '📈 Keep Drilling · Pass 50% | Target 70%+';
+      }
+
+      document.getElementById('btnRetryMissed').disabled = totalMissed === 0;
+
+      document.getElementById('categoryChart').innerHTML = Object.values(byCat).map((info) => {
+        const cPct = Math.round((info.correct / info.total) * 100);
+        return `
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="w-32 truncate font-bold text-slate-600 dark:text-slate-300">${info.label}</span>
+            <div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-teal-600 dark:bg-teal-400 transition-all duration-300" style="width: ${cPct}%"></div>
+            </div>
+            <span class="w-16 text-right font-mono font-semibold text-slate-700 dark:text-slate-300">${info.correct}/20 (${cPct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      document.getElementById('navigatorGrid').innerHTML = QUESTIONS.map((q) => {
+        const answered = isAnswered(q);
+        const graded = isGraded(q);
+        const correct = isCorrect(q);
+        const flagged = !!state.flagged[q.id];
+        const isActive = state.activeQ === q.id;
+
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+        if (graded) {
+          cls = correct
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        } else if (answered) {
+          cls = 'bg-teal-600 text-white border-teal-700';
+        }
+
+        const ring = flagged
+          ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900'
+          : (isActive ? 'ring-2 ring-teal-500 ring-offset-1 dark:ring-offset-slate-900' : '');
+
+        return `<button type="button" data-jump="${q.id}" title="Q${q.id} (${q.hb} · ${q.cat})"
+          class="h-8 rounded-lg text-xs font-bold border transition hover:scale-105 ${cls} ${ring}">
+          ${q.id}
+        </button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      document.getElementById('visibleCountLabel').textContent =
+        `Showing ${list.length} of ${QUESTIONS.length} questions`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+            <div class="text-3xl mb-2">✨</div>
+            <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">No questions match this filter</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try switching the Category or Status filter above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const catColors = {
+        'SL Polity & Law': 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200',
+        'SL Geography & Heritage': 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
+        'Major 2024–2025 Milestones': 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200',
+        'World Orgs & Future Events': 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200',
+      };
+
+      container.innerHTML = list.map((q) => {
+        const ans = getAns(q.id);
+        const graded = isGraded(q);
+        const correct = isCorrect(q);
+        const flagged = !!state.flagged[q.id];
+        const isActive = state.activeQ === q.id;
+
+        let cardBorder = isActive
+          ? 'border-teal-500 dark:border-teal-400 ring-1 ring-teal-300 dark:ring-teal-700'
+          : 'border-slate-200 dark:border-slate-800';
+        if (graded) {
+          cardBorder = correct
+            ? 'border-emerald-300 dark:border-emerald-800'
+            : 'border-rose-300 dark:border-rose-800';
+        }
+
+        let bodyHtml = '';
+        if (state.format === 'mcq') {
+          const opts = shuffledOptions[q.id];
+          const letters = ['A', 'B', 'C', 'D'];
+          const disabledAttr = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+          bodyHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${opts.map((opt, idx) => {
+                const selected = ans.mcq === opt;
+                let optStyle = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-teal-500 dark:hover:border-teal-400 text-slate-800 dark:text-slate-100';
+                if (graded) {
+                  if (opt === q.a) {
+                    optStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-100 font-semibold';
+                  } else if (selected && opt !== q.a) {
+                    optStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-100';
+                  } else {
+                    optStyle = 'bg-slate-50/50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500';
+                  }
+                } else if (selected) {
+                  optStyle = 'bg-teal-50 dark:bg-teal-950/60 border-teal-600 text-teal-900 dark:text-teal-100 font-semibold ring-1 ring-teal-600';
+                }
+                return `
+                  <button type="button" data-mcq-q="${q.id}" data-mcq-val="${opt.replace(/"/g, '&quot;')}" ${disabledAttr}
+                    class="w-full text-left p-3 rounded-xl border text-sm transition flex items-start gap-2.5 ${optStyle}">
+                    <span class="shrink-0 w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center ${
+                      selected ? 'bg-teal-600 text-white' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-600'
+                    }">${letters[idx]}</span>
+                    <span class="leading-snug">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          const disabledInput = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+          bodyHtml = `
+            <div class="mt-4 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" data-short-input="${q.id}" value="${ans.short.replace(/"/g, '&quot;')}" ${disabledInput}
+                  placeholder="Type your answer and press Enter..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                ${state.mode === 'practice' ? `
+                  <button type="button" data-short-check="${q.id}"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition shrink-0">
+                    Check Answer
+                  </button>
+                ` : ''}
+              </div>
+
+              ${state.mode === 'practice' ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" data-short-hint="${q.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    💡 ${ans.hintShown ? 'Hide Hint' : 'Show Hint'}
+                  </button>
+                  <button type="button" data-short-reveal="${q.id}"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    👁 Reveal Answer
+                  </button>
+                </div>
+              ` : ''}
+
+              ${ans.hintShown && state.mode === 'practice' ? `
+                <div class="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                  <strong>Hint:</strong> ${q.hint}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        let feedbackHtml = '';
+        if (graded) {
+          feedbackHtml = `
+            <div class="mt-4 px-3.5 py-3 rounded-xl text-xs space-y-1.5 ${
+              correct
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                : 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+            }">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold">${correct ? '✅ Correct!' : '❌ Incorrect.'}</span>
+                  <span class="ml-1">Official Answer: <strong>${q.a}</strong></span>
+                </div>
+                ${state.format === 'short' ? `
+                  <button type="button" data-short-override="${q.id}"
+                    class="shrink-0 px-2.5 py-1 rounded-lg font-bold border transition ${
+                      ans.overrideCorrect
+                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600 hover:bg-slate-100'
+                    }">
+                    ${ans.overrideCorrect ? '✓ Marked Correct (Override)' : 'Override: Mark Correct'}
+                  </button>
+                ` : ''}
+              </div>
+              <p class="opacity-90 leading-relaxed">${q.exp}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <article id="q-card-${q.id}" data-card-q="${q.id}"
+            class="bg-white dark:bg-slate-900 rounded-2xl border ${cardBorder} shadow-sm p-4 sm:p-5 scroll-mt-40 transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900">
+                  Q${q.id}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ${q.hb}
+                </span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-bold ${catColors[q.cat]}">
+                  ${q.cat}
+                </span>
+              </div>
+
+              <button type="button" data-flag="${q.id}"
+                class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                  flagged
+                    ? 'bg-amber-100 dark:bg-amber-900/50 border-amber-400 text-amber-800 dark:text-amber-200'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700'
+                }">
+                ${flagged ? '🚩 Flagged' : '🏳️ Flag'}
+              </button>
+            </div>
+
+            <h3 class="mt-3 text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed">
+              ${q.q}
+            </h3>
+
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeaderControls();
+      updateTimerUI();
+      renderAnalytics();
+      renderNavigator();
+      renderQuestions();
+    }
+
+    function jumpToQuestion(id) {
+      state.activeQ = id;
+      let target = document.getElementById(`q-card-${id}`);
+      if (!target) {
+        state.categoryFilter = 'All';
+        state.statusFilter = 'All';
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+        target = document.getElementById(`q-card-${id}`);
+      } else {
+        saveState();
+        renderNavigator();
+        renderQuestions();
+        target = document.getElementById(`q-card-${id}`);
+      }
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & KEYBOARD SHORTCUTS (1-4, N/P, F)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Theme toggles
+      const toggleTheme = () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      };
+      document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
+
+      // Mode toggles
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        if (state.mode === 'practice') return;
+        stopTimer();
+        state.mode = 'practice';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        state.mode = 'exam';
+        saveState();
+        renderAll();
+      });
+
+      // Format toggles
+      document.getElementById('btnFormatMcq').addEventListener('click', () => {
+        state.format = 'mcq';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnFormatShort').addEventListener('click', () => {
+        state.format = 'short';
+        saveState();
+        renderAll();
+      });
+
+      // Timer controls
+      document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        stopTimer();
+        state.timerSeconds = 3600;
+        saveState();
+        updateTimerUI();
+      });
+
+      // Submit Exam
+      const handleExamSubmit = () => {
+        const answeredCount = QUESTIONS.filter(isAnswered).length;
+        const unansweredCount = QUESTIONS.length - answeredCount;
+        const flaggedCount = Object.values(state.flagged).filter(Boolean).length;
+        openModal(
+          'Submit Exam Paper?',
+          `Answered: ${answeredCount} / 80\nUnanswered: ${unansweredCount}\nFlagged for Review: ${flaggedCount}\n\nSubmitting will lock your exam answers and reveal your full score and category analytics.`,
+          () => {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('✅ Exam submitted! Review your analytics above.');
+          },
+          'Submit Exam'
+        );
+      };
+      document.getElementById('btnSubmitExamTop').addEventListener('click', handleExamSubmit);
+      document.getElementById('btnSubmitExamBottom').addEventListener('click', handleExamSubmit);
+
+      // Reset Progress
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        openModal(
+          'Reset All Progress?',
+          'This will clear all saved answers, flags, and timer progress across all 80 questions. This action cannot be undone.',
+          () => {
+            stopTimer();
+            const keepDark = state.darkMode;
+            state = createDefaultState();
+            state.darkMode = keepDark;
+            saveState();
+            renderAll();
+            showToast('All progress has been reset.');
+          },
+          'Yes, Reset All',
+          true
+        );
+      });
+
+      // Retry Missed
+      document.getElementById('btnRetryMissed').addEventListener('click', () => {
+        state.retryMissedOnly = true;
+        state.categoryFilter = 'All';
+        state.statusFilter = 'All';
+        saveState();
+        renderAll();
+      });
+      const exitRetry = () => {
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+      };
+      document.getElementById('btnExitRetryMissed').addEventListener('click', exitRetry);
+      document.getElementById('btnBannerExitRetry').addEventListener('click', exitRetry);
+
+      // Collapsible Navigator
+      document.getElementById('navCollapseBtn').addEventListener('click', () => {
+        navOpen = !navOpen;
+        document.getElementById('navBody').classList.toggle('hidden', !navOpen);
+        document.getElementById('navCollapseIcon').textContent = navOpen ? '▼' : '▶';
+      });
+
+      // Modal controls
+      document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof modalCallback === 'function') modalCallback();
+        closeModal();
+      });
+
+      // Category & Status filter clicks
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.categoryFilter = btn.dataset.cat;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('statusPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        state.statusFilter = btn.dataset.status;
+        saveState();
+        renderAll();
+      });
+
+      // Navigator jump
+      document.getElementById('navigatorGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        jumpToQuestion(Number(btn.dataset.jump));
+      });
+
+      // Delegated Question Card interactions
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-card-q]');
+        if (card) state.activeQ = Number(card.dataset.cardQ);
+
+        const flagBtn = e.target.closest('[data-flag]');
+        if (flagBtn) {
+          const id = Number(flagBtn.dataset.flag);
+          state.flagged[id] = !state.flagged[id];
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const mcqBtn = e.target.closest('[data-mcq-q]');
+        if (mcqBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const id = Number(mcqBtn.dataset.mcqQ);
+          getAns(id).mcq = mcqBtn.dataset.mcqVal;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const checkBtn = e.target.closest('[data-short-check]');
+        if (checkBtn) {
+          getAns(Number(checkBtn.dataset.shortCheck)).checked = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const hintBtn = e.target.closest('[data-short-hint]');
+        if (hintBtn) {
+          const a = getAns(Number(hintBtn.dataset.shortHint));
+          a.hintShown = !a.hintShown;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const revBtn = e.target.closest('[data-short-reveal]');
+        if (revBtn) {
+          getAns(Number(revBtn.dataset.shortReveal)).revealed = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const ovBtn = e.target.closest('[data-short-override]');
+        if (ovBtn) {
+          const a = getAns(Number(ovBtn.dataset.shortOverride));
+          a.overrideCorrect = !a.overrideCorrect;
+          saveState();
+          renderAll();
+          return;
+        }
+      });
+
+      // Short-answer typing
+      qContainer.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-short-input]');
+        if (!inp) return;
+        const id = Number(inp.dataset.shortInput);
+        state.activeQ = id;
+        getAns(id).short = inp.value;
+        saveState();
+        renderAnalytics();
+        renderNavigator();
+      });
+
+      // Enter key to check short answer in Practice Mode
+      qContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && state.mode === 'practice') {
+          const inp = e.target.closest('[data-short-input]');
+          if (!inp) return;
+          getAns(Number(inp.dataset.shortInput)).checked = true;
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Global Keyboard Shortcuts: 1-4 select MCQ, N/P next/prev, F flag
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (!document.getElementById('customModal').classList.contains('hidden')) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'n') {
+          e.preventDefault();
+          jumpToQuestion(Math.min(QUESTIONS.length, (state.activeQ || 1) + 1));
+          return;
+        }
+        if (key === 'p') {
+          e.preventDefault();
+          jumpToQuestion(Math.max(1, (state.activeQ || 1) - 1));
+          return;
+        }
+        if (key === 'f') {
+          e.preventDefault();
+          const qId = state.activeQ || 1;
+          state.flagged[qId] = !state.flagged[qId];
+          saveState();
+          renderAll();
+          return;
+        }
+        if (state.format === 'mcq' && ['1', '2', '3', '4'].includes(key)) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const qId = state.activeQ || 1;
+          const opts = shuffledOptions[qId];
+          const idx = Number(key) - 1;
+          if (opts && opts[idx]) {
+            getAns(qId).mcq = opts[idx];
+            saveState();
+            renderAll();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

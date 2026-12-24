@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka GK Compendium — Evergreen & Major Events Quiz (2026/2027 Edition)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME VARIABLES (100% Self-Contained, No External Deps)
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-soft-text: #115e59;
+      --accent: #1e293b;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --danger-border: #fda4af;
+      --danger-text: #9f1239;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-alt: #1e293b;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-soft-text: #5eead4;
+      --accent: #14b8a6;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --success-border: #065f46;
+      --success-text: #6ee7b7;
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: #881337;
+      --danger-text: #fda4af;
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --warn-border: #92400e;
+      --warn-text: #fcd34d;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =========================================================================
+       STICKY HEADER & PROGRESS BAR
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      padding: 12px 0;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill-teal {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .pill-green {
+      background: var(--success-soft);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+    }
+
+    .timer-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .timer-urgent {
+      color: var(--danger) !important;
+      animation: pulseUrgent 1s ease-in-out infinite;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover { filter: brightness(0.92); }
+
+    .btn-warn {
+      background: var(--warn);
+      color: #ffffff;
+    }
+    .btn-warn:hover { filter: brightness(0.92); }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .filter-pill.status-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* =========================================================================
+       ANALYTICS DASHBOARD
+       ========================================================================= */
+    .main-wrap {
+      padding: 20px 0 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .analytics-card {
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+
+    .analytics-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .chart-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      margin-top: 8px;
+    }
+
+    .chart-label {
+      width: 138px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chart-bar-bg {
+      flex: 1;
+      height: 9px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .chart-stat {
+      width: 74px;
+      text-align: right;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       WORKSPACE LAYOUT: NAVIGATOR + QUESTIONS
+       ========================================================================= */
+    .workspace {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .nav-panel {
+      position: sticky;
+      top: 156px;
+      overflow: hidden;
+    }
+
+    .nav-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: none;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-body {
+      padding: 12px;
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-item {
+      height: 32px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      transition: transform 0.12s ease;
+    }
+
+    .nav-item:hover { transform: scale(1.06); }
+    .nav-item.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-item.correct { background: var(--success); color: #fff; border-color: var(--success); }
+    .nav-item.incorrect { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .nav-item.flagged { box-shadow: 0 0 0 2px var(--warn); }
+    .nav-item.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+    /* =========================================================================
+       QUESTION CARDS
+       ========================================================================= */
+    .q-list-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .q-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      padding: 18px 20px;
+      scroll-margin-top: 165px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-card.active-card {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .q-card.card-correct { border-color: var(--success-border); }
+    .q-card.card-wrong { border-color: var(--danger-border); }
+
+    .q-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-num {
+      background: var(--text);
+      color: var(--surface);
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .tag-hb {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .tag-cat {
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .flag-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .q-text {
+      margin-top: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .mcq-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .mcq-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mcq-opt.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .mcq-opt.selected .mcq-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .mcq-opt.opt-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .mcq-opt.opt-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    .short-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .short-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .short-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.78rem;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .feedback-box.fb-correct {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-box.fb-wrong {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .fb-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .drill-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    /* =========================================================================
+       MODAL & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .modal-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .nav-panel {
+        position: static;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 220px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mcq-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(8, 1fr);
+      }
+      .kpi-val {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Academic Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="pill-badge pill-teal">2026/2027 Exam Ready</span>
+            <span id="liveScoreBadge" class="pill-badge pill-green">Score: 0 / 80 (0%)</span>
+          </div>
+          <h1 class="brand-title">Sri Lanka GK Compendium — Evergreen &amp; Major Events Quiz (2026/2027 Edition)</h1>
+          <p class="brand-sub">80 Curated Evergreen &amp; Landmark-Event Questions • English Edition</p>
+        </div>
+
+        <div class="header-actions">
+          <!-- Study Mode Toggle -->
+          <div class="segmented" role="group" aria-label="Study Mode">
+            <button id="btnModePractice" type="button" class="seg-btn">Practice Mode</button>
+            <button id="btnModeExam" type="button" class="seg-btn">Exam Mode</button>
+          </div>
+
+          <!-- Format Toggle -->
+          <div class="segmented" role="group" aria-label="Question Format">
+            <button id="btnFormatMcq" type="button" class="seg-btn">Multiple Choice (MCQ)</button>
+            <button id="btnFormatShort" type="button" class="seg-btn">Short-Answer Recall</button>
+          </div>
+
+          <!-- 60:00 Exam Countdown Timer -->
+          <div id="examTimerBar" class="timer-pill">
+            <span>⏱</span>
+            <span id="timerDisplay" class="timer-value">60:00</span>
+            <button id="btnTimerToggle" type="button" class="btn btn-primary btn-sm">Start</button>
+            <button id="btnTimerReset" type="button" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+
+          <button id="btnViewAnalytics" type="button" class="btn btn-ghost">📊 View Analytics</button>
+          <button id="btnSubmitExamTop" type="button" class="btn btn-success hidden">Submit Exam</button>
+          <button id="btnThemeToggle" type="button" class="btn btn-ghost" aria-label="Toggle Light/Dark Theme">🌙</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-track" title="Overall Answered Progress">
+        <div id="headerProgressBar" class="progress-fill"></div>
+      </div>
+
+      <!-- Category & Status Filters -->
+      <div class="filter-bar">
+        <div id="categoryPills" class="pill-group"></div>
+        <div class="pill-group">
+          <div id="statusPills" class="pill-group"></div>
+          <button id="btnResetProgressTop" type="button" class="btn btn-danger-soft">Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-wrap">
+    <!-- Results & Analytics Dashboard -->
+    <section id="analyticsSection" class="card analytics-card">
+      <div class="analytics-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 style="font-size:1rem;font-weight:800;">📊 Results &amp; Category Analytics</h2>
+            <span id="benchmarkBadge" class="pill-badge pill-teal">Target: Pass 50%+ · Competitive 70%+</span>
+          </div>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-top:3px;">
+            Auto-saved locally. MCQ shortcuts: <strong>1–4</strong> select, <strong>N / P</strong> next/prev, <strong>F</strong> flag.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btnRetryMissed" type="button" class="btn btn-warn">🎯 Retry Missed Questions Only</button>
+          <button id="btnExitRetryMissed" type="button" class="btn btn-ghost hidden">← Show All Questions</button>
+          <button id="btnResetProgressDash" type="button" class="btn btn-danger-soft">Reset All Progress</button>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Score</div>
+            <div id="kpiScore" class="kpi-val">0 / 80</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Accuracy</div>
+            <div id="kpiPercent" class="kpi-val">0%</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="kpiAnswered" class="kpi-val">0 / 80</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;">
+            <span>Category-by-Category Accuracy (20 Qs each)</span>
+            <span id="kpiMissedCount" style="color:var(--danger);">0 Missed</span>
+          </div>
+          <div id="categoryChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Retry Missed Banner -->
+    <div id="retryBanner" class="drill-banner hidden">
+      <span>🎯 <strong>Drill Mode Active:</strong> Showing only your missed questions. Correct them to clear your mistake log.</span>
+      <button id="btnBannerExitRetry" type="button" class="btn btn-ghost btn-sm">Exit Drill</button>
+    </div>
+
+    <!-- Workspace: Collapsible 1–80 Navigator + Questions -->
+    <div class="workspace">
+      <aside class="card nav-panel">
+        <button id="navCollapseBtn" type="button" class="nav-toggle-btn">
+          <span>🧭 Question Navigator (1–80)</span>
+          <span id="navCollapseIcon">▼</span>
+        </button>
+        <div id="navBody" class="nav-body">
+          <div class="nav-legend">
+            <span class="legend-item"><span class="dot" style="background:var(--success)"></span>Correct</span>
+            <span class="legend-item"><span class="dot" style="background:var(--danger)"></span>Incorrect</span>
+            <span class="legend-item"><span class="dot" style="background:var(--primary)"></span>Answered</span>
+            <span class="legend-item"><span class="dot" style="background:var(--warn)"></span>Flagged</span>
+          </div>
+          <div id="navigatorGrid" class="nav-grid"></div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="q-list-meta">
+          <span id="visibleCountLabel">Showing 80 of 80 questions</span>
+          <span id="modeHintLabel" style="color:var(--primary);font-weight:600;">Practice Mode: Instant feedback &amp; explanations enabled</span>
+        </div>
+
+        <div id="questionsContainer" class="q-stack"></div>
+
+        <div id="examBottomBar" class="hidden" style="margin-top:22px;display:flex;justify-content:center;">
+          <button id="btnSubmitExamBottom" type="button" class="btn btn-success" style="padding:12px 28px;font-size:0.88rem;">
+            ✅ Submit Exam &amp; View Full Analytics
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle" class="modal-title">Confirm Action</h3>
+      <p id="modalMessage" class="modal-msg"></p>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" type="button" class="btn btn-ghost">Cancel</button>
+        <button id="modalConfirmBtn" type="button" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 80 EXACT EVERGREEN & LANDMARK-EVENT QUESTIONS
+    // =========================================================================
+    const CATEGORIES = [
+      { key: 'All', label: 'All (80)' },
+      { key: 'SL Law & Polity', label: 'SL Law & Polity (20)' },
+      { key: 'SL History & Geo', label: 'SL History & Geo (20)' },
+      { key: 'World History & Orgs', label: 'World History & Orgs (20)' },
+      { key: 'Science & Milestones', label: 'Science & Milestones (20)' },
+    ];
+
+    const QUESTIONS = [
+      // --- CATEGORY 1: SL Law & Polity (20 Questions) ---
+      { id: 1, hb: 'Handbook #6', cat: 'SL Law & Polity', q: "Under which Act was Sri Lanka's Online Safety Act enacted in 2024?", a: 'Act No. 9 of 2024', aliases: ['act no 9 of 2024', '9 of 2024', 'no 9 of 2024', '2024 act no 9'], d: ['Act No. 12 of 2016', 'Act No. 20 of 1998', 'Act No. 16 of 2023'], hint: 'Single-digit Act number passed in 2024.', exp: "Sri Lanka's Online Safety Act was enacted as Act No. 9 of 2024." },
+      { id: 2, hb: 'Handbook #45 / #256', cat: 'SL Law & Polity', q: 'Which Act established the Right to Information (RTI) in Sri Lanka?', a: 'Act No. 12 of 2016', aliases: ['act no 12 of 2016', '12 of 2016', '2016', 'rti act 2016'], d: ['Act No. 9 of 2024', 'Act No. 11 of 1984', 'Act No. 42 of 1987'], hint: 'Passed in 2016 and operationalized in 2017.', exp: 'The Right to Information Act No. 12 of 2016 was enacted following the 19th Amendment and came into effect in 2017.' },
+      { id: 3, hb: 'Handbook #67 / #1198', cat: 'SL Law & Polity', q: 'In which year did Ceylon become the Republic of Sri Lanka?', a: '1972', aliases: ['1972', 'may 22 1972', '22 may 1972'], d: ['1948', '1978', '1956'], hint: 'The year of the First Republican Constitution.', exp: 'On May 22, 1972, under the First Republican Constitution, Ceylon severed constitutional ties with the British Crown and became the Republic of Sri Lanka.' },
+      { id: 4, hb: 'Handbook #75', cat: 'SL Law & Polity', q: 'Which court of first instance in Sri Lanka has jurisdiction over testamentary cases (wills and estates)?', a: 'District Court', aliases: ['district court', 'district courts'], d: ["Magistrate's Court", 'High Court', 'Primary Court'], hint: 'The primary court for original civil jurisdiction.', exp: 'The District Court exercises original civil jurisdiction in Sri Lanka, including testamentary, land, contract, and divorce matters.' },
+      { id: 5, hb: 'Handbook #331', cat: 'SL Law & Polity', q: 'Which Act was enacted in Sri Lanka to prohibit ragging and other forms of violence in educational institutions?', a: 'Act No. 20 of 1998', aliases: ['act no 20 of 1998', '20 of 1998', '1998'], d: ['Act No. 12 of 2016', 'Act No. 16 of 1978', 'Act No. 9 of 2003'], hint: 'Passed in the late 1990s.', exp: 'The Prohibition of Ragging and Other Forms of Violence in Educational Institutions Act No. 20 of 1998 criminalizes ragging.' },
+      { id: 6, hb: 'Handbook #351', cat: 'SL Law & Polity', q: 'Under which Article of the 1978 Constitution can the President of Sri Lanka grant a pardon?', a: 'Article 34', aliases: ['article 34', '34'], d: ['Article 126', 'Article 43', 'Article 14A'], hint: 'Located in Chapter VII of the Constitution.', exp: 'Article 34 (Chapter VII) of the 1978 Constitution empowers the President to grant pardons, reprieves, and remissions of punishment.' },
+      { id: 7, hb: 'Handbook #544 / #758', cat: 'SL Law & Polity', q: 'Which Amendment to the 1978 Constitution increased the number of Members of Parliament from 196 to 225?', a: '14th Amendment', aliases: ['14th amendment', '14th', '14', 'fourteenth amendment'], d: ['13th Amendment', '17th Amendment', '19th Amendment'], hint: 'Passed right after the 13th Amendment.', exp: 'The 14th Amendment (1988) expanded Parliament from 196 to 225 members by introducing 29 National List seats.' },
+      { id: 8, hb: 'Handbook #640', cat: 'SL Law & Polity', q: 'Which Constitutional Amendment established Provincial Councils in Sri Lanka in 1987?', a: '13th Amendment', aliases: ['13th amendment', '13th', '13', 'thirteenth amendment'], d: ['14th Amendment', '17th Amendment', '7th Amendment'], hint: 'Followed the Indo–Lanka Accord of 1987.', exp: 'The 13th Amendment (1987) introduced the Provincial Council system and made Tamil an official language alongside Sinhala.' },
+      { id: 9, hb: 'Handbook #640', cat: 'SL Law & Polity', q: 'Which Constitutional Amendment (2022) restored the Constitutional Council and curtailed executive presidential powers?', a: '21st Amendment', aliases: ['21st amendment', '21st', '21', 'twenty-first amendment'], d: ['18th Amendment', '20th Amendment', '17th Amendment'], hint: 'Introduced as the 22nd Amendment Bill, enacted as the 21st.', exp: 'Enacted in October 2022, the 21st Amendment restored the Constitutional Council, strengthened independent commissions, and re-barred dual citizens from Parliament and the Presidency.' },
+      { id: 10, hb: 'Handbook #734', cat: 'SL Law & Polity', q: 'Which Sri Lankan Constitution introduced a bicameral Parliament (House of Representatives and Senate)?', a: 'Soulbury Constitution', aliases: ['soulbury constitution', 'soulbury', '1947 constitution'], d: ['Donoughmore Constitution', '1972 Republican Constitution', '1978 Republican Constitution'], hint: 'Drafted with the assistance of Sir Ivor Jennings before Independence.', exp: 'The Soulbury Constitution (1947/1948) established a Westminster-style bicameral legislature consisting of the House of Representatives and the Senate.' },
+      { id: 11, hb: 'Handbook #800 / #843', cat: 'SL Law & Polity', q: "Which constitutional reform granted Universal Adult Franchise (including women's voting rights) in Sri Lanka in 1931?", a: 'Donoughmore Constitution', aliases: ['donoughmore constitution', 'donoughmore', 'donoughmore reforms'], d: ['Colebrooke–Cameron Reforms', 'Manning–Devonshire Reforms', 'Soulbury Constitution'], hint: 'Created the State Council and 7 Executive Committees.', exp: 'The Donoughmore Constitution of 1931 made Sri Lanka one of the first countries in Asia to grant Universal Adult Franchise to men and women aged 21 and over.' },
+      { id: 12, hb: 'Handbook #802', cat: 'SL Law & Polity', q: 'Which section of the Soulbury Constitution provided legal safeguards for minorities?', a: 'Section 29', aliases: ['section 29', '29', 'section 29(2)', 'article 29'], d: ['Section 18', 'Section 34', 'Section 50'], hint: 'A famous clause often tested in Sri Lankan constitutional history.', exp: 'Section 29(2) of the Soulbury Constitution prohibited Parliament from enacting laws that discriminated against or conferred privileges on any community or religion.' },
+      { id: 13, hb: 'Handbook #840 / #841', cat: 'SL Law & Polity', q: "Which 1833 colonial reform unified the island's administration into 5 provinces and abolished compulsory service (Rajakariya)?", a: 'Colebrooke–Cameron Reforms', aliases: ['colebrooke-cameron', 'colebrooke cameron', 'colebrooke', 'colebrooke-cameron reforms'], d: ['Crewe–McCallum Reforms', 'Manning Reforms', 'Donoughmore Reforms'], hint: 'Named after two British commissioners who also created the Executive and Legislative Councils.', exp: 'The 1833 Colebrooke–Cameron Reforms unified Upcountry and Low Country administration, created 5 provinces, abolished Rajakariya, and established a unified judicial system.' },
+      { id: 14, hb: 'Handbook #1090', cat: 'SL Law & Polity', q: "Who served as the first Leader of the Opposition in Sri Lanka's first Parliament?", a: 'Dr. N. M. Perera', aliases: ['n m perera', 'nm perera', 'dr n m perera', 'n.m. perera'], d: ['S. W. R. D. Bandaranaike', 'Dr. Colvin R. de Silva', 'Philip Gunawardena'], hint: 'A prominent Marxist leader of the Lanka Sama Samaja Party.', exp: "Dr. N. M. Perera became the first Leader of the Opposition in Ceylon's first Parliament after the 1947 election." },
+      { id: 15, hb: 'Handbook #1095', cat: 'SL Law & Polity', q: 'Which is the oldest political party in Sri Lanka?', a: 'Lanka Sama Samaja Party (LSSP)', aliases: ['lssp', 'lanka sama samaja party', 'sama samaja party'], d: ['United National Party (UNP)', 'Sri Lanka Freedom Party (SLFP)', 'Communist Party of Sri Lanka'], hint: 'Founded in 1935 by N. M. Perera, Colvin R. de Silva, and Philip Gunawardena.', exp: "Established in December 1935, the Lanka Sama Samaja Party (LSSP) is Sri Lanka's oldest political party." },
+      { id: 16, hb: 'Handbook #1110', cat: 'SL Law & Polity', q: "In which year was Sri Lanka's first parliamentary general election held under the Proportional Representation (PR) system?", a: '1989', aliases: ['1989', 'february 15 1989', '15 february 1989'], d: ['1978', '1982', '1994'], hint: 'Held 11 years after the 1978 Constitution introduced PR.', exp: 'Although introduced in 1978, the first parliamentary general election under Proportional Representation took place on February 15, 1989.' },
+      { id: 17, hb: 'Handbook #1249', cat: 'SL Law & Polity', q: "Who was the chief architect of Sri Lanka's 1972 First Republican Constitution?", a: 'Dr. Colvin R. de Silva', aliases: ['colvin r de silva', 'colvin r. de silva', 'dr colvin r de silva', 'colvin'], d: ['Sir Ivor Jennings', 'J. R. Jayewardene', 'Dr. N. M. Perera'], hint: "Minister of Constitutional Affairs in Sirimavo Bandaranaike's government.", exp: 'Dr. Colvin R. de Silva drafted the 1972 First Republican Constitution, which established the Republic of Sri Lanka.' },
+      { id: 18, hb: 'Handbook #1329', cat: 'SL Law & Polity', q: 'Within what time period must a Fundamental Rights violation petition be filed in the Supreme Court of Sri Lanka?', a: 'Within 1 month', aliases: ['1 month', 'one month', 'within 1 month', 'within one month', '30 days'], d: ['Within 3 months', 'Within 6 months', 'Within 14 days'], hint: 'A strict constitutional deadline under Article 126.', exp: 'Under Article 126(2) of the 1978 Constitution, a citizen must petition the Supreme Court within one month of the alleged Fundamental Rights infringement.' },
+      { id: 19, hb: 'Handbook #1348', cat: 'SL Law & Polity', q: 'Which court in Sri Lanka has the authority to issue a Writ of Habeas Corpus?', a: 'Court of Appeal', aliases: ['court of appeal', 'appeal court'], d: ["Magistrate's Court", 'District Court', 'Primary Court'], hint: 'The superior court with primary writ jurisdiction under Article 140/141.', exp: 'The Court of Appeal exercises writ jurisdiction (including Habeas Corpus, Mandamus, Certiorari, Prohibition, and Quo Warranto).' },
+      { id: 20, hb: 'Handbook #1355', cat: 'SL Law & Polity', q: 'Under Sri Lankan criminal law, children under what age cannot be held criminally liable for an offence?', a: 'Under 12 years', aliases: ['12', '12 years', 'under 12', 'below 12'], d: ['Under 18 years', 'Under 16 years', 'Under 10 years'], hint: 'Minimum age of criminal responsibility in Sri Lanka.', exp: 'Under Sri Lankan law (Penal Code amendment), nothing is an offence which is done by a child under 12 years of age.' },
+
+      // --- CATEGORY 2: SL History & Geo (20 Questions) ---
+      { id: 21, hb: 'Handbook #39', cat: 'SL History & Geo', q: 'Who is regarded as the Father of Free Education in Sri Lanka?', a: 'C. W. W. Kannangara', aliases: ['cww kannangara', 'c.w.w. kannangara', 'kannangara', 'dr cww kannangara'], d: ['D. S. Senanayake', 'Sir Ponnambalam Ramanathan', 'Anagarika Dharmapala'], hint: 'First Minister of Education in the State Council.', exp: 'Dr. C. W. W. Kannangara championed the Free Education Bill (1945) and established Central Colleges across the island.' },
+      { id: 22, hb: 'Handbook #47 / #1069', cat: 'SL History & Geo', q: 'Which colonial power introduced the printing press and official birth/death registration to Sri Lanka?', a: 'The Dutch (Netherlands)', aliases: ['dutch', 'the dutch', 'netherlands', 'holland'], d: ['The Portuguese', 'The British', 'The French'], hint: 'Ruled the maritime provinces from 1658 to 1796.', exp: 'The Dutch introduced the printing press, Roman-Dutch Law, the codification of Thesawalamai (1707), and official registration of births and deaths.' },
+      { id: 23, hb: 'Handbook #59 / #572', cat: 'SL History & Geo', q: 'How many UNESCO World Heritage Sites are located in Sri Lanka?', a: '8', aliases: ['8', 'eight'], d: ['6', '10', '12'], hint: '6 cultural sites and 2 natural sites (Sinharaja & Central Highlands).', exp: 'Sri Lanka has 8 UNESCO World Heritage Sites: Anuradhapura, Polonnaruwa, Sigiriya, Kandy, Galle, Dambulla Cave Temple, Sinharaja Forest, and the Central Highlands.' },
+      { id: 24, hb: 'Handbook #63 / #836', cat: 'SL History & Geo', q: 'Who was the first British Governor of Ceylon?', a: 'Frederick North', aliases: ['frederick north', 'robert frederick north', 'north'], d: ['Sir Robert Brownrigg', 'Sir Edward Barnes', 'Sir Henry Monck-Mason Moore'], hint: 'Appointed in 1798; also introduced the office of Justice of the Peace in 1801.', exp: 'Frederick North served as the first British Governor of Ceylon (1798–1805).' },
+      { id: 25, hb: 'Handbook #68', cat: 'SL History & Geo', q: 'Which district is the largest paddy-producing district in Sri Lanka?', a: 'Ampara', aliases: ['ampara', 'ampara district'], d: ['Anuradhapura', 'Polonnaruwa', 'Kurunegala'], hint: 'Located in the Eastern Province and fed by the Gal Oya scheme.', exp: 'Ampara District consistently leads Sri Lanka in total paddy production.' },
+      { id: 26, hb: 'Handbook #69', cat: 'SL History & Geo', q: "Which two cities are connected by Sri Lanka's A9 Highway?", a: 'Kandy and Jaffna', aliases: ['kandy and jaffna', 'kandy - jaffna', 'kandy to jaffna', 'jaffna and kandy'], d: ['Colombo and Kandy', 'Colombo and Galle', 'Anuradhapura and Trincomalee'], hint: 'The main north-south arterial highway linking the Central and Northern Provinces.', exp: 'The A9 Highway connects Kandy in the Central Province to Jaffna in the Northern Province.' },
+      { id: 27, hb: 'Handbook #150 / #1315', cat: 'SL History & Geo', q: 'Which ancient king ruled Sri Lanka for the longest period and built its first tank (Abhaya Wewa)?', a: 'King Pandukabhaya', aliases: ['pandukabhaya', 'king pandukabhaya'], d: ['King Devanampiyatissa', 'King Dutugemunu', 'King Parakramabahu I'], hint: 'The first king to establish Anuradhapura as the capital.', exp: 'King Pandukabhaya established Anuradhapura as his capital, ruled for 70 years, and constructed Abhaya Wewa (Basawakkulama).' },
+      { id: 28, hb: 'Handbook #166 / #822', cat: 'SL History & Geo', q: 'At which temple was the Buddhist canon (Tripitaka) first committed to writing during the reign of King Valagamba?', a: 'Aluvihare', aliases: ['aluvihare', 'aluvihara', 'aluvihare rock temple'], d: ['Mihintale', 'Dambulla', 'Kelaniya'], hint: 'A historic rock temple in Matale District.', exp: 'In the 1st century BCE, Buddhist monks inscribed the Tripitaka onto ola leaves for the first time at Aluvihare in Matale.' },
+      { id: 29, hb: 'Handbook #171', cat: 'SL History & Geo', q: 'Which was the first reservoir constructed under the Accelerated Mahaweli Development Project?', a: 'Kotmale Reservoir', aliases: ['kotmale', 'kotmale reservoir', 'kotmale dam'], d: ['Victoria Reservoir', 'Randenigala Reservoir', 'Moragahakanda Reservoir'], hint: 'Located in the upper Mahaweli basin in Nuwara Eliya District.', exp: 'Kotmale was the first major reservoir built under the Mahaweli Development Programme, while Moragahakanda was the final major irrigation project.' },
+      { id: 30, hb: 'Handbook #192', cat: 'SL History & Geo', q: "Which ancient Sri Lankan historical chronicle was inscribed on UNESCO's Memory of the World Register?", a: 'Mahavamsa', aliases: ['mahavamsa', 'the mahavamsa'], d: ['Dipavamsa', 'Rajavaliya', 'Culavamsa'], hint: 'Written in Pali by Mahanama Thero in the 6th century CE.', exp: 'UNESCO inscribed the Mahavamsa on the Memory of the World International Register in 2023 as a vital historical record of South Asia.' },
+      { id: 31, hb: 'Handbook #274 / #924', cat: 'SL History & Geo', q: 'In which year was Kachchatheevu Island formally ceded to Sri Lanka under the Sirimavo–Indira Agreement?', a: '1974', aliases: ['1974'], d: ['1964', '1972', '1987'], hint: 'Signed between Prime Ministers Sirimavo Bandaranaike and Indira Gandhi.', exp: "The Indo–Sri Lanka Maritime Boundary Agreement of 1974 recognized Sri Lanka's sovereignty over Kachchatheevu Island." },
+      { id: 32, hb: 'Handbook #347 / #1150', cat: 'SL History & Geo', q: 'Which is the tallest waterfall in Sri Lanka (263 m)?', a: 'Bambarakanda Falls', aliases: ['bambarakanda', 'bambarakanda falls'], d: ['Diyaluma Falls', 'Laxapana Falls', 'Dunhinda Falls'], hint: 'Located in Haldummulla, Badulla District.', exp: "Bambarakanda Falls (263 m) is Sri Lanka's highest waterfall, followed by Diyaluma and Kurundu Oya." },
+      { id: 33, hb: 'Handbook #354', cat: 'SL History & Geo', q: 'Who wrote "An Historical Relation of the Island Ceylon" (1681) after being held captive in the Kandyan Kingdom?', a: 'Robert Knox', aliases: ['robert knox', 'knox'], d: ['Leonard Woolf', 'Emerson Tennent', 'R. L. Spittel'], hint: 'An English sea captain detained by King Rajasinghe II for nearly 20 years.', exp: "Robert Knox's 1681 book provides one of the most detailed 17th-century accounts of Kandyan society, administration, and taxation." },
+      { id: 34, hb: 'Handbook #450 / #1203', cat: 'SL History & Geo', q: "Who was the chief architect of Sri Lanka's Parliament complex in Sri Jayawardenepura Kotte?", a: 'Geoffrey Bawa', aliases: ['geoffrey bawa', 'bawa'], d: ['A. N. S. Kulasinghe', 'Ananda Coomaraswamy', 'Manjusri'], hint: "Sri Lanka's renowned pioneer of tropical modernism.", exp: 'Geoffrey Bawa designed the Parliament building on an island in Diyawanna Oya (opened in 1982), inspired by traditional Sri Lankan Kandyan architecture.' },
+      { id: 35, hb: 'Handbook #546', cat: 'SL History & Geo', q: "Who pioneered Sri Lanka's national pharmaceutical (essential medicines) policy?", a: 'Prof. Senaka Bibile', aliases: ['senaka bibile', 'prof senaka bibile', 'bibile'], d: ['Dr. Hudson Silva', 'Dr. Mary Rutnam', 'Dr. A. T. Ariyaratne'], hint: 'His generic-drug model was later adopted by the WHO.', exp: "Pharmacologist Prof. Senaka Bibile formulated Sri Lanka's rational pharmaceutical policy to make essential medicines affordable." },
+      { id: 36, hb: 'Handbook #576 / #694', cat: 'SL History & Geo', q: 'Who was the first Sri Lankan to reach the summit of Mount Everest (2016)?', a: 'Jayanthi Kuru-Utumpala', aliases: ['jayanthi kuru-utumpala', 'jayanthi kuru utumpala', 'jayanthi'], d: ['Johann Peries', 'Asha de Vos', 'Susanthika Jayasinghe'], hint: 'Summited on May 21, 2016.', exp: 'Jayanthi Kuru-Utumpala became the first Sri Lankan to summit Mount Everest in May 2016 (followed by Johann Peries in 2018).' },
+      { id: 37, hb: 'Handbook #657 / #741', cat: 'SL History & Geo', q: 'Which is the oldest government department in Sri Lanka (established in 1800)?', a: 'Survey Department', aliases: ['survey department', 'department of surveys', 'survey'], d: ['Department of Archaeology', "Registrar General's Department", 'Department of Prisons'], hint: 'Responsible for national mapping and land surveying.', exp: "Established on August 2, 1800, the Survey Department is Sri Lanka's oldest government department." },
+      { id: 38, hb: 'Handbook #812 / #813', cat: 'SL History & Geo', q: 'Who authored the Mahavamsa, and who translated it into Tamil in 2016?', a: 'Mahanama Thero & S. Ponnuthurai', aliases: ['mahanama thero and s ponnuthurai', 'mahanama thero', 's ponnuthurai', 'ponnuthurai'], d: ['Buddhaghosa Thero & Arumuga Navalar', 'Totagamuwa Sri Rahula & C. W. Thamotharampillai', 'Anagarika Dharmapala & S. Natesan'], hint: 'Written in the 6th century CE by a Mahavihara monk.', exp: 'The Mahavamsa was composed in Pali by Mahanama Thero, and its acclaimed Tamil translation was completed by S. Ponnuthurai (2016).' },
+      { id: 39, hb: 'Handbook #853 / #1215', cat: 'SL History & Geo', q: "Who composed Sri Lanka's national anthem, and who translated it into Tamil?", a: 'Ananda Samarakoon & M. Nallathamby', aliases: ['ananda samarakoon and m nallathamby', 'ananda samarakoon', 'nallathamby', 'm nallathamby'], d: ['W. D. Amaradeva & Mahakavi', 'Martin Wickramasinghe & A. M. A. Azeez', 'Lester James Peries & K. Kanapathipillai'], hint: 'Composed in 1940 as "Namo Namo Matha".', exp: 'Ananda Samarakoon composed "Sri Lanka Matha" (1940), and Pandit M. Nallathamby translated it into Tamil ("Sri Lanka Thaye").' },
+      { id: 40, hb: 'Handbook #1071', cat: 'SL History & Geo', q: 'Who is known as the Father of Hydroelectricity in Sri Lanka for pioneering the Laxapana scheme?', a: 'D. J. Wimalasurendra', aliases: ['d j wimalasurendra', 'dj wimalasurendra', 'wimalasurendra'], d: ['A. N. S. Kulasinghe', 'V. K. Samaranayake', 'Ray Wijewardene'], hint: 'The Laxapana power station opened on October 30, 1950.', exp: "Engineer D. J. Wimalasurendra envisioned harnessing Sri Lanka's waterfalls for hydropower, leading to the Laxapana Hydroelectric Scheme." },
+
+      // --- CATEGORY 3: World History & Orgs (20 Questions) ---
+      { id: 41, hb: 'Handbook #53 / #1216', cat: 'World History & Orgs', q: 'In which year was SAARC established, and where is its Secretariat located?', a: '1985; Kathmandu, Nepal', aliases: ['1985 kathmandu', 'kathmandu 1985', '1985', 'kathmandu'], d: ['1967; Jakarta, Indonesia', '1997; Dhaka, Bangladesh', '1985; New Delhi, India'], hint: 'Founded in Dhaka, but its permanent Secretariat is in the Himalayas.', exp: "SAARC was founded on December 8, 1985 (initiated by Bangladesh's Ziaur Rahman), and its Secretariat is in Kathmandu, Nepal." },
+      { id: 42, hb: 'Handbook #64', cat: 'World History & Orgs', q: "In which country was the world's oldest continually operating university (Al-Qarawiyyin) founded?", a: 'Morocco', aliases: ['morocco'], d: ['Italy', 'Egypt', 'United Kingdom'], hint: 'Located in the city of Fez, founded in 859 CE.', exp: 'Founded in 859 CE by Fatima al-Fihri in Fez, Morocco, the University of al-Qarawiyyin is recognized by UNESCO as the oldest continually operating university.' },
+      { id: 43, hb: 'Handbook #78', cat: 'World History & Orgs', q: 'How many sovereign countries are in the continent of Africa?', a: '54', aliases: ['54', 'fifty-four', 'fifty four'], d: ['48', '51', '58'], hint: 'The continent with the largest number of sovereign states.', exp: 'Africa consists of 54 internationally recognized sovereign states (with South Sudan becoming the 54th in 2011).' },
+      { id: 44, hb: 'Handbook #82 / #1363', cat: 'World History & Orgs', q: 'Who proposed the laissez-faire economic concept and is known as the Father of Economics?', a: 'Adam Smith', aliases: ['adam smith', 'smith'], d: ['Karl Marx', 'John Maynard Keynes', 'David Ricardo'], hint: 'Author of "The Wealth of Nations" (1776).', exp: 'Scottish economist Adam Smith championed free markets and laissez-faire economics in his landmark work "The Wealth of Nations".' },
+      { id: 45, hb: 'Handbook #96 / #1086', cat: 'World History & Orgs', q: 'Which UN agency\'s constitution states: "Since wars begin in the minds of men, it is in the minds of men that the defences of peace must be constructed"?', a: 'UNESCO', aliases: ['unesco', 'united nations educational scientific and cultural organization'], d: ['UNHCR', 'UNICEF', 'WHO'], hint: 'Headquartered in Paris, France.', exp: 'This famous preamble appears in the Constitution of UNESCO (United Nations Educational, Scientific and Cultural Organization).' },
+      { id: 46, hb: 'Handbook #107', cat: 'World History & Orgs', q: "Which two countries share the world's longest international land border (8,896 km)?", a: 'Canada and the United States', aliases: ['canada and usa', 'canada and united states', 'usa and canada', 'us and canada'], d: ['Russia and Kazakhstan', 'China and Mongolia', 'Argentina and Chile'], hint: 'Spans North America from the Atlantic to the Pacific (plus Alaska).', exp: "The Canada–United States border is the world's longest international land border at approximately 8,891–8,896 km." },
+      { id: 47, hb: 'Handbook #113', cat: 'World History & Orgs', q: 'In which country is the Nobel Peace Prize awarded?', a: 'Norway', aliases: ['norway', 'oslo'], d: ['Sweden', 'Switzerland', 'Denmark'], hint: 'All other Nobel Prizes are awarded in Stockholm, Sweden, except this one.', exp: "In accordance with Alfred Nobel's will, the Nobel Peace Prize is selected by a Norwegian committee and awarded in Oslo, Norway." },
+      { id: 48, hb: 'Handbook #142', cat: 'World History & Orgs', q: 'In which country did the Green Revolution first originate in the 1960s?', a: 'Mexico', aliases: ['mexico'], d: ['India', 'Philippines', 'United States'], hint: "Led by agronomist Norman Borlaug's high-yielding wheat varieties.", exp: 'The Green Revolution began in Mexico through high-yielding wheat research before spreading to India and the rest of the developing world.' },
+      { id: 49, hb: 'Handbook #311', cat: 'World History & Orgs', q: 'Which international organization awards the Sakharov Prize for Freedom of Thought?', a: 'European Union', aliases: ['european union', 'eu', 'european parliament'], d: ['United Nations', 'Amnesty International', 'Council of Europe'], hint: 'Awarded annually by the European Parliament since 1988.', exp: "Named after Soviet dissident Andrei Sakharov, the Sakharov Prize is the European Union's highest tribute to human rights defenders." },
+      { id: 50, hb: 'Handbook #337', cat: 'World History & Orgs', q: 'Which three countries are famously cited as having unwritten (uncodified) constitutions?', a: 'United Kingdom, New Zealand, and Israel', aliases: ['uk new zealand israel', 'britain new zealand israel', 'united kingdom new zealand israel'], d: ['United States, France, and Germany', 'India, Australia, and Canada', 'Japan, Sweden, and Norway'], hint: 'One is in Europe, one in Oceania, and one in the Middle East.', exp: 'The UK, New Zealand, and Israel do not have a single codified constitutional document; instead, their constitutions consist of statutes, conventions, and judicial decisions.' },
+      { id: 51, hb: 'Handbook #521', cat: 'World History & Orgs', q: 'Under which treaty was Vatican City established as an independent sovereign state in 1929?', a: 'Lateran Treaty', aliases: ['lateran treaty', 'lateran pacts', 'lateran'], d: ['Treaty of Versailles', 'Treaty of Westphalia', 'Treaty of Rome'], hint: 'Signed between the Holy See and the Kingdom of Italy.', exp: 'The Lateran Treaty of 1929 recognized Vatican City as an independent state under the sovereignty of the Holy See.' },
+      { id: 52, hb: 'Handbook #552 / #1335', cat: 'World History & Orgs', q: 'Which two oceans are connected by the Panama Canal?', a: 'Atlantic Ocean and Pacific Ocean', aliases: ['atlantic and pacific', 'pacific and atlantic', 'atlantic ocean and pacific ocean'], d: ['Mediterranean Sea and Red Sea', 'Indian Ocean and Pacific Ocean', 'Arctic Ocean and Atlantic Ocean'], hint: 'Cuts across the Isthmus of Panama in Central America.', exp: 'The Panama Canal connects the Atlantic and Pacific Oceans, while the Suez Canal connects the Mediterranean and Red Seas.' },
+      { id: 53, hb: 'Handbook #596', cat: 'World History & Orgs', q: 'Which 1998 international conference established the International Criminal Court (ICC)?', a: 'Rome Conference (Rome Statute)', aliases: ['rome conference', 'rome statute', 'rome'], d: ['Geneva Convention', 'Vienna Conference', 'San Francisco Conference'], hint: 'Named after the capital of Italy.', exp: 'The ICC was established by the Rome Statute adopted at the 1998 Rome Diplomatic Conference (headquartered in The Hague).' },
+      { id: 54, hb: 'Handbook #673', cat: 'World History & Orgs', q: 'Who was the first Asian to win a Nobel Prize (1913, Literature for "Gitanjali")?', a: 'Rabindranath Tagore', aliases: ['rabindranath tagore', 'tagore'], d: ['C. V. Raman', 'Amartya Sen', 'Mother Teresa'], hint: 'Also composed the national anthems of both India and Bangladesh.', exp: 'Indian polymath Rabindranath Tagore became the first non-European and first Asian Nobel laureate in 1913.' },
+      { id: 55, hb: 'Handbook #725 / #885', cat: 'World History & Orgs', q: 'Which leader coined the name "United Nations"?', a: 'Franklin D. Roosevelt', aliases: ['franklin d roosevelt', 'franklin roosevelt', 'fdr', 'roosevelt'], d: ['Winston Churchill', 'Woodrow Wilson', 'Harry S. Truman'], hint: 'US President during World War II.', exp: 'US President Franklin D. Roosevelt coined the term "United Nations," first used officially in the Declaration by United Nations in January 1942.' },
+      { id: 56, hb: 'Handbook #810', cat: 'World History & Orgs', q: 'How many member states belong to BIMSTEC?', a: '7', aliases: ['7', 'seven'], d: ['8', '5', '10'], hint: 'Bangladesh, Bhutan, India, Myanmar, Nepal, Sri Lanka, and Thailand.', exp: 'BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation) comprises 7 member states.' },
+      { id: 57, hb: 'Handbook #880', cat: 'World History & Orgs', q: 'What is the name of the international boundary line separating Pakistan and Afghanistan?', a: 'Durand Line', aliases: ['durand line', 'durand'], d: ['Radcliffe Line', 'McMahon Line', 'Maginot Line'], hint: 'Established in 1893.', exp: 'The Durand Line divides Afghanistan and Pakistan (whereas the Radcliffe Line divides India and Pakistan, and the McMahon Line divides India and China).' },
+      { id: 58, hb: 'Handbook #926', cat: 'World History & Orgs', q: 'Which 1944 international agreement led to the creation of the World Bank and the IMF?', a: 'Bretton Woods Agreement', aliases: ['bretton woods', 'bretton woods agreement', 'bretton woods conference'], d: ['Paris Agreement', 'Kyoto Protocol', 'Yalta Agreement'], hint: 'Held in New Hampshire, USA.', exp: 'The 1944 Bretton Woods Conference established both the International Monetary Fund (IMF) and the International Bank for Reconstruction and Development (World Bank).' },
+      { id: 59, hb: 'Handbook #989', cat: 'World History & Orgs', q: 'Where is the headquarters of the United Nations Environment Programme (UNEP) located?', a: 'Nairobi, Kenya', aliases: ['nairobi', 'kenya', 'nairobi kenya'], d: ['Geneva, Switzerland', 'Vienna, Austria', 'Rome, Italy'], hint: 'The only major UN programme headquartered in Africa.', exp: 'Founded in 1972 after the Stockholm Conference, UNEP is headquartered in Nairobi, Kenya.' },
+      { id: 60, hb: 'Handbook #1087', cat: 'World History & Orgs', q: 'Who is widely regarded as the Father of International Law?', a: 'Hugo Grotius', aliases: ['hugo grotius', 'grotius'], d: ['A. V. Dicey', 'Baron de Montesquieu', 'Jean-Jacques Rousseau'], hint: 'A 17th-century Dutch jurist who wrote "De Jure Belli ac Pacis".', exp: 'Dutch jurist Hugo Grotius laid the foundations of modern public international law.' },
+
+      // --- CATEGORY 4: Science & Milestones (20 Questions) ---
+      { id: 61, hb: 'Handbook #2', cat: 'Science & Milestones', q: 'Which country became the 5th nation in history to successfully soft-land a spacecraft (SLIM / Moon Sniper) on the Moon in 2024?', a: 'Japan', aliases: ['japan'], d: ['India', 'China', 'Russia'], hint: 'Followed the USSR, USA, China, and India.', exp: "In January 2024, JAXA's SLIM (\"Moon Sniper\") made Japan the fifth country to achieve a soft lunar landing." },
+      { id: 62, hb: 'Handbook #5 / #219', cat: 'Science & Milestones', q: "How many megawatts (MW) of electricity does the Uma Oya Multipurpose Project add to Sri Lanka's national grid?", a: '120 MW', aliases: ['120', '120mw', '120 mw'], d: ['100 MW', '300 MW', '240 MW'], hint: 'Built with Iranian technical and financial assistance.', exp: "Commissioned in 2024, the Uma Oya Hydropower Complex adds 120 MW to Sri Lanka's national grid while diverting water for dry-zone irrigation." },
+      { id: 63, hb: 'Handbook #12 / #188', cat: 'Science & Milestones', q: 'Which country joined NATO as its 32nd member in 2024?', a: 'Sweden', aliases: ['sweden'], d: ['Finland', 'Ukraine', 'Switzerland'], hint: 'Ended over two centuries of military non-alignment, following Finland (31st).', exp: "Sweden formally became NATO's 32nd member in March 2024." },
+      { id: 64, hb: 'Handbook #22', cat: 'Science & Milestones', q: 'Who was elected in 2024 as the first female President of Mexico?', a: 'Claudia Sheinbaum', aliases: ['claudia sheinbaum', 'sheinbaum'], d: ['Dilma Rousseff', 'Cristina Fernández', 'Michelle Bachelet'], hint: 'Former Mayor of Mexico City and climate scientist.', exp: "Claudia Sheinbaum made history in 2024 as Mexico's first woman president." },
+      { id: 65, hb: 'Handbook #54 / #405', cat: 'Science & Milestones', q: 'Who was the first woman to travel into space (1963)?', a: 'Valentina Tereshkova', aliases: ['valentina tereshkova', 'tereshkova'], d: ['Sally Ride', 'Kalpana Chawla', 'Sunita Williams'], hint: 'Soviet cosmonaut aboard Vostok 6.', exp: 'Valentina Tereshkova became the first woman in space on June 16, 1963.' },
+      { id: 66, hb: 'Handbook #56', cat: 'Science & Milestones', q: 'Who discovered penicillin in 1928?', a: 'Alexander Fleming', aliases: ['alexander fleming', 'fleming'], d: ['Louis Pasteur', 'Edward Jenner', 'Robert Koch'], hint: 'Scottish bacteriologist whose discovery launched the antibiotic era.', exp: 'Sir Alexander Fleming discovered penicillin from the Penicillium notatum mold in 1928.' },
+      { id: 67, hb: 'Handbook #79 / #286', cat: 'Science & Milestones', q: 'Which vitamin is essential for blood clotting?', a: 'Vitamin K', aliases: ['vitamin k', 'k'], d: ['Vitamin C', 'Vitamin D', 'Vitamin A'], hint: 'Deficiency leads to impaired clotting / excessive bleeding.', exp: 'Vitamin K is required for synthesizing clotting factors in the liver.' },
+      { id: 68, hb: 'Handbook #112', cat: 'Science & Milestones', q: 'What was the name of the first artificial satellite launched into space (1957)?', a: 'Sputnik 1', aliases: ['sputnik', 'sputnik 1'], d: ['Explorer 1', 'Vostok 1', 'Apollo 11'], hint: 'Launched by the Soviet Union on October 4, 1957.', exp: 'Sputnik 1 inaugurated the Space Age when launched by the USSR in 1957.' },
+      { id: 69, hb: 'Handbook #126', cat: 'Science & Milestones', q: 'What physical quantity is measured in Ohms?', a: 'Electrical resistance', aliases: ['electrical resistance', 'resistance'], d: ['Electric current', 'Voltage', 'Electrical power'], hint: 'Named after German physicist Georg Simon Ohm.', exp: 'The Ohm (Ω) is the SI unit of electrical resistance.' },
+      { id: 70, hb: 'Handbook #127', cat: 'Science & Milestones', q: "Who pioneered the world's first vaccine (against smallpox)?", a: 'Edward Jenner', aliases: ['edward jenner', 'jenner'], d: ['Jonas Salk', 'Alexander Fleming', 'Antonie van Leeuwenhoek'], hint: 'English physician who used cowpox in 1796.', exp: 'Edward Jenner developed the smallpox vaccine in 1796, founding modern immunology.' },
+      { id: 71, hb: 'Handbook #182 / #498', cat: 'Science & Milestones', q: "Until which year has the European Union's GSP+ trade concession for Sri Lanka been extended?", a: '2027', aliases: ['2027'], d: ['2025', '2028', '2030'], hint: 'Extended by four years beyond 2023.', exp: 'The EU extended its GSP+ tariff preference scheme for Sri Lanka through December 2027.' },
+      { id: 72, hb: 'Handbook #184', cat: 'Science & Milestones', q: 'What was the name of the ISRO spacecraft that achieved a historic lunar south-pole landing in 2023?', a: 'Chandrayaan-3', aliases: ['chandrayaan-3', 'chandrayaan 3', 'chandrayaan'], d: ['Mangalyaan', 'Gaganyaan', 'Aditya-L1'], hint: "India's third lunar exploration mission.", exp: 'Chandrayaan-3 made India the fourth country to soft-land on the Moon and the first to land near the lunar south pole (August 2023).' },
+      { id: 73, hb: 'Handbook #262', cat: 'Science & Milestones', q: 'What are the two primary gases contained in LP (Liquefied Petroleum) gas?', a: 'Propane and Butane', aliases: ['propane and butane', 'butane and propane'], d: ['Methane and Ethane', 'Hydrogen and Oxygen', 'Nitrogen and Argon'], hint: 'Both are hydrocarbon gases stored under pressure as liquid.', exp: 'Household LPG consists primarily of propane (C3H8) and butane (C4H10).' },
+      { id: 74, hb: 'Handbook #288 / #463', cat: 'Science & Milestones', q: 'What does QR stand for in "QR Code," and who invented it?', a: 'Quick Response Code; Masahiro Hara', aliases: ['quick response', 'quick response code', 'masahiro hara'], d: ['Quick Read Code; Tim Berners-Lee', 'Quantum Register; Alan Turing', 'Quality Recognition; Akio Morita'], hint: 'Developed in Japan in 1994 for tracking automotive parts.', exp: 'Masahiro Hara (Denso Wave, Japan) invented the Quick Response (QR) Code in 1994.' },
+      { id: 75, hb: 'Handbook #428 / #928', cat: 'Science & Milestones', q: 'Which 1987 international treaty was signed to protect the ozone layer by phasing out CFCs?', a: 'Montreal Protocol', aliases: ['montreal protocol', 'montreal'], d: ['Kyoto Protocol', 'Paris Agreement', 'Ramsar Convention'], hint: 'Named after a major Canadian city; commemorated on September 16.', exp: 'The 1987 Montreal Protocol is one of the most successful environmental treaties, phasing out ozone-depleting substances like CFCs.' },
+      { id: 76, hb: 'Handbook #430', cat: 'Science & Milestones', q: 'Which sport is scheduled to return to the Olympic Games at Los Angeles 2028?', a: 'Cricket', aliases: ['cricket', 't20 cricket'], d: ['Kabaddi', 'Squash', 'Chess'], hint: 'Last played at the Olympics in Paris in 1900.', exp: 'Cricket (T20 format) was approved for inclusion in the 2028 Los Angeles Summer Olympics alongside baseball/softball and lacrosse.' },
+      { id: 77, hb: 'Handbook #523', cat: 'Science & Milestones', q: 'Who invented the World Wide Web (WWW)?', a: 'Tim Berners-Lee', aliases: ['tim berners-lee', 'tim berners lee', 'berners-lee'], d: ['Vint Cerf', 'Bill Gates', 'Larry Page'], hint: 'British computer scientist working at CERN in 1989–1991.', exp: 'Sir Tim Berners-Lee invented the World Wide Web, HTTP, and HTML while at CERN.' },
+      { id: 78, hb: 'Handbook #607', cat: 'Science & Milestones', q: 'Who created the modern Periodic Table of Elements?', a: 'Dmitri Mendeleev', aliases: ['dmitri mendeleev', 'mendeleev'], d: ['Albert Einstein', 'Marie Curie', 'Isaac Newton'], hint: '19th-century Russian chemist who arranged elements by atomic weight and predicted undiscovered ones.', exp: 'Dmitri Mendeleev published the Periodic Table in 1869, leaving gaps for yet-to-be-discovered elements.' },
+      { id: 79, hb: 'Handbook #637', cat: 'Science & Milestones', q: 'Who discovered X-rays in 1895 and won the first Nobel Prize in Physics (1901)?', a: 'Wilhelm Röntgen', aliases: ['wilhelm rontgen', 'wilhelm roentgen', 'rontgen', 'roentgen'], d: ['Marie Curie', 'Michael Faraday', 'Nikola Tesla'], hint: 'German physicist who named the unknown radiation "X-rays".', exp: 'Wilhelm Conrad Röntgen discovered X-rays in 1895 and received the inaugural Nobel Prize in Physics in 1901.' },
+      { id: 80, hb: 'Handbook #1054 / #1340', cat: 'Science & Milestones', q: "Which airport became the world's first fully solar-powered international airport?", a: 'Cochin International Airport (India)', aliases: ['cochin', 'cochin international airport', 'kochi', 'kochi airport'], d: ['Changi Airport (Singapore)', 'Bandaranaike International Airport', 'Dubai International Airport'], hint: 'Located in Kerala, India.', exp: "Cochin International Airport in Kerala, India, became the world's first fully solar-powered airport in 2015." },
+    ];
+
+    const STATUSES = ['All', 'Unanswered', 'Flagged', 'Missed'];
+    const STORAGE_KEY = 'sl_gk_compendium_evergreen_v2';
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      return {
+        mode: 'practice',        // 'practice' | 'exam'
+        format: 'mcq',           // 'mcq' | 'short'
+        categoryFilter: 'All',
+        statusFilter: 'All',
+        retryMissedOnly: false,
+        examSubmitted: false,
+        timerSeconds: 3600,
+        darkMode: false,
+        activeQ: 1,
+        answers: {},             // { [id]: { mcq, short, checked, revealed, hintShown, overrideCorrect } }
+        flagged: {},             // { [id]: true }
+      };
+    }
+
+    let state = createDefaultState();
+    let timerInterval = null;
+    let timerRunning = false;
+    let navOpen = true;
+    let modalCallback = null;
+
+    // Deterministic seeded shuffle per question so options stay consistent
+    const shuffledOptions = {};
+    QUESTIONS.forEach((q) => {
+      const opts = [q.a, ...q.d];
+      let seed = q.id * 67 + 193;
+      for (let i = opts.length - 1; i > 0; i--) {
+        seed = (seed * 16807) % 2147483647;
+        const j = seed % (i + 1);
+        [opts[i], opts[j]] = [opts[j], opts[i]];
+      }
+      shuffledOptions[q.id] = opts;
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...createDefaultState(), ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function getAns(id) {
+      if (!state.answers[id]) {
+        state.answers[id] = {
+          mcq: null,
+          short: '',
+          checked: false,
+          revealed: false,
+          hintShown: false,
+          overrideCorrect: false,
+        };
+      }
+      return state.answers[id];
+    }
+
+    // =========================================================================
+    // 3. GRADING & FUZZY ALIAS MATCHING
+    // =========================================================================
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"’–—]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkShortMatch(userText, q) {
+      const u = normalize(userText);
+      if (!u) return false;
+      const full = normalize(q.a);
+      if (u === full) return true;
+      const noParen = normalize(q.a.replace(/\(.*?\)/g, ''));
+      if (noParen && u === noParen) return true;
+      if (Array.isArray(q.aliases)) {
+        for (const al of q.aliases) {
+          const na = normalize(al);
+          if (u === na || (na.length >= 4 && u.includes(na))) return true;
+        }
+      }
+      return false;
+    }
+
+    function isAnswered(q) {
+      const a = state.answers[q.id];
+      if (!a) return false;
+      return state.format === 'mcq' ? a.mcq !== null : a.short.trim().length > 0;
+    }
+
+    function isGraded(q) {
+      if (state.mode === 'exam') return state.examSubmitted;
+      const a = state.answers[q.id];
+      if (!a) return false;
+      return state.format === 'mcq' ? a.mcq !== null : (a.checked || a.revealed);
+    }
+
+    function isCorrect(q) {
+      const a = state.answers[q.id];
+      if (!a) return false;
+      if (state.format === 'mcq') return a.mcq === q.a;
+      if (a.overrideCorrect) return true;
+      return checkShortMatch(a.short, q);
+    }
+
+    function isMissed(q) {
+      return isGraded(q) && !isCorrect(q);
+    }
+
+    // =========================================================================
+    // 4. THEME, MODAL, TOAST & TIMER
+    // =========================================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      const btn = document.getElementById('btnThemeToggle');
+      if (state.darkMode) {
+        root.classList.add('dark');
+        btn.textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        btn.textContent = '🌙';
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(box._t);
+      box._t = setTimeout(() => { box.style.display = 'none'; }, 2600);
+    }
+
+    function openModal(title, message, onConfirm, confirmLabel = 'Confirm', danger = false) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const btn = document.getElementById('modalConfirmBtn');
+      btn.textContent = confirmLabel;
+      btn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+      modalCallback = onConfirm;
+      document.getElementById('customModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('open');
+      modalCallback = null;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const disp = document.getElementById('timerDisplay');
+      const btn = document.getElementById('btnTimerToggle');
+      disp.textContent = formatTime(state.timerSeconds);
+      if (state.timerSeconds <= 600 && state.timerSeconds > 0) {
+        disp.classList.add('timer-urgent');
+      } else {
+        disp.classList.remove('timer-urgent');
+      }
+      btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        stopTimer();
+      } else {
+        if (state.timerSeconds <= 0) state.timerSeconds = 3600;
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          state.timerSeconds = Math.max(0, state.timerSeconds - 1);
+          updateTimerUI();
+          if (state.timerSeconds % 5 === 0) saveState();
+          if (state.timerSeconds === 0) {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            showToast('⏰ Time is up! Your exam has been graded.');
+          }
+        }, 1000);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.retryMissedOnly && !isMissed(q)) return false;
+        if (state.categoryFilter !== 'All' && q.cat !== state.categoryFilter) return false;
+        if (state.statusFilter === 'Unanswered' && isAnswered(q)) return false;
+        if (state.statusFilter === 'Flagged' && !state.flagged[q.id]) return false;
+        if (state.statusFilter === 'Missed' && !isMissed(q)) return false;
+        return true;
+      });
+    }
+
+    function escapeAttr(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderHeaderControls() {
+      document.getElementById('btnModePractice').classList.toggle('active', state.mode === 'practice');
+      document.getElementById('btnModeExam').classList.toggle('active', state.mode === 'exam');
+      document.getElementById('btnFormatMcq').classList.toggle('active', state.format === 'mcq');
+      document.getElementById('btnFormatShort').classList.toggle('active', state.format === 'short');
+
+      const submitTop = document.getElementById('btnSubmitExamTop');
+      const examBottom = document.getElementById('examBottomBar');
+      const modeHint = document.getElementById('modeHintLabel');
+
+      if (state.mode === 'exam') {
+        if (!state.examSubmitted) {
+          submitTop.classList.remove('hidden');
+          examBottom.classList.remove('hidden');
+          modeHint.textContent = 'Exam Mode: Silent recording until Submit Exam';
+        } else {
+          submitTop.classList.add('hidden');
+          examBottom.classList.add('hidden');
+          modeHint.textContent = 'Exam Submitted: Review your results & explanations below';
+        }
+      } else {
+        submitTop.classList.add('hidden');
+        examBottom.classList.add('hidden');
+        modeHint.textContent = 'Practice Mode: Instant feedback & explanations enabled';
+      }
+
+      document.getElementById('categoryPills').innerHTML = CATEGORIES.map((c) => {
+        const cls = state.categoryFilter === c.key ? 'filter-pill active' : 'filter-pill';
+        return `<button type="button" data-cat="${escapeAttr(c.key)}" class="${cls}">${c.label}</button>`;
+      }).join('');
+
+      document.getElementById('statusPills').innerHTML = STATUSES.map((st) => {
+        const cls = state.statusFilter === st ? 'filter-pill status-active' : 'filter-pill';
+        return `<button type="button" data-status="${st}" class="${cls}">${st}</button>`;
+      }).join('');
+
+      document.getElementById('retryBanner').classList.toggle('hidden', !state.retryMissedOnly);
+      document.getElementById('btnRetryMissed').classList.toggle('hidden', state.retryMissedOnly);
+      document.getElementById('btnExitRetryMissed').classList.toggle('hidden', !state.retryMissedOnly);
+    }
+
+    function renderAnalytics() {
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      let totalGraded = 0;
+      let totalMissed = 0;
+
+      const byCat = {
+        'SL Law & Polity': { label: 'SL Law & Polity', correct: 0, total: 20 },
+        'SL History & Geo': { label: 'SL History & Geo', correct: 0, total: 20 },
+        'World History & Orgs': { label: 'World History & Orgs', correct: 0, total: 20 },
+        'Science & Milestones': { label: 'Science & Milestones', correct: 0, total: 20 },
+      };
+
+      QUESTIONS.forEach((q) => {
+        if (isAnswered(q)) totalAnswered++;
+        if (isGraded(q)) {
+          totalGraded++;
+          if (isCorrect(q)) {
+            totalCorrect++;
+            byCat[q.cat].correct++;
+          } else {
+            totalMissed++;
+          }
+        }
+      });
+
+      const gradedPct = totalGraded > 0 ? Math.round((totalCorrect / totalGraded) * 100) : 0;
+      const overallPct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const answeredPct = Math.round((totalAnswered / QUESTIONS.length) * 100);
+
+      document.getElementById('liveScoreBadge').textContent = `Score: ${totalCorrect} / 80 (${overallPct}%)`;
+      document.getElementById('headerProgressBar').style.width = `${answeredPct}%`;
+      document.getElementById('kpiScore').textContent = `${totalCorrect} / 80`;
+      document.getElementById('kpiPercent').textContent = `${gradedPct}%`;
+      document.getElementById('kpiAnswered').textContent = `${totalAnswered} / 80`;
+      document.getElementById('kpiMissedCount').textContent = `${totalMissed} Missed`;
+
+      const badge = document.getElementById('benchmarkBadge');
+      if (totalGraded === 0) {
+        badge.className = 'pill-badge pill-teal';
+        badge.textContent = 'Target: Pass 50%+ · Competitive 70%+';
+      } else if (overallPct >= 70) {
+        badge.className = 'pill-badge pill-green';
+        badge.textContent = '🏆 Competitive Target Reached (70%+)';
+      } else if (overallPct >= 50) {
+        badge.className = 'pill-badge pill-teal';
+        badge.textContent = '✅ Pass Benchmark Reached (50%+)';
+      } else {
+        badge.className = 'pill-badge';
+        badge.style.background = 'var(--warn-soft)';
+        badge.style.color = 'var(--warn-text)';
+        badge.textContent = '📈 Keep Drilling · Pass 50% | Target 70%+';
+      }
+
+      document.getElementById('btnRetryMissed').disabled = totalMissed === 0;
+
+      document.getElementById('categoryChart').innerHTML = Object.values(byCat).map((info) => {
+        const cPct = Math.round((info.correct / info.total) * 100);
+        return `
+          <div class="chart-row">
+            <span class="chart-label">${info.label}</span>
+            <div class="chart-bar-bg">
+              <div class="chart-bar-fill" style="width:${cPct}%"></div>
+            </div>
+            <span class="chart-stat">${info.correct}/20 (${cPct}%)</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNavigator() {
+      document.getElementById('navigatorGrid').innerHTML = QUESTIONS.map((q) => {
+        const classes = ['nav-item'];
+        if (isGraded(q)) {
+          classes.push(isCorrect(q) ? 'correct' : 'incorrect');
+        } else if (isAnswered(q)) {
+          classes.push('answered');
+        }
+        if (state.flagged[q.id]) classes.push('flagged');
+        if (state.activeQ === q.id) classes.push('current');
+
+        return `<button type="button" data-jump="${q.id}" title="Q${q.id} (${q.hb} · ${q.cat})" class="${classes.join(' ')}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      document.getElementById('visibleCountLabel').textContent = `Showing ${list.length} of ${QUESTIONS.length} questions`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="padding:36px;text-align:center;">
+            <div style="font-size:1.8rem;margin-bottom:6px;">✨</div>
+            <h3 style="font-size:0.95rem;font-weight:700;">No questions match this filter</h3>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">Try switching the Category or Status filter above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((q) => {
+        const ans = getAns(q.id);
+        const graded = isGraded(q);
+        const correct = isCorrect(q);
+        const flagged = !!state.flagged[q.id];
+
+        const cardClasses = ['card', 'q-card'];
+        if (state.activeQ === q.id) cardClasses.push('active-card');
+        if (graded) cardClasses.push(correct ? 'card-correct' : 'card-wrong');
+
+        let bodyHtml = '';
+        if (state.format === 'mcq') {
+          const opts = shuffledOptions[q.id];
+          const letters = ['A', 'B', 'C', 'D'];
+          const disabledAttr = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+          bodyHtml = `
+            <div class="mcq-grid">
+              ${opts.map((opt, idx) => {
+                const selected = ans.mcq === opt;
+                const optCls = ['mcq-opt'];
+                if (graded) {
+                  if (opt === q.a) optCls.push('opt-correct');
+                  else if (selected && opt !== q.a) optCls.push('opt-wrong');
+                } else if (selected) {
+                  optCls.push('selected');
+                }
+                return `
+                  <button type="button" data-mcq-q="${q.id}" data-mcq-val="${escapeAttr(opt)}" ${disabledAttr} class="${optCls.join(' ')}">
+                    <span class="mcq-letter">${letters[idx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          const disabledInput = (state.mode === 'exam' && state.examSubmitted) ? 'disabled' : '';
+          bodyHtml = `
+            <div class="short-row">
+              <input type="text" data-short-input="${q.id}" value="${escapeAttr(ans.short)}" ${disabledInput}
+                placeholder="Type your answer and press Enter..." class="short-input" />
+              ${state.mode === 'practice' ? `<button type="button" data-short-check="${q.id}" class="btn btn-primary">Check Answer</button>` : ''}
+            </div>
+            ${state.mode === 'practice' ? `
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button type="button" data-short-hint="${q.id}" class="btn btn-ghost btn-sm">💡 ${ans.hintShown ? 'Hide Hint' : 'Show Hint'}</button>
+                <button type="button" data-short-reveal="${q.id}" class="btn btn-ghost btn-sm">👁 Reveal Answer</button>
+              </div>
+            ` : ''}
+            ${ans.hintShown && state.mode === 'practice' ? `<div class="hint-box"><strong>Hint:</strong> ${q.hint}</div>` : ''}
+          `;
+        }
+
+        let feedbackHtml = '';
+        if (graded) {
+          feedbackHtml = `
+            <div class="feedback-box ${correct ? 'fb-correct' : 'fb-wrong'}">
+              <div class="fb-top">
+                <div>
+                  <strong>${correct ? '✅ Correct!' : '❌ Incorrect.'}</strong>
+                  <span style="margin-left:4px;">Official Answer: <strong>${q.a}</strong></span>
+                </div>
+                ${state.format === 'short' ? `
+                  <button type="button" data-short-override="${q.id}" class="btn btn-sm ${ans.overrideCorrect ? 'btn-success' : 'btn-ghost'}">
+                    ${ans.overrideCorrect ? '✓ Marked Correct (Override)' : 'Override: Mark Correct'}
+                  </button>
+                ` : ''}
+              </div>
+              <div>${q.exp}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <article id="q-card-${q.id}" data-card-q="${q.id}" class="${cardClasses.join(' ')}">
+            <div class="q-top">
+              <div class="q-tags">
+                <span class="tag-num">Q${q.id}</span>
+                <span class="tag-hb">${q.hb}</span>
+                <span class="tag-cat">${q.cat}</span>
+              </div>
+              <button type="button" data-flag="${q.id}" class="flag-btn ${flagged ? 'flagged' : ''}">
+                ${flagged ? '🚩 Flagged' : '🏳️ Flag'}
+              </button>
+            </div>
+            <h3 class="q-text">${q.q}</h3>
+            ${bodyHtml}
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderHeaderControls();
+      updateTimerUI();
+      renderAnalytics();
+      renderNavigator();
+      renderQuestions();
+    }
+
+    function jumpToQuestion(id) {
+      state.activeQ = id;
+      let target = document.getElementById(`q-card-${id}`);
+      if (!target) {
+        state.categoryFilter = 'All';
+        state.statusFilter = 'All';
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+        target = document.getElementById(`q-card-${id}`);
+      } else {
+        saveState();
+        renderNavigator();
+        renderQuestions();
+        target = document.getElementById(`q-card-${id}`);
+      }
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & KEYBOARD SHORTCUTS (1-4, N/P, F)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAll();
+
+      // Theme toggle
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      // View Analytics scroll
+      document.getElementById('btnViewAnalytics').addEventListener('click', () => {
+        document.getElementById('analyticsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Mode toggles
+      document.getElementById('btnModePractice').addEventListener('click', () => {
+        if (state.mode === 'practice') return;
+        stopTimer();
+        state.mode = 'practice';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnModeExam').addEventListener('click', () => {
+        if (state.mode === 'exam') return;
+        state.mode = 'exam';
+        saveState();
+        renderAll();
+      });
+
+      // Format toggles
+      document.getElementById('btnFormatMcq').addEventListener('click', () => {
+        state.format = 'mcq';
+        saveState();
+        renderAll();
+      });
+      document.getElementById('btnFormatShort').addEventListener('click', () => {
+        state.format = 'short';
+        saveState();
+        renderAll();
+      });
+
+      // Timer controls
+      document.getElementById('btnTimerToggle').addEventListener('click', toggleTimer);
+      document.getElementById('btnTimerReset').addEventListener('click', () => {
+        stopTimer();
+        state.timerSeconds = 3600;
+        saveState();
+        updateTimerUI();
+      });
+
+      // Submit Exam
+      const handleExamSubmit = () => {
+        const answeredCount = QUESTIONS.filter(isAnswered).length;
+        const unansweredCount = QUESTIONS.length - answeredCount;
+        const flaggedCount = Object.values(state.flagged).filter(Boolean).length;
+        openModal(
+          'Submit Exam Paper?',
+          `Answered: ${answeredCount} / 80\nUnanswered: ${unansweredCount}\nFlagged for Review: ${flaggedCount}\n\nSubmitting will lock your exam answers and reveal your full score and category analytics.`,
+          () => {
+            stopTimer();
+            state.examSubmitted = true;
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('✅ Exam submitted! Review your analytics above.');
+          },
+          'Submit Exam'
+        );
+      };
+      document.getElementById('btnSubmitExamTop').addEventListener('click', handleExamSubmit);
+      document.getElementById('btnSubmitExamBottom').addEventListener('click', handleExamSubmit);
+
+      // Reset Progress
+      const handleReset = () => {
+        openModal(
+          'Reset All Progress?',
+          'This will clear all saved answers, flags, and timer progress across all 80 questions. This cannot be undone.',
+          () => {
+            stopTimer();
+            const keepDark = state.darkMode;
+            state = createDefaultState();
+            state.darkMode = keepDark;
+            saveState();
+            renderAll();
+            showToast('All progress has been reset.');
+          },
+          'Yes, Reset All',
+          true
+        );
+      };
+      document.getElementById('btnResetProgressTop').addEventListener('click', handleReset);
+      document.getElementById('btnResetProgressDash').addEventListener('click', handleReset);
+
+      // Retry Missed
+      document.getElementById('btnRetryMissed').addEventListener('click', () => {
+        state.retryMissedOnly = true;
+        state.categoryFilter = 'All';
+        state.statusFilter = 'All';
+        saveState();
+        renderAll();
+      });
+      const exitRetry = () => {
+        state.retryMissedOnly = false;
+        saveState();
+        renderAll();
+      };
+      document.getElementById('btnExitRetryMissed').addEventListener('click', exitRetry);
+      document.getElementById('btnBannerExitRetry').addEventListener('click', exitRetry);
+
+      // Collapsible Navigator
+      document.getElementById('navCollapseBtn').addEventListener('click', () => {
+        navOpen = !navOpen;
+        document.getElementById('navBody').classList.toggle('hidden', !navOpen);
+        document.getElementById('navCollapseIcon').textContent = navOpen ? '▼' : '▶';
+      });
+
+      // Modal controls
+      document.getElementById('modalCancelBtn').addEventListener('click', closeModal);
+      document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof modalCallback === 'function') modalCallback();
+        closeModal();
+      });
+
+      // Category & Status filters
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.categoryFilter = btn.dataset.cat;
+        saveState();
+        renderAll();
+      });
+      document.getElementById('statusPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        state.statusFilter = btn.dataset.status;
+        saveState();
+        renderAll();
+      });
+
+      // Navigator jump
+      document.getElementById('navigatorGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        jumpToQuestion(Number(btn.dataset.jump));
+      });
+
+      // Delegated Question Card interactions
+      const qContainer = document.getElementById('questionsContainer');
+      qContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-card-q]');
+        if (card) state.activeQ = Number(card.dataset.cardQ);
+
+        const flagBtn = e.target.closest('[data-flag]');
+        if (flagBtn) {
+          const id = Number(flagBtn.dataset.flag);
+          state.flagged[id] = !state.flagged[id];
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const mcqBtn = e.target.closest('[data-mcq-q]');
+        if (mcqBtn) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const id = Number(mcqBtn.dataset.mcqQ);
+          getAns(id).mcq = mcqBtn.dataset.mcqVal;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const checkBtn = e.target.closest('[data-short-check]');
+        if (checkBtn) {
+          getAns(Number(checkBtn.dataset.shortCheck)).checked = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const hintBtn = e.target.closest('[data-short-hint]');
+        if (hintBtn) {
+          const a = getAns(Number(hintBtn.dataset.shortHint));
+          a.hintShown = !a.hintShown;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const revBtn = e.target.closest('[data-short-reveal]');
+        if (revBtn) {
+          getAns(Number(revBtn.dataset.shortReveal)).revealed = true;
+          saveState();
+          renderAll();
+          return;
+        }
+
+        const ovBtn = e.target.closest('[data-short-override]');
+        if (ovBtn) {
+          const a = getAns(Number(ovBtn.dataset.shortOverride));
+          a.overrideCorrect = !a.overrideCorrect;
+          saveState();
+          renderAll();
+          return;
+        }
+      });
+
+      // Short-answer typing
+      qContainer.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-short-input]');
+        if (!inp) return;
+        const id = Number(inp.dataset.shortInput);
+        state.activeQ = id;
+        getAns(id).short = inp.value;
+        saveState();
+        renderAnalytics();
+        renderNavigator();
+      });
+
+      // Enter key to check short answer in Practice Mode
+      qContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && state.mode === 'practice') {
+          const inp = e.target.closest('[data-short-input]');
+          if (!inp) return;
+          getAns(Number(inp.dataset.shortInput)).checked = true;
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Global Keyboard Shortcuts: 1-4 select MCQ, N/P next/prev, F flag
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea') return;
+        if (document.getElementById('customModal').classList.contains('open')) return;
+
+        const key = e.key.toLowerCase();
+        if (key === 'n') {
+          e.preventDefault();
+          jumpToQuestion(Math.min(QUESTIONS.length, (state.activeQ || 1) + 1));
+          return;
+        }
+        if (key === 'p') {
+          e.preventDefault();
+          jumpToQuestion(Math.max(1, (state.activeQ || 1) - 1));
+          return;
+        }
+        if (key === 'f') {
+          e.preventDefault();
+          const qId = state.activeQ || 1;
+          state.flagged[qId] = !state.flagged[qId];
+          saveState();
+          renderAll();
+          return;
+        }
+        if (state.format === 'mcq' && ['1', '2', '3', '4'].includes(key)) {
+          if (state.mode === 'exam' && state.examSubmitted) return;
+          const qId = state.activeQ || 1;
+          const opts = shuffledOptions[qId];
+          const idx = Number(key) - 1;
+          if (opts && opts[idx]) {
+            getAns(qId).mcq = opts[idx];
+            saveState();
+            renderAll();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
